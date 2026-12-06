@@ -414,6 +414,7 @@ html.is-theming * {
    Announcement + translucent sticky header
    --------------------------------------------------------------------- */
 .announce {
+  display: none;
   background: var(--dark);
   color: var(--dark-ink);
   font-size: 12px;
@@ -434,6 +435,7 @@ html.is-theming * {
 }
 @media (min-width: 768px) {
   .announce {
+    display: block;
     font-size: 13px;
   }
 }
@@ -853,7 +855,7 @@ html.is-theming * {
   display: grid;
   gap: 10px;
   margin-top: -54px;
-  padding: 0 18px 68px;
+  padding: 0 18px 26px;
   max-width: 600px;
 }
 .hero__eyebrow {
@@ -918,7 +920,7 @@ html.is-theming * {
   top: -10px;
   right: 12px;
   left: auto;
-  display: grid;
+  display: none;
   place-content: center;
   text-align: center;
   width: 72px;
@@ -943,18 +945,8 @@ html.is-theming * {
   line-height: 1.15;
   padding: 0 6px;
 }
-/* Mobile floating pieces: positioned cleanly along photo-right & card-bottom edges, clear of bride's face and copy */
-.hero__fl--1 {
-  width: 84px;
-  right: -6px;
-  top: 158px;
-}
-.hero__fl--2 {
-  width: 90px;
-  right: 78px;
-  bottom: -30px;
-}
-.hero__fl--3 {
+/* Mobile floating pieces hidden on phones for an unobstructed portrait & cleaner above-the-fold Hero */
+.hero__fl {
   display: none;
 }
 
@@ -1014,6 +1006,7 @@ html.is-theming * {
     font-size: 15px;
   }
   .hero__badge {
+    display: grid;
     left: auto;
     right: 4%;
     top: -22px;
@@ -1026,13 +1019,18 @@ html.is-theming * {
   .hero__badge span {
     font-size: 11px;
   }
+  .hero__fl {
+    display: block;
+  }
   .hero__fl--1 {
+    display: block;
     width: 148px;
     right: -12px;
     left: auto;
     top: 28%;
   }
   .hero__fl--2 {
+    display: block;
     width: 205px;
     left: 44%;
     right: auto;
@@ -2203,7 +2201,7 @@ html.is-theming * {
 .wa-fab:active {
   transform: scale(0.9);
 }
-@media (min-width: 1024px) {
+@media (max-width: 767px), (min-width: 1024px) {
   .wa-fab {
     display: none;
   }
