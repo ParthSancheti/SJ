@@ -13,7 +13,7 @@ export default function Editorial() {
           <figure className="editorial">
             <picture>
               <source media="(max-width: 767px)" srcSet={e.image.mobile} />
-              <img src={e.image.desktop} alt={e.image.alt} loading="eager" decoding="async" />
+              <img src={e.image.desktop} alt={e.image.alt} loading="eager" />
             </picture>
             <figcaption className="editorial__cap">
               <p className="editorial__line">{e.line}</p>

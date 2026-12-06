@@ -17,7 +17,7 @@ export function AnnouncementBar() {
       <p>
         <span>{a.text}</span>
         {cta ? (
-          <a href={cta.href} className="announce__link">
+          <a href={cta.href} className="announce__link" onClick={() => haptic('light')}>
             {a.cta.label}
           </a>
         ) : null}
@@ -42,7 +42,12 @@ export default function Header() {
   return (
     <header className={`header ${stuck ? 'is-stuck' : ''}`}>
       <div className="header__inner">
-        <a href="#top" className="logo" aria-label={fill(ui.a11y.home, { brandName: tenantMeta.brandName })}>
+        <a
+          href="#top"
+          className="logo"
+          aria-label={fill(ui.a11y.home, { brandName: tenantMeta.brandName })}
+          onClick={() => haptic('light')}
+        >
           <span className="logo__mark" aria-hidden="true">
             <Icon name="diamond" size={18} />
           </span>
@@ -54,7 +59,7 @@ export default function Header() {
 
         <nav className="header__nav" aria-label={tenantMeta.brandName}>
           {ui.nav.links.map((l) => (
-            <a key={l.target} href={`#${l.target}`}>
+            <a key={l.target} href={`#${l.target}`} onClick={() => haptic('light')}>
               {l.label}
             </a>
           ))}
@@ -79,7 +84,13 @@ export default function Header() {
               </span>
             ) : null}
           </button>
-          <a className="btn btn--accent btn--sm header__wa" href={generalEnquiryLink(store)} target="_blank" rel="noopener noreferrer">
+          <a
+            className="btn btn--accent btn--sm header__wa"
+            href={generalEnquiryLink(store)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => haptic('medium')}
+          >
             <Icon name="whatsapp" size={18} />
             <span>{ui.nav.whatsapp}</span>
           </a>

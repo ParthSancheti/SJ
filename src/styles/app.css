@@ -853,7 +853,7 @@ html.is-theming * {
   display: grid;
   gap: 10px;
   margin-top: -54px;
-  padding: 0 18px 24px;
+  padding: 0 18px 46px;
   max-width: 600px;
 }
 .hero__eyebrow {
@@ -915,13 +915,14 @@ html.is-theming * {
 .hero__badge {
   position: absolute;
   z-index: 5;
-  top: 12px;
-  left: 12px;
+  top: -10px;
+  right: 12px;
+  left: auto;
   display: grid;
   place-content: center;
   text-align: center;
-  width: 78px;
-  height: 78px;
+  width: 72px;
+  height: 72px;
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-ink);
@@ -944,14 +945,14 @@ html.is-theming * {
 }
 /* Mobile floating pieces: positioned cleanly along photo-right & card-bottom edges, clear of bride's face and copy */
 .hero__fl--1 {
-  width: 88px;
+  width: 84px;
   right: -6px;
   top: 158px;
 }
 .hero__fl--2 {
-  width: 110px;
-  right: 8px;
-  bottom: -24px;
+  width: 96px;
+  right: 10px;
+  bottom: -28px;
 }
 .hero__fl--3 {
   display: none;
@@ -1014,7 +1015,7 @@ html.is-theming * {
   }
   .hero__badge {
     left: auto;
-    right: 22%;
+    right: 4%;
     top: -22px;
     width: 112px;
     height: 112px;
@@ -1026,17 +1027,17 @@ html.is-theming * {
     font-size: 11px;
   }
   .hero__fl--1 {
-    width: 142px;
-    right: 3%;
+    width: 148px;
+    right: -12px;
     left: auto;
-    top: 12%;
+    top: 28%;
   }
   .hero__fl--2 {
     width: 205px;
-    left: 42%;
+    left: 44%;
     right: auto;
     top: auto;
-    bottom: -56px;
+    bottom: -64px;
   }
   .hero__fl--3 {
     display: block;
@@ -1051,24 +1052,24 @@ html.is-theming * {
     max-width: 600px;
   }
   .hero__badge {
-    right: 26%;
-    top: -26px;
-    width: 120px;
-    height: 120px;
+    right: 4%;
+    top: -22px;
+    width: 116px;
+    height: 116px;
   }
   .hero__badge strong {
     font-size: 32px;
   }
   .hero__fl--1 {
-    width: 168px;
-    left: 50%;
-    right: auto;
-    top: 7%;
+    width: 162px;
+    right: -10px;
+    left: auto;
+    top: 28%;
   }
   .hero__fl--2 {
-    width: 230px;
-    left: 38%;
-    bottom: -62px;
+    width: 224px;
+    left: 44%;
+    bottom: -64px;
   }
   .hero__fl--3 {
     width: 170px;
@@ -1469,7 +1470,7 @@ html.is-theming * {
 }
 .card__stage {
   margin: 6px 6px 0;
-  padding: 40px 10px 12px;
+  padding: 48px 12px 12px;
   aspect-ratio: 1 / 1.02;
 }
 .card__halo {
@@ -1480,7 +1481,7 @@ html.is-theming * {
 }
 .card__img {
   position: relative;
-  width: 82%;
+  width: 76%;
   max-height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.22));
@@ -1546,13 +1547,24 @@ html.is-theming * {
 }
 .heart--labelled {
   display: inline-flex;
-  gap: 8px;
+  gap: 5px;
+  flex-shrink: 0;
   width: auto;
-  min-height: 48px;
-  padding: 0 20px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
   box-shadow: none;
   border: 1.5px solid var(--line);
+}
+@media (min-width: 480px) {
+  .heart--labelled {
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: 15px;
+  }
 }
 .card__body {
   display: flex;
@@ -2484,13 +2496,26 @@ html.has-overlay {
 }
 .qv__actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
   max-width: 1180px;
   margin: 0 auto;
 }
 .qv__enquire {
-  flex: 1 1 200px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+@media (min-width: 480px) {
+  .qv__enquire {
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: 15px;
+  }
 }
 
 /* Shortlist */
