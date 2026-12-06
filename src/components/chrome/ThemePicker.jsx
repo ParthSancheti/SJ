@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext.jsx';
 import { fill } from '../../lib/format.js';
+import { haptic } from '../../lib/haptics.js';
 
 /** Small pill that opens five theme swatches. Radio group: arrows move, Esc closes. */
 export default function ThemePicker() {
@@ -34,7 +35,16 @@ export default function ThemePicker() {
 
   return (
     <div className="theme-picker" ref={wrap}>
-      <button type="button" className="theme-picker__btn" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
+      <button
+        type="button"
+        className="theme-picker__btn"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => {
+          haptic('light');
+          setOpen((o) => !o);
+        }}
+      >
         <span className="swatch" style={{ '--a': current.swatch[0], '--b': current.swatch[1] }} aria-hidden="true" />
         <span className="theme-picker__label">{ui.theme.label}</span>
       </button>
@@ -52,6 +62,7 @@ export default function ThemePicker() {
               tabIndex={t.id === theme ? 0 : -1}
               className={`theme-picker__opt ${t.id === theme ? 'is-on' : ''}`}
               onClick={() => {
+                haptic('medium');
                 setTheme(t.id);
                 setOpen(false);
               }}

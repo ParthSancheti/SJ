@@ -4,6 +4,7 @@ import Button from '../ui/Button.jsx';
 import Icon from '../ui/Icon.jsx';
 import { useApp } from '../../context/AppContext.jsx';
 import { fill } from '../../lib/format.js';
+import { haptic } from '../../lib/haptics.js';
 import { submitLuckyBoxEntry, validateAll, validateField } from '../../lib/luckyBox.js';
 
 const blank = (fields) => Object.fromEntries(fields.map((f) => [f.name, '']));
@@ -51,6 +52,7 @@ export default function LuckyBoxModal() {
     setStatus('submitting');
     try {
       await submitLuckyBoxEntry(store.tenantMeta.storeCode, values);
+      haptic('success');
       setStatus('done');
     } catch {
       setStatus('failed');

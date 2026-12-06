@@ -3,6 +3,7 @@ import Modal from '../ui/Modal.jsx';
 import Button from '../ui/Button.jsx';
 import { useApp } from '../../context/AppContext.jsx';
 import { fill } from '../../lib/format.js';
+import { haptic } from '../../lib/haptics.js';
 
 async function copy(text) {
   try {
@@ -55,7 +56,15 @@ export default function ShareQRModal() {
       <div className="share__qr" role="img" aria-label={fill(ui.share.qrAlt, { url: sm.qrValue })} dangerouslySetInnerHTML={{ __html: svg }} />
       <p className="share__url">{sm.qrValue.replace(/^https?:\/\//, '')}</p>
       <div className="share__actions">
-        <Button variant="outline" icon={copied ? 'check' : 'copy'} onClick={async () => setCopied(await copy(sm.qrValue))}>
+        <Button
+          variant="outline"
+          icon={copied ? 'check' : 'copy'}
+          onClick={async () => {
+            const ok = await copy(sm.qrValue);
+            if (ok) haptic('success');
+            setCopied(ok);
+          }}
+        >
           <span aria-live="polite">{copied ? sm.copiedLabel : sm.copyLabel}</span>
         </Button>
         {canShare ? (

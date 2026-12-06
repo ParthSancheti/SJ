@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { IconButton } from './Button.jsx';
 import { useApp } from '../../context/AppContext.jsx';
+import { haptic } from '../../lib/haptics.js';
 
 /**
  * Accessible overlay built on native <dialog>.showModal():
@@ -75,6 +76,7 @@ export default function Sheet({
   }, [onClose]);
 
   const requestClose = useCallback(() => {
+    haptic('light');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) {
       finishClose();
@@ -104,9 +106,10 @@ export default function Sheet({
     if (closing && e.target === panelRef.current) finishClose();
   };
 
-  // Swipe-down to close (mobile)
+  // Swipe-down to close (mobile; disabled on full-screen product view above 1024px)
   const onPointerDown = (e) => {
     if (window.matchMedia('(min-width: 1024px)').matches) return;
+    if (e.target.closest('button, a')) return;
     drag.current = { y: e.clientY, active: true, id: e.pointerId, dy: 0 };
     e.currentTarget.setPointerCapture(e.pointerId);
   };

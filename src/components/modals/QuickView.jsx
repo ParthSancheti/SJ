@@ -1,8 +1,10 @@
+import { useRef } from 'react';
 import Sheet from '../ui/Sheet.jsx';
 import Cutout from '../ui/Cutout.jsx';
 import Button from '../ui/Button.jsx';
 import HeartToggle from '../ui/HeartToggle.jsx';
 import { useApp } from '../../context/AppContext.jsx';
+import { useParallax } from '../../hooks/useParallax.js';
 import { productEnquiryLink } from '../../lib/whatsapp.js';
 import { certificationLabel, collectionName, findProduct, metalLine, occasionLabels, stoneLines } from '../../lib/product.js';
 
@@ -10,6 +12,8 @@ export default function QuickView() {
   const { store, ui, overlay, close } = useApp();
   const open = overlay.name === 'quickView';
   const p = open ? findProduct(store, overlay.sku) : null;
+  const stageRef = useRef(null);
+  useParallax(stageRef);
   const q = ui.quickView;
   const rows = p
     ? [
@@ -22,13 +26,22 @@ export default function QuickView() {
       ].filter(([, v]) => v)
     : [];
 
+  const footer = p ? (
+    <div className="qv__actions">
+      <Button href={productEnquiryLink(store, p)} external icon="whatsapp" variant="accent" className="qv__enquire">
+        {ui.catalogue.enquireLong}
+      </Button>
+      <HeartToggle product={p} withLabel />
+    </div>
+  ) : null;
+
   return (
-    <Sheet open={open} onClose={close} title={p?.name ?? ''} hideTitle size="lg" className="qv">
+    <Sheet open={open} onClose={close} title={p?.name ?? ''} hideTitle placement="full" size="full" footer={footer} className="qv">
       {p ? (
         <div className="qv__grid">
-          <div className={`qv__stage card--${p.category}`}>
+          <div ref={stageRef} className={`qv__stage card--${p.category}`}>
             <span className="card__halo" aria-hidden="true" />
-            <Cutout image={p.image} sizes="(min-width: 1024px) 480px, 90vw" className="qv__img" eager />
+            <Cutout image={p.image} sizes="(min-width: 1024px) 560px, 92vw" className="qv__img" eager />
           </div>
           <div className="qv__info">
             {p.tag ? <span className="pill pill--soft">{p.tag}</span> : null}
@@ -49,12 +62,6 @@ export default function QuickView() {
                 <li key={o}>{o}</li>
               ))}
             </ul>
-            <div className="qv__actions">
-              <Button href={productEnquiryLink(store, p)} external icon="whatsapp" variant="accent" className="qv__enquire">
-                {ui.catalogue.enquireLong}
-              </Button>
-              <HeartToggle product={p} withLabel />
-            </div>
           </div>
         </div>
       ) : null}

@@ -2,10 +2,11 @@ import { useRef } from 'react';
 import Icon from './Icon.jsx';
 import { useApp } from '../../context/AppContext.jsx';
 import { fill } from '../../lib/format.js';
+import { haptic } from '../../lib/haptics.js';
 
 /**
  * Save / unsave a piece. <button aria-pressed>, name changes with state.
- * One short scale on toggle (skipped under reduced motion via CSS).
+ * Bouncy spring pop + haptic feedback on toggle.
  */
 export default function HeartToggle({ product, className = '', withLabel = false }) {
   const { shortlist, ui } = useApp();
@@ -16,11 +17,11 @@ export default function HeartToggle({ product, className = '', withLabel = false
 
   const onClick = (e) => {
     e.stopPropagation();
+    haptic(saved ? 'light' : 'medium');
     shortlist.toggle(product.sku);
     const el = ref.current;
     if (el) {
       el.classList.remove('is-popping');
-      // force reflow so the animation can restart
       void el.offsetWidth;
       el.classList.add('is-popping');
     }

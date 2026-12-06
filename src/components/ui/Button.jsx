@@ -1,10 +1,9 @@
 import Icon from './Icon.jsx';
+import { haptic } from '../../lib/haptics.js';
 
 /**
- * One button for links and actions.
- * variant: 'primary' (accent fill) | 'ghost' (hairline) | 'quiet' (text) | 'glass'
- * size:    'md' (48px) | 'sm' (44px, still a full tap target)
- * Pass href for a link, onClick for an action. External links open in a new tab.
+ * One rounded pill button for links and actions.
+ * Tactile spring press + haptic pulse on click.
  */
 export default function Button({
   href,
@@ -28,12 +27,17 @@ export default function Button({
     </>
   );
 
+  const handleClick = (e) => {
+    haptic('light');
+    onClick?.(e);
+  };
+
   if (href) {
     return (
       <a
         href={href}
         className={cls}
-        onClick={onClick}
+        onClick={handleClick}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         {...rest}
       >
@@ -42,16 +46,25 @@ export default function Button({
     );
   }
   return (
-    <button type={type} className={cls} onClick={onClick} {...rest}>
+    <button type={type} className={cls} onClick={handleClick} {...rest}>
       {content}
     </button>
   );
 }
 
-/** Square icon-only button with a required accessible name. */
+/** Round icon-only button with a required accessible name and tactile haptic press. */
 export function IconButton({ icon, label, onClick, className = '', filled = false, ...rest }) {
   return (
-    <button type="button" className={`icon-btn ${className}`} aria-label={label} onClick={onClick} {...rest}>
+    <button
+      type="button"
+      className={`icon-btn ${className}`}
+      aria-label={label}
+      onClick={(e) => {
+        haptic('light');
+        onClick?.(e);
+      }}
+      {...rest}
+    >
       <Icon name={icon} size={22} filled={filled} />
     </button>
   );

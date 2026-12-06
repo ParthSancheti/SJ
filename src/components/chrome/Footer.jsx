@@ -1,6 +1,7 @@
 import Icon from '../ui/Icon.jsx';
 import { useApp } from '../../context/AppContext.jsx';
 import { fill } from '../../lib/format.js';
+import { haptic } from '../../lib/haptics.js';
 import { generalEnquiryLink } from '../../lib/whatsapp.js';
 
 /** Footer with the single Retobiz credit, plus the mobile WhatsApp button. */
@@ -21,7 +22,14 @@ export default function Footer() {
                 {l.label}
               </a>
             ))}
-            <button type="button" className="footer__share" onClick={openShare}>
+            <button
+              type="button"
+              className="footer__share"
+              onClick={() => {
+                haptic('light');
+                openShare();
+              }}
+            >
               <Icon name="share" size={16} />
               {ui.nav.share}
             </button>
@@ -38,7 +46,7 @@ export default function Footer() {
           </div>
         </div>
       </footer>
-      <a className="wa-fab" href={generalEnquiryLink(store)} target="_blank" rel="noopener noreferrer" aria-label={ui.nav.whatsapp}>
+      <a className="wa-fab" href={generalEnquiryLink(store)} target="_blank" rel="noopener noreferrer" aria-label={ui.nav.whatsapp} onClick={() => haptic('light')}>
         <Icon name="whatsapp" size={26} />
       </a>
     </>

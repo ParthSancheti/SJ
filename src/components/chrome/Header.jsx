@@ -3,6 +3,7 @@ import Icon from '../ui/Icon.jsx';
 import ThemePicker from './ThemePicker.jsx';
 import { useApp } from '../../context/AppContext.jsx';
 import { fill } from '../../lib/format.js';
+import { haptic } from '../../lib/haptics.js';
 import { generalEnquiryLink } from '../../lib/whatsapp.js';
 import { resolveCta } from '../../lib/cta.js';
 
@@ -61,7 +62,15 @@ export default function Header() {
 
         <div className="header__actions">
           <ThemePicker />
-          <button type="button" className="icon-pill" onClick={openShortlist} aria-label={fill(ui.a11y.savedCount, { count: shortlist.count })}>
+          <button
+            type="button"
+            className="icon-pill"
+            onClick={() => {
+              haptic('light');
+              openShortlist();
+            }}
+            aria-label={fill(ui.a11y.savedCount, { count: shortlist.count })}
+          >
             <Icon name="heart" size={20} filled={shortlist.count > 0} />
             <span className="icon-pill__text">{ui.nav.saved}</span>
             {shortlist.count > 0 ? (

@@ -1,9 +1,11 @@
 import Button from '../components/ui/Button.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import Cutout from '../components/ui/Cutout.jsx';
+import Reveal from '../components/ui/Reveal.jsx';
 import { useApp } from '../context/AppContext.jsx';
 import { resolveCta } from '../lib/cta.js';
 import { fill, formatTime } from '../lib/format.js';
+import { haptic } from '../lib/haptics.js';
 
 /** Brand story + reviews. Placeholder reviews show (outlined) in dev only. */
 export function Story() {
@@ -14,10 +16,10 @@ export function Story() {
     <section className="section" aria-labelledby="story-title">
       <div className="wrap">
         <div className="story">
-          <div className="story__art" aria-hidden="true">
+          <Reveal variant="scale" className="story__art" aria-hidden="true">
             <Cutout image={cutout(themeData.hero.floating[0])} decorative sizes="320px" className="story__piece" />
-          </div>
-          <div className="story__text">
+          </Reveal>
+          <Reveal delay={70} className="story__text">
             <p className="pill pill--soft">{st.eyebrow}</p>
             <h2 id="story-title" className="section-title">
               {st.title}
@@ -28,10 +30,10 @@ export function Story() {
               </p>
             ))}
             <p className="story__sign">{st.signature}</p>
-          </div>
+          </Reveal>
         </div>
         {reviews.length ? (
-          <div className="reviews">
+          <Reveal className="reviews">
             <h3 className="reviews__title">{ui.sections.story.reviewsTitle}</h3>
             <ul className="reviews__list">
               {reviews.map((r) => (
@@ -49,7 +51,7 @@ export function Story() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         ) : null}
       </div>
     </section>
@@ -66,7 +68,7 @@ export function Visit() {
     <section id="visit" className="section" aria-labelledby="visit-title">
       <div className="wrap">
         <div className="visit">
-          <div className="visit__text">
+          <Reveal className="visit__text">
             <h2 id="visit-title" className="section-title">
               {connect.title}
             </h2>
@@ -101,17 +103,26 @@ export function Visit() {
                 ) : null;
               })}
             </div>
-          </div>
-          <a className="visit__map" href={tenantMeta.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={s.mapLabel}>
-            <span className="visit__roads" aria-hidden="true" />
-            <span className="visit__pin" aria-hidden="true">
-              <Icon name="pin" size={34} />
-            </span>
-            <span className="visit__label">
-              <strong>{tenantMeta.brandName}</strong>
-              <span>{tenantMeta.address.display}</span>
-            </span>
-          </a>
+          </Reveal>
+          <Reveal delay={80} variant="scale">
+            <a
+              className="visit__map"
+              href={tenantMeta.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.mapLabel}
+              onClick={() => haptic('light')}
+            >
+              <span className="visit__roads" aria-hidden="true" />
+              <span className="visit__pin" aria-hidden="true">
+                <Icon name="pin" size={34} />
+              </span>
+              <span className="visit__label">
+                <strong>{tenantMeta.brandName}</strong>
+                <span>{tenantMeta.address.display}</span>
+              </span>
+            </a>
+          </Reveal>
         </div>
       </div>
     </section>
