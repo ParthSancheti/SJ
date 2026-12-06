@@ -15,7 +15,7 @@ function ProductCard({ product, index }) {
     openQuickView(product.sku);
   };
   return (
-    <Reveal as="li" delay={Math.min(index, 7) * 45} variant="scale">
+    <Reveal as="li" delay={(index % 4) * 35} variant="scale">
       <article className={`card card--${product.category}`}>
         <button type="button" className="card__stage" onClick={open} aria-label={`${ui.catalogue.details}: ${product.name}`}>
           <span className="card__halo" aria-hidden="true" />

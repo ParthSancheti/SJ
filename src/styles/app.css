@@ -220,16 +220,16 @@ html.is-theming * {
    --------------------------------------------------------------------- */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 0.62s var(--ease-out) var(--reveal-delay, 0ms),
-    transform 0.68s var(--ease-out) var(--reveal-delay, 0ms);
+    opacity 0.36s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.44s var(--ease-out) var(--reveal-delay, 0ms);
 }
 .reveal--scale {
-  transform: translate3d(0, 20px, 0) scale(0.96);
+  transform: translate3d(0, 12px, 0) scale(0.97);
   transition:
-    opacity 0.58s var(--ease-out) var(--reveal-delay, 0ms),
-    transform 0.68s var(--ease-spring) var(--reveal-delay, 0ms);
+    opacity 0.34s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.44s var(--ease-spring) var(--reveal-delay, 0ms);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -853,7 +853,7 @@ html.is-theming * {
   display: grid;
   gap: 10px;
   margin-top: -54px;
-  padding: 0 18px 46px;
+  padding: 0 18px 68px;
   max-width: 600px;
 }
 .hero__eyebrow {
@@ -950,9 +950,9 @@ html.is-theming * {
   top: 158px;
 }
 .hero__fl--2 {
-  width: 96px;
-  right: 10px;
-  bottom: -28px;
+  width: 90px;
+  right: 78px;
+  bottom: -30px;
 }
 .hero__fl--3 {
   display: none;
@@ -1574,13 +1574,19 @@ html.is-theming * {
   padding: 10px 12px 12px;
 }
 .card__name {
-  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
-  line-height: 1.15;
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.2rem);
+  line-height: 1.18;
+  text-wrap: normal;
+  overflow-wrap: anywhere;
 }
 .card__name button {
+  display: block;
+  width: 100%;
   text-align: left;
   font: inherit;
   letter-spacing: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .card__meta {
   font-size: 12px;

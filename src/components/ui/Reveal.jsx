@@ -27,12 +27,12 @@ export default function Reveal({ as: Tag = 'div', delay = 0, variant = 'rise', c
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 120) {
           setShown(true);
           io.disconnect();
         }
       },
-      { rootMargin: '60px 0px -16px 0px', threshold: 0.01 },
+      { rootMargin: '140px 0px 40px 0px', threshold: 0 },
     );
     io.observe(el);
     return () => io.disconnect();
