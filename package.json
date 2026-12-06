@@ -1,0 +1,25 @@
+{
+  "name": "retobiz-shubham-jewellers",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Retobiz jewellery showcase for Shubham Jewellers (S002), five design variants from one CMS schema.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "validate": "python scripts/validate_store.py",
+    "assets": "python scripts/build_assets.py"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "vite": "^5.4.21"
+  }
+}

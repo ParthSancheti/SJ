@@ -1,0 +1,1406 @@
+{
+  "schemaVersion": "2.0.0",
+  "placeholderFields": [
+    "tenantMeta.whatsappNumber",
+    "tenantMeta.phone",
+    "tenantMeta.geo",
+    "tenantMeta.hours",
+    "tenantMeta.socials",
+    "tenantMeta.shareUrl",
+    "tenantMeta.retobizCredit.url",
+    "shareModal.qrValue",
+    "activeOffers (confirm each offer with the store)",
+    "brandStory",
+    "reviews"
+  ],
+  "tenantMeta": {
+    "storeCode": "S002",
+    "category": "jewellery",
+    "brandName": "Shubham Jewellers",
+    "monogram": "SJ",
+    "tagline": "Sona, chandi aur ab heere. Sinnar mein.",
+    "defaultVariation": "v1",
+    "allowedVariations": [
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+    ],
+    "whatsappNumber": "910000000000",
+    "phone": "+910000000000",
+    "address": {
+      "line1": "Shivaji Chowk",
+      "line2": "Satpur Lane",
+      "locality": "Sinnar",
+      "city": "Sinnar",
+      "district": "Nashik",
+      "state": "Maharashtra",
+      "pincode": "422103",
+      "display": "Shivaji Chowk, Satpur Lane, Sinnar, Nashik"
+    },
+    "geo": {
+      "lat": 19.8455,
+      "lng": 73.9977
+    },
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Shubham+Jewellers+Shivaji+Chowk+Satpur+Lane+Sinnar+Nashik",
+    "hours": [
+      {
+        "days": "Mon–Sun",
+        "open": "10:30",
+        "close": "20:30",
+        "note": "Confirm hours with the showroom"
+      }
+    ],
+    "socials": [
+      {
+        "platform": "instagram",
+        "url": "",
+        "handle": ""
+      },
+      {
+        "platform": "facebook",
+        "url": "",
+        "handle": ""
+      },
+      {
+        "platform": "google",
+        "url": "https://www.google.com/maps/search/?api=1&query=Shubham+Jewellers+Shivaji+Chowk+Satpur+Lane+Sinnar+Nashik",
+        "handle": "Shubham Jewellers, Sinnar"
+      }
+    ],
+    "shareUrl": "https://retobiz.in/S002",
+    "seo": {
+      "title": "Shubham Jewellers, Sinnar | Diamond showroom opens Dec 30",
+      "description": "Sinnar's first dedicated diamond showroom from Shubham Jewellers. See certified diamonds, 22K heritage gold and 925 silver, then enquire on WhatsApp.",
+      "ogImage": {
+        "id": "og-share",
+        "src": {
+          "mobile": "/assets/og/share-1200x630.webp",
+          "desktop": "/assets/og/share-1200x630.webp"
+        },
+        "alt": "A diamond necklace on black velvet under a single spotlight",
+        "aspect": "16:9",
+        "focalPoint": {
+          "x": 0.68,
+          "y": 0.5
+        },
+        "placeholderGlyph": "necklace",
+        "hasAlpha": false,
+        "toneVariants": {}
+      }
+    },
+    "locale": "en-IN",
+    "retobizCredit": {
+      "label": "Digital & Media Partner: Retobiz",
+      "url": "https://retobiz.in"
+    }
+  },
+  "whatsappTemplates": {
+    "productEnquiry": "Namaste {brandName}, mujhe {productName} ke baare mein jaankari chahiye (SKU {sku}, {category}, {collection} collection). Link: {pageUrl}",
+    "generalEnquiry": "Namaste {brandName}, main showroom aana chahta/chahti hoon. Kaunsa time theek rahega?",
+    "offerEnquiry": "Namaste {brandName}, mujhe is offer ke baare mein batayein: {offerTitle}.",
+    "shortlistEnquiry": "Namaste {brandName}, maine ye pieces pasand kiye hain, showroom mein dekhna chahta/chahti hoon:\n{itemList}",
+    "launchRsvp": "Namaste {brandName}, main naye Diamond Showroom ki opening par aana chahta/chahti hoon. Guest list mein naam jod dijiye."
+  },
+  "announcement": {
+    "text": "Diamond Showroom ka Grand Opening 30 Dec ko. Opening offers 12 Dec se shuru.",
+    "cta": {
+      "label": "Offers Dekhein",
+      "action": "anchor",
+      "target": "offers"
+    }
+  },
+  "themes": [
+    {
+      "id": "shaadi",
+      "name": "Shaadi",
+      "swatch": [
+        "#8E1B2E",
+        "#E9A23B"
+      ],
+      "hero": {
+        "image": {
+          "desktop": "/assets/hero/shaadi-1536.webp",
+          "tablet": "/assets/hero/shaadi-1024.webp",
+          "mobile": "/assets/hero/shaadi-mobile.webp",
+          "alt": "A bride in a maroon silk lehenga wearing a 22K gold temple necklace and jhumkas, lit by diyas"
+        },
+        "eyebrow": "Shaadi Season 2026",
+        "headline": "Dulhan ka sona, poore dil se.",
+        "subheadline": "Temple, kundan aur thushi. Sinnar ki shaadiyon ke liye 22K BIS hallmarked gold, Shivaji Chowk par.",
+        "floating": [
+          "SJ-GLD-001",
+          "SJ-GLD-002",
+          "SJ-GLD-003"
+        ],
+        "video": "/assets/hero/shaadi-loop.mp4"
+      },
+      "editorial": {
+        "image": {
+          "desktop": "/assets/hero/emerald-1536.webp",
+          "tablet": "/assets/hero/emerald-1024.webp",
+          "mobile": "/assets/hero/emerald-mobile.webp",
+          "alt": "A bride in an ivory and green silk saree wearing a polki choker with emerald drops"
+        },
+        "line": "Har rasm ki apni chamak.",
+        "sub": "Haldi se vidaai tak, har din ke liye ek piece."
+      },
+      "featuredCategory": "gold"
+    },
+    {
+      "id": "heera",
+      "name": "Heera",
+      "swatch": [
+        "#0F0D0C",
+        "#E8CFA0"
+      ],
+      "hero": {
+        "image": {
+          "desktop": "/assets/hero/noir-1536.webp",
+          "tablet": "/assets/hero/noir-1024.webp",
+          "mobile": "/assets/hero/noir-mobile.webp",
+          "alt": "A woman in a black silk saree wearing a diamond necklace and diamond drop earrings"
+        },
+        "eyebrow": "Sinnar ka pehla Diamond Showroom",
+        "headline": "Heere, ab Sinnar mein.",
+        "subheadline": "IGI certified solitaires, halo studs aur tennis bracelets. Report ke saath, aapki aankhon ke saamne.",
+        "floating": [
+          "SJ-DIA-001",
+          "loose-diamond",
+          "SJ-DIA-005"
+        ]
+      },
+      "editorial": {
+        "image": {
+          "desktop": "/assets/hero/gulabi-1536.webp",
+          "tablet": "/assets/hero/gulabi-1024.webp",
+          "mobile": "/assets/hero/gulabi-mobile.webp",
+          "alt": "A young woman in a lilac kurta wearing rose gold diamond studs, a tennis bracelet and a solitaire ring"
+        },
+        "line": "Ek heera, poori zindagi.",
+        "sub": "Engagement se anniversary tak."
+      },
+      "featuredCategory": "diamond"
+    },
+    {
+      "id": "darbar",
+      "name": "Darbar",
+      "swatch": [
+        "#0E2F27",
+        "#D8B46A"
+      ],
+      "hero": {
+        "image": {
+          "desktop": "/assets/hero/emerald-1536.webp",
+          "tablet": "/assets/hero/emerald-1024.webp",
+          "mobile": "/assets/hero/emerald-mobile.webp",
+          "alt": "A bride in an ivory and green silk saree wearing a polki choker with emerald drops"
+        },
+        "eyebrow": "Polki, Kundan aur Panna",
+        "headline": "Virasat jo chamakti rahe.",
+        "subheadline": "Haath se jadi polki aur kundan, emerald drops ke saath. Bridal sets jo peedhi dar peedhi chalein.",
+        "floating": [
+          "SJ-DIA-004",
+          "SJ-GLD-002",
+          "SJ-GLD-005"
+        ]
+      },
+      "editorial": {
+        "image": {
+          "desktop": "/assets/hero/shaadi-1536.webp",
+          "tablet": "/assets/hero/shaadi-1024.webp",
+          "mobile": "/assets/hero/shaadi-mobile.webp",
+          "alt": "A bride in a maroon silk lehenga wearing a 22K gold temple necklace and jhumkas, lit by diyas"
+        },
+        "line": "Darbar wali shaan, aaj ki dulhan ke liye.",
+        "sub": "Bridal private viewing, appointment par."
+      },
+      "featuredCategory": "diamond"
+    },
+    {
+      "id": "gulabi",
+      "name": "Gulabi",
+      "swatch": [
+        "#B4475E",
+        "#FBE3E8"
+      ],
+      "hero": {
+        "image": {
+          "desktop": "/assets/hero/gulabi-1536.webp",
+          "tablet": "/assets/hero/gulabi-1024.webp",
+          "mobile": "/assets/hero/gulabi-mobile.webp",
+          "alt": "A young woman in a lilac kurta wearing rose gold diamond studs, a tennis bracelet and a solitaire ring"
+        },
+        "eyebrow": "Roz pehnne layak",
+        "headline": "Halki chamak, har din.",
+        "subheadline": "Rose gold tennis bracelet, halo studs aur solitaire. Office, college aur shaam ki chai ke liye.",
+        "floating": [
+          "SJ-DIA-003",
+          "SJ-DIA-005",
+          "SJ-DIA-006"
+        ]
+      },
+      "editorial": {
+        "image": {
+          "desktop": "/assets/hero/noir-1536.webp",
+          "tablet": "/assets/hero/noir-1024.webp",
+          "mobile": "/assets/hero/noir-mobile.webp",
+          "alt": "A woman in a black silk saree wearing a diamond necklace and diamond drop earrings"
+        },
+        "line": "Chhota sa heera, badi si muskaan.",
+        "sub": "Gifting ke liye perfect."
+      },
+      "featuredCategory": "diamond"
+    },
+    {
+      "id": "chandi",
+      "name": "Chandi",
+      "swatch": [
+        "#24366E",
+        "#DFE5F2"
+      ],
+      "hero": {
+        "image": {
+          "desktop": "/assets/hero/chandi-1536.webp",
+          "tablet": "/assets/hero/chandi-1024.webp",
+          "mobile": "/assets/hero/chandi-mobile.webp",
+          "alt": "A woman in an indigo handloom saree wearing oxidised silver jhumkas, a silver choker and bangles"
+        },
+        "eyebrow": "925 Sterling Silver",
+        "headline": "Chandi ki khanak, har rasm mein.",
+        "subheadline": "Oxidised jhumke, ghungroo wali payal aur jodvi. Haath se bani 925 chandi, roz ke liye aur shaadi ke liye.",
+        "floating": [
+          "SJ-SLV-003",
+          "SJ-SLV-001",
+          "SJ-SLV-002"
+        ]
+      },
+      "editorial": {
+        "image": {
+          "desktop": "/assets/hero/emerald-1536.webp",
+          "tablet": "/assets/hero/emerald-1024.webp",
+          "mobile": "/assets/hero/emerald-mobile.webp",
+          "alt": "A bride in an ivory and green silk saree wearing a polki choker with emerald drops"
+        },
+        "line": "Purani kala, naya andaaz.",
+        "sub": "Kamarbandh se toe rings tak."
+      },
+      "featuredCategory": "silver"
+    }
+  ],
+  "defaultTheme": "shaadi",
+  "floatingImages": {
+    "loose-diamond": {
+      "id": "loose-diamond",
+      "src": "/assets/cutouts/loose-diamond-800.webp",
+      "srcSmall": "/assets/cutouts/loose-diamond-400.webp",
+      "alt": "A loose round brilliant cut diamond"
+    },
+    "gift-box": {
+      "id": "gift-box",
+      "src": "/assets/cutouts/gift-box-800.webp",
+      "srcSmall": "/assets/cutouts/gift-box-400.webp",
+      "alt": "An open red velvet gift box with a diamond ring and a gold coin"
+    }
+  },
+  "launchDates": [
+    {
+      "id": "digital-invite",
+      "label": "Digital Invite",
+      "displayDate": "12–13 Dec"
+    },
+    {
+      "id": "grand-opening",
+      "label": "Grand Opening",
+      "displayDate": "30 Dec"
+    }
+  ],
+  "heroCtas": {
+    "primary": {
+      "label": "Opening par Aaiye",
+      "action": "whatsapp",
+      "target": "",
+      "whatsappTemplateKey": "launchRsvp"
+    },
+    "secondary": {
+      "label": "Collection Dekhein",
+      "action": "anchor",
+      "target": "collection"
+    }
+  },
+  "heroBadge": {
+    "top": "30 Dec",
+    "bottom": "Grand Opening"
+  },
+  "activeOffers": [
+    {
+      "id": "offer-making",
+      "size": "large",
+      "type": "launch",
+      "kicker": "Grand Opening Offer",
+      "title": "Diamond jewellery par making charges 20% off",
+      "description": "12 se 31 December tak, naye Diamond Showroom mein.",
+      "badge": {
+        "value": "20%",
+        "label": "OFF"
+      },
+      "pill": "Making charges par",
+      "visual": [
+        "SJ-DIA-001",
+        "loose-diamond"
+      ],
+      "cta": {
+        "label": "Offer Dekhein",
+        "action": "whatsapp",
+        "target": "",
+        "whatsappTemplateKey": "offerEnquiry"
+      },
+      "validTo": "2026-12-31",
+      "isActive": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "offer-exchange",
+      "size": "small",
+      "type": "exchange",
+      "kicker": "Purana sona, naya design",
+      "title": "Old gold exchange, live karatmeter check",
+      "description": "Purity aapke saamne test hoti hai, value saaf-saaf batayi jaati hai.",
+      "visual": [
+        "SJ-GLD-004"
+      ],
+      "cta": {
+        "label": "Poochhein",
+        "action": "whatsapp",
+        "target": "",
+        "whatsappTemplateKey": "offerEnquiry"
+      },
+      "isActive": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "offer-bridal",
+      "size": "small",
+      "type": "bridal",
+      "kicker": "Dulhan ke liye",
+      "title": "Bridal private viewing",
+      "description": "Parivaar ke saath ek shaant ghanta, appointment par.",
+      "visual": [
+        "SJ-GLD-002"
+      ],
+      "cta": {
+        "label": "Slot Book Karein",
+        "action": "whatsapp",
+        "target": "",
+        "whatsappTemplateKey": "offerEnquiry"
+      },
+      "isActive": true,
+      "sortOrder": 3
+    }
+  ],
+  "browseTiles": [
+    {
+      "id": "diamond",
+      "label": "Diamond",
+      "filter": {
+        "category": "diamond"
+      },
+      "image": "SJ-DIA-001"
+    },
+    {
+      "id": "gold",
+      "label": "Gold",
+      "filter": {
+        "category": "gold"
+      },
+      "image": "SJ-GLD-001"
+    },
+    {
+      "id": "silver",
+      "label": "Chandi",
+      "filter": {
+        "category": "silver"
+      },
+      "image": "SJ-SLV-001"
+    },
+    {
+      "id": "bridal",
+      "label": "Bridal",
+      "filter": {
+        "occasion": "bridal"
+      },
+      "image": "SJ-DIA-004"
+    },
+    {
+      "id": "daily",
+      "label": "Roz ke liye",
+      "filter": {
+        "occasion": "daily"
+      },
+      "image": "SJ-DIA-002"
+    },
+    {
+      "id": "gifting",
+      "label": "Gift",
+      "filter": {
+        "occasion": "gifting"
+      },
+      "image": "SJ-DIA-003"
+    }
+  ],
+  "categories": [
+    {
+      "id": "diamond",
+      "name": "Diamond",
+      "tagline": "Certified stones, set in 18K and 22K gold.",
+      "pieceCount": 6,
+      "purityLine": "IGI certified diamonds",
+      "sortOrder": 1
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "tagline": "Heritage designs in 22K, made for Maharashtrian occasions.",
+      "pieceCount": 5,
+      "purityLine": "BIS hallmarked 22K with HUID",
+      "sortOrder": 2
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "tagline": "925 sterling for every day and every ritual.",
+      "pieceCount": 4,
+      "purityLine": "925 sterling silver",
+      "sortOrder": 3
+    }
+  ],
+  "collections": [
+    {
+      "id": "pehli-chamak",
+      "name": "Pehli Chamak",
+      "categoryId": "diamond",
+      "description": "The first pieces made for the diamond showroom."
+    },
+    {
+      "id": "diamond-bridal",
+      "name": "Diamond Bridal",
+      "categoryId": "diamond",
+      "description": "Mangalsutras and chokers for the wedding and after."
+    },
+    {
+      "id": "mandir",
+      "name": "Mandir",
+      "categoryId": "gold",
+      "description": "Temple jewellery with hand-chased motifs."
+    },
+    {
+      "id": "gold-bridal",
+      "name": "Gold Bridal",
+      "categoryId": "gold",
+      "description": "Full bridal sets in 22K gold."
+    },
+    {
+      "id": "maharashtrian-heritage",
+      "name": "Maharashtrian Heritage",
+      "categoryId": "gold",
+      "description": "Thushi, nath and Paithani designs from home."
+    },
+    {
+      "id": "chandi-roz",
+      "name": "Chandi Roz",
+      "categoryId": "silver",
+      "description": "Silver for every day."
+    },
+    {
+      "id": "chandi-shringar",
+      "name": "Chandi Shringar",
+      "categoryId": "silver",
+      "description": "Bridal and festive silver."
+    }
+  ],
+  "catalogue": [
+    {
+      "sku": "SJ-DIA-001",
+      "slug": "solitaire-engagement-ring",
+      "name": "Solitaire Engagement Ring",
+      "category": "diamond",
+      "collectionId": "pehli-chamak",
+      "type": "ring",
+      "purityTag": "18K white gold, IGI certified",
+      "metal": "whiteGold",
+      "karat": "18K",
+      "certification": "IGI",
+      "stones": [
+        {
+          "kind": "diamond",
+          "shape": "round brilliant",
+          "count": 1,
+          "caratApprox": "0.50 ct"
+        }
+      ],
+      "weightApprox": "3.2 g approx.",
+      "craftNote": "Six prongs lift the stone so light reaches it from the sides. The band narrows slightly toward the setting.",
+      "occasion": [
+        "engagement"
+      ],
+      "isFeatured": true,
+      "isNew": true,
+      "availability": "inStore",
+      "sortOrder": 1,
+      "image": {
+        "id": "SJ-DIA-001",
+        "src": "/assets/cutouts/SJ-DIA-001-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-DIA-001-400.webp",
+        "alt": "Solitaire ring in white gold, front view"
+      },
+      "tag": "Naya"
+    },
+    {
+      "sku": "SJ-DIA-002",
+      "slug": "solitaire-mangalsutra",
+      "name": "Solitaire Mangalsutra",
+      "category": "diamond",
+      "collectionId": "diamond-bridal",
+      "type": "mangalsutra",
+      "purityTag": "18K yellow gold, IGI certified",
+      "metal": "yellowGold",
+      "karat": "18K",
+      "certification": "IGI",
+      "stones": [
+        {
+          "kind": "diamond",
+          "shape": "round brilliant",
+          "count": 1,
+          "caratApprox": "0.30 ct"
+        }
+      ],
+      "weightApprox": "6.8 g approx.",
+      "craftNote": "Two strands of black beads meet at a single bezel-set solitaire. Light enough to wear every day after the wedding.",
+      "occasion": [
+        "bridal",
+        "daily"
+      ],
+      "isFeatured": true,
+      "isNew": true,
+      "availability": "inStore",
+      "sortOrder": 2,
+      "image": {
+        "id": "SJ-DIA-002",
+        "src": "/assets/cutouts/SJ-DIA-002-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-DIA-002-400.webp",
+        "alt": "Mangalsutra with black beads and a diamond solitaire pendant"
+      },
+      "tag": "Bestseller"
+    },
+    {
+      "sku": "SJ-DIA-003",
+      "slug": "18k-rose-gold-tennis-bracelet",
+      "name": "18K Rose-Gold Tennis Bracelet",
+      "category": "diamond",
+      "collectionId": "pehli-chamak",
+      "type": "bracelet",
+      "purityTag": "18K rose gold, IGI certified",
+      "metal": "roseGold",
+      "karat": "18K",
+      "certification": "IGI",
+      "stones": [
+        {
+          "kind": "diamond",
+          "shape": "round brilliant",
+          "count": 42,
+          "caratApprox": "2.10 ct total"
+        }
+      ],
+      "weightApprox": "11.5 g approx.",
+      "craftNote": "Each stone sits in its own four-prong cup, hinged so the bracelet lies flat on the wrist.",
+      "occasion": [
+        "gifting",
+        "engagement"
+      ],
+      "isFeatured": true,
+      "isNew": true,
+      "availability": "inStore",
+      "sortOrder": 3,
+      "image": {
+        "id": "SJ-DIA-003",
+        "src": "/assets/cutouts/SJ-DIA-003-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-DIA-003-400.webp",
+        "alt": "Rose gold tennis bracelet with a continuous line of diamonds"
+      },
+      "tag": "Naya"
+    },
+    {
+      "sku": "SJ-DIA-004",
+      "slug": "igi-certified-polki-choker",
+      "name": "IGI Certified Polki Choker",
+      "category": "diamond",
+      "collectionId": "diamond-bridal",
+      "type": "choker",
+      "purityTag": "22K gold, polki diamonds, IGI certified",
+      "metal": "yellowGold",
+      "karat": "22K",
+      "certification": "IGI",
+      "stones": [
+        {
+          "kind": "polki",
+          "shape": "uncut",
+          "count": 28,
+          "caratApprox": "8.40 ct total"
+        },
+        {
+          "kind": "emerald",
+          "shape": "drop",
+          "count": 7
+        }
+      ],
+      "weightApprox": "48 g approx.",
+      "craftNote": "Uncut diamonds set in foil-backed gold in the traditional jadau way, with emerald drops along the lower edge.",
+      "occasion": [
+        "bridal"
+      ],
+      "isFeatured": true,
+      "isNew": false,
+      "availability": "madeToOrder",
+      "sortOrder": 4,
+      "image": {
+        "id": "SJ-DIA-004",
+        "src": "/assets/cutouts/SJ-DIA-004-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-DIA-004-400.webp",
+        "alt": "Polki diamond choker with emerald drops"
+      },
+      "tag": "Bridal"
+    },
+    {
+      "sku": "SJ-DIA-005",
+      "slug": "diamond-halo-studs",
+      "name": "Diamond Halo Studs",
+      "category": "diamond",
+      "collectionId": "pehli-chamak",
+      "type": "earrings",
+      "purityTag": "18K white gold, IGI certified",
+      "metal": "whiteGold",
+      "karat": "18K",
+      "certification": "IGI",
+      "stones": [
+        {
+          "kind": "diamond",
+          "shape": "round brilliant",
+          "count": 2,
+          "caratApprox": "0.40 ct total centre"
+        },
+        {
+          "kind": "diamond",
+          "shape": "round, halo",
+          "count": 32,
+          "caratApprox": "0.16 ct total"
+        }
+      ],
+      "weightApprox": "2.9 g approx.",
+      "craftNote": "A ring of small diamonds around each centre stone makes it read larger from across a room.",
+      "occasion": [
+        "daily",
+        "gifting"
+      ],
+      "isFeatured": false,
+      "isNew": true,
+      "availability": "inStore",
+      "sortOrder": 5,
+      "image": {
+        "id": "SJ-DIA-005",
+        "src": "/assets/cutouts/SJ-DIA-005-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-DIA-005-400.webp",
+        "alt": "Pair of diamond halo stud earrings in white gold"
+      },
+      "tag": ""
+    },
+    {
+      "sku": "SJ-DIA-006",
+      "slug": "diamond-eternity-band",
+      "name": "Diamond Eternity Band",
+      "category": "diamond",
+      "collectionId": "pehli-chamak",
+      "type": "ring",
+      "purityTag": "18K yellow gold, IGI certified",
+      "metal": "yellowGold",
+      "karat": "18K",
+      "certification": "IGI",
+      "stones": [
+        {
+          "kind": "diamond",
+          "shape": "round brilliant",
+          "count": 20,
+          "caratApprox": "1.00 ct total"
+        }
+      ],
+      "weightApprox": "3.6 g approx.",
+      "craftNote": "Diamonds run all the way around in shared prongs, so the ring looks the same from every angle.",
+      "occasion": [
+        "engagement",
+        "gifting"
+      ],
+      "isFeatured": false,
+      "isNew": false,
+      "availability": "inStore",
+      "sortOrder": 6,
+      "image": {
+        "id": "SJ-DIA-006",
+        "src": "/assets/cutouts/SJ-DIA-006-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-DIA-006-400.webp",
+        "alt": "Yellow gold eternity band set with diamonds all around"
+      },
+      "tag": ""
+    },
+    {
+      "sku": "SJ-GLD-001",
+      "slug": "temple-heritage-jhumkas",
+      "name": "Temple Heritage Jhumkas",
+      "category": "gold",
+      "collectionId": "mandir",
+      "type": "jhumkas",
+      "purityTag": "22K gold, BIS hallmarked",
+      "metal": "yellowGold",
+      "karat": "22K",
+      "certification": "BIS-HUID",
+      "stones": [
+        {
+          "kind": "ruby",
+          "shape": "cabochon",
+          "count": 6
+        },
+        {
+          "kind": "pearl",
+          "shape": "round",
+          "count": 24
+        }
+      ],
+      "weightApprox": "18.2 g approx.",
+      "craftNote": "Lakshmi motifs are hand-chased on the dome and finished with an antique wash and pearl drops.",
+      "occasion": [
+        "festive",
+        "bridal"
+      ],
+      "isFeatured": true,
+      "isNew": false,
+      "availability": "inStore",
+      "sortOrder": 7,
+      "image": {
+        "id": "SJ-GLD-001",
+        "src": "/assets/cutouts/SJ-GLD-001-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-GLD-001-400.webp",
+        "alt": "Gold temple jhumkas with Lakshmi motifs and pearl drops"
+      },
+      "tag": "Bestseller"
+    },
+    {
+      "sku": "SJ-GLD-002",
+      "slug": "kundan-bridal-necklace-set",
+      "name": "Kundan Bridal Necklace Set",
+      "category": "gold",
+      "collectionId": "gold-bridal",
+      "type": "set",
+      "purityTag": "22K gold, BIS hallmarked",
+      "metal": "yellowGold",
+      "karat": "22K",
+      "certification": "BIS-HUID",
+      "stones": [
+        {
+          "kind": "kundan",
+          "shape": "flat-cut",
+          "count": 36
+        },
+        {
+          "kind": "pearl",
+          "shape": "round",
+          "count": 60
+        }
+      ],
+      "weightApprox": "62 g approx. (necklace and earrings)",
+      "craftNote": "Kundan stones set in 22K gold with rows of seed pearls. Comes with matching earrings.",
+      "occasion": [
+        "bridal"
+      ],
+      "isFeatured": false,
+      "isNew": false,
+      "availability": "madeToOrder",
+      "sortOrder": 8,
+      "image": {
+        "id": "SJ-GLD-002",
+        "src": "/assets/cutouts/SJ-GLD-002-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-GLD-002-400.webp",
+        "alt": "Kundan bridal necklace with matching earrings"
+      },
+      "tag": "Bridal"
+    },
+    {
+      "sku": "SJ-GLD-003",
+      "slug": "maharashtrian-thushi",
+      "name": "Maharashtrian Thushi",
+      "category": "gold",
+      "collectionId": "maharashtrian-heritage",
+      "type": "choker",
+      "purityTag": "22K gold, BIS hallmarked",
+      "metal": "yellowGold",
+      "karat": "22K",
+      "certification": "BIS-HUID",
+      "stones": [
+        {
+          "kind": "none"
+        }
+      ],
+      "weightApprox": "24 g approx.",
+      "craftNote": "Hundreds of tiny gold beads are strung close together to form the soft, rope-like collar worn at Maharashtrian weddings.",
+      "occasion": [
+        "bridal",
+        "festive"
+      ],
+      "isFeatured": false,
+      "isNew": false,
+      "availability": "inStore",
+      "sortOrder": 9,
+      "image": {
+        "id": "SJ-GLD-003",
+        "src": "/assets/cutouts/SJ-GLD-003-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-GLD-003-400.webp",
+        "alt": "Gold thushi choker made of closely strung gold beads"
+      },
+      "tag": ""
+    },
+    {
+      "sku": "SJ-GLD-004",
+      "slug": "paithani-peacock-bangles",
+      "name": "Paithani Peacock Bangles",
+      "category": "gold",
+      "collectionId": "maharashtrian-heritage",
+      "type": "bangle",
+      "purityTag": "22K gold, BIS hallmarked",
+      "metal": "yellowGold",
+      "karat": "22K",
+      "certification": "BIS-HUID",
+      "stones": [
+        {
+          "kind": "none"
+        }
+      ],
+      "weightApprox": "32 g approx. (pair)",
+      "craftNote": "The peacock border from Yeola's Paithani saris is engraved around each bangle.",
+      "occasion": [
+        "bridal",
+        "festive"
+      ],
+      "isFeatured": false,
+      "isNew": false,
+      "availability": "inStore",
+      "sortOrder": 10,
+      "image": {
+        "id": "SJ-GLD-004",
+        "src": "/assets/cutouts/SJ-GLD-004-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-GLD-004-400.webp",
+        "alt": "Pair of gold bangles engraved with a peacock border"
+      },
+      "tag": "Paithani"
+    },
+    {
+      "sku": "SJ-GLD-005",
+      "slug": "pearl-nath",
+      "name": "Pearl Nath",
+      "category": "gold",
+      "collectionId": "maharashtrian-heritage",
+      "type": "nath",
+      "purityTag": "22K gold, BIS hallmarked",
+      "metal": "yellowGold",
+      "karat": "22K",
+      "certification": "BIS-HUID",
+      "stones": [
+        {
+          "kind": "pearl",
+          "shape": "round",
+          "count": 14
+        },
+        {
+          "kind": "ruby",
+          "shape": "round",
+          "count": 1
+        }
+      ],
+      "weightApprox": "4.1 g approx.",
+      "craftNote": "The Maharashtrian nath, with pearls set around a small gold centre and a ruby at its heart.",
+      "occasion": [
+        "bridal",
+        "festive"
+      ],
+      "isFeatured": false,
+      "isNew": false,
+      "availability": "inStore",
+      "sortOrder": 11,
+      "image": {
+        "id": "SJ-GLD-005",
+        "src": "/assets/cutouts/SJ-GLD-005-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-GLD-005-400.webp",
+        "alt": "Maharashtrian pearl nath in gold"
+      },
+      "tag": ""
+    },
+    {
+      "sku": "SJ-SLV-001",
+      "slug": "925-silver-royal-payal",
+      "name": "925 Silver Royal Payal",
+      "category": "silver",
+      "collectionId": "chandi-shringar",
+      "type": "anklet",
+      "purityTag": "925 sterling silver",
+      "metal": "silver925",
+      "karat": "925",
+      "certification": "none",
+      "stones": [
+        {
+          "kind": "none"
+        }
+      ],
+      "weightApprox": "38 g approx. (pair)",
+      "craftNote": "Ghungroo bells along a flat link chain, with a screw clasp that holds firm.",
+      "occasion": [
+        "bridal",
+        "festive"
+      ],
+      "isFeatured": false,
+      "isNew": false,
+      "availability": "inStore",
+      "sortOrder": 12,
+      "image": {
+        "id": "SJ-SLV-001",
+        "src": "/assets/cutouts/SJ-SLV-001-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-SLV-001-400.webp",
+        "alt": "Pair of silver payals with ghungroo bells"
+      },
+      "tag": "Bestseller"
+    },
+    {
+      "sku": "SJ-SLV-002",
+      "slug": "silver-jodvi-toe-rings",
+      "name": "Silver Jodvi Toe Rings",
+      "category": "silver",
+      "collectionId": "chandi-roz",
+      "type": "toeRing",
+      "purityTag": "925 sterling silver",
+      "metal": "silver925",
+      "karat": "925",
+      "certification": "none",
+      "stones": [
+        {
+          "kind": "none"
+        }
+      ],
+      "weightApprox": "6 g approx. (pair)",
+      "craftNote": "Adjustable toe rings in the Maharashtrian style, made to sit comfortably all day.",
+      "occasion": [
+        "bridal",
+        "daily"
+      ],
+      "isFeatured": false,
+      "isNew": false,
+      "availability": "inStore",
+      "sortOrder": 13,
+      "image": {
+        "id": "SJ-SLV-002",
+        "src": "/assets/cutouts/SJ-SLV-002-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-SLV-002-400.webp",
+        "alt": "Pair of silver jodvi toe rings"
+      },
+      "tag": ""
+    },
+    {
+      "sku": "SJ-SLV-003",
+      "slug": "oxidised-silver-jhumkas",
+      "name": "Oxidised Silver Jhumkas",
+      "category": "silver",
+      "collectionId": "chandi-roz",
+      "type": "jhumkas",
+      "purityTag": "925 sterling silver, oxidised",
+      "metal": "silver925",
+      "karat": "925",
+      "certification": "none",
+      "stones": [
+        {
+          "kind": "none"
+        }
+      ],
+      "weightApprox": "14 g approx.",
+      "craftNote": "Blackened recesses make the floral relief stand out. Light enough for a full day.",
+      "occasion": [
+        "daily",
+        "festive"
+      ],
+      "isFeatured": false,
+      "isNew": false,
+      "availability": "inStore",
+      "sortOrder": 14,
+      "image": {
+        "id": "SJ-SLV-003",
+        "src": "/assets/cutouts/SJ-SLV-003-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-SLV-003-400.webp",
+        "alt": "Oxidised silver jhumkas with floral relief"
+      },
+      "tag": ""
+    },
+    {
+      "sku": "SJ-SLV-004",
+      "slug": "silver-kamarbandh",
+      "name": "Silver Kamarbandh",
+      "category": "silver",
+      "collectionId": "chandi-shringar",
+      "type": "kamarbandh",
+      "purityTag": "925 sterling silver",
+      "metal": "silver925",
+      "karat": "925",
+      "certification": "none",
+      "stones": [
+        {
+          "kind": "none"
+        }
+      ],
+      "weightApprox": "120 g approx.",
+      "craftNote": "A flexible waist chain of linked panels, adjustable at the back, made to sit over a bridal sari.",
+      "occasion": [
+        "bridal"
+      ],
+      "isFeatured": false,
+      "isNew": false,
+      "availability": "madeToOrder",
+      "sortOrder": 15,
+      "image": {
+        "id": "SJ-SLV-004",
+        "src": "/assets/cutouts/SJ-SLV-004-800.webp",
+        "srcSmall": "/assets/cutouts/SJ-SLV-004-400.webp",
+        "alt": "Silver kamarbandh waist chain with linked panels"
+      },
+      "tag": ""
+    }
+  ],
+  "trustPillars": [
+    {
+      "id": "igi",
+      "icon": "certificate",
+      "title": "IGI certified heere",
+      "body": "Har diamond piece ke saath lab report. Number online check karein."
+    },
+    {
+      "id": "huid",
+      "icon": "hallmark",
+      "title": "BIS hallmark + HUID",
+      "body": "Har sone ke gehne par 6-digit HUID. BIS Care app par verify karein."
+    },
+    {
+      "id": "karat",
+      "icon": "meter",
+      "title": "Live karatmeter",
+      "body": "Purity aapke saamne test, naye gehne aur purane sone dono ki."
+    },
+    {
+      "id": "exchange",
+      "icon": "exchange",
+      "title": "Lifetime exchange",
+      "body": "Shubham ka gehna kabhi bhi badlein, wazan aur purity ke hisaab se."
+    }
+  ],
+  "brandStory": {
+    "eyebrow": "Shivaji Chowk, Sinnar",
+    "title": "Sona aur chandi pehle. Ab heere.",
+    "paragraphs": [
+      "Sinnar ke parivaar Shubham Jewellers par shaadi ke sone, tyohaar ki chandi aur seedhi salah ke liye aate rahe hain.",
+      "Bahut se grahakon ne poocha ki heere dekhne ke liye bade shehar kyun jaana pade. Naya Diamond Showroom usi sawaal ka jawab hai."
+    ],
+    "signature": "Shubham Jewellers parivaar"
+  },
+  "reviews": [
+    {
+      "id": "review-01",
+      "author": "Sample review",
+      "locality": "Replace with a real Google review",
+      "rating": 5,
+      "text": "Placeholder: a bridal customer describing how the family chose their wedding set. Paste a real review here, with the customer's permission.",
+      "occasion": "Bridal",
+      "source": "google",
+      "date": "2026-12-01",
+      "isPlaceholder": true
+    },
+    {
+      "id": "review-02",
+      "author": "Sample review",
+      "locality": "Replace with a real Google review",
+      "rating": 5,
+      "text": "Placeholder: a customer describing the karatmeter check during an old gold exchange. Paste a real review here.",
+      "occasion": "Gold exchange",
+      "source": "google",
+      "date": "2026-12-01",
+      "isPlaceholder": true
+    },
+    {
+      "id": "review-03",
+      "author": "Sample review",
+      "locality": "Replace with a real Google review",
+      "rating": 5,
+      "text": "Placeholder: a customer describing buying silver payals as a gift. Paste a real review here.",
+      "occasion": "Gifting",
+      "source": "google",
+      "date": "2026-12-01",
+      "isPlaceholder": true
+    }
+  ],
+  "luckyBoxModule": {
+    "enabled": true,
+    "phase": 2,
+    "title": "Grand Diamond Lucky Draw",
+    "subtitle": "₹25,000 ya usse zyada ki kharidi par Lucky Coupon WhatsApp par paayein.",
+    "eligibility": "Purchases ₹25,000 & above",
+    "minBillAmount": 25000,
+    "steps": [
+      {
+        "order": 1,
+        "label": "Showroom se ₹25,000+ ki kharidi karein"
+      },
+      {
+        "order": 2,
+        "label": "Yahan invoice details bharein"
+      },
+      {
+        "order": 3,
+        "label": "Verify hote hi Lucky Coupon WhatsApp par"
+      }
+    ],
+    "fields": [
+      {
+        "name": "fullName",
+        "label": "Full name",
+        "type": "text",
+        "inputMode": "text",
+        "required": true,
+        "maxLength": 60,
+        "pattern": "^[A-Za-z .'-]{2,60}$",
+        "errorMessage": "Enter your name as it appears on the invoice.",
+        "autocomplete": "name"
+      },
+      {
+        "name": "mobileNumber",
+        "label": "Mobile number",
+        "type": "tel",
+        "inputMode": "tel",
+        "required": true,
+        "maxLength": 10,
+        "pattern": "^[6-9][0-9]{9}$",
+        "errorMessage": "Enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
+        "autocomplete": "tel-national"
+      },
+      {
+        "name": "invoiceNumber",
+        "label": "Invoice number",
+        "type": "text",
+        "inputMode": "text",
+        "required": true,
+        "maxLength": 20,
+        "pattern": "^[A-Za-z0-9/-]{3,20}$",
+        "errorMessage": "Enter the invoice number printed at the top of your bill."
+      },
+      {
+        "name": "billAmount",
+        "label": "Bill amount (₹)",
+        "type": "number",
+        "inputMode": "numeric",
+        "required": true,
+        "min": 25000,
+        "errorMessage": "The bill amount must be ₹25,000 or more to qualify."
+      }
+    ],
+    "submitLabel": "Entry Submit Karein",
+    "confirmation": {
+      "title": "Entry mil gayi",
+      "message": "Shubham Jewellers aapka invoice verify karke Lucky Coupon WhatsApp par bhejega."
+    },
+    "termsNote": "Ek invoice par ek entry. Draw ki poori sharten showroom par uplabdh hain."
+  },
+  "connect": {
+    "title": "Showroom aaiye",
+    "body": "Shivaji Chowk, Satpur Lane, Sinnar. Private viewing ke liye pehle WhatsApp karein.",
+    "ctas": [
+      {
+        "label": "Call Karein",
+        "action": "call",
+        "target": ""
+      },
+      {
+        "label": "WhatsApp Karein",
+        "action": "whatsapp",
+        "target": "",
+        "whatsappTemplateKey": "generalEnquiry"
+      },
+      {
+        "label": "Raasta Dekhein",
+        "action": "maps",
+        "target": "https://www.google.com/maps/search/?api=1&query=Shubham+Jewellers+Shivaji+Chowk+Satpur+Lane+Sinnar+Nashik"
+      }
+    ]
+  },
+  "shareModal": {
+    "title": "Shubham Jewellers share karein",
+    "body": "QR scan karein ya link family ko bhejein.",
+    "qrValue": "https://retobiz.in/S002",
+    "copyLabel": "Link copy karein",
+    "copiedLabel": "Link copy ho gaya",
+    "poweredByLabel": "Showcase by Retobiz"
+  },
+  "uiCopy": {
+    "nav": {
+      "links": [
+        {
+          "label": "Collection",
+          "target": "collection"
+        },
+        {
+          "label": "Offers",
+          "target": "offers"
+        },
+        {
+          "label": "Bharosa",
+          "target": "bharosa"
+        },
+        {
+          "label": "Showroom",
+          "target": "visit"
+        }
+      ],
+      "saved": "Pasand",
+      "whatsapp": "WhatsApp Karein",
+      "share": "Share"
+    },
+    "theme": {
+      "label": "Theme",
+      "title": "Showroom ka andaaz chunein"
+    },
+    "sections": {
+      "offers": {
+        "title": "Aaj ke Offers",
+        "aside": "Opening season, Sinnar"
+      },
+      "browse": {
+        "title": "Kya dhoondh rahe hain?",
+        "aside": "Sab dekhein"
+      },
+      "collection": {
+        "title": "Collection",
+        "aside": "15 pieces, sab showroom mein"
+      },
+      "bharosa": {
+        "title": "Bharosa jo aap khud check karein"
+      },
+      "lucky": {
+        "cta": "Entry Bharein",
+        "stepsTitle": "Kaise kaam karta hai"
+      },
+      "visit": {
+        "addressLabel": "Pata",
+        "hoursLabel": "Samay",
+        "mapLabel": "Google Maps par kholein"
+      },
+      "story": {
+        "reviewsTitle": "Grahak kya kehte hain"
+      }
+    },
+    "catalogue": {
+      "filterAll": "Sab",
+      "enquire": "Enquiry",
+      "enquireLong": "WhatsApp par Poochhein",
+      "save": "Pasand Karein",
+      "saved": "Pasand hai",
+      "details": "Details Dekhein",
+      "empty": "Is filter mein abhi koi piece nahi. Doosra chunein.",
+      "count": "{count} pieces"
+    },
+    "quickView": {
+      "collectionLabel": "Collection",
+      "metalLabel": "Metal",
+      "certificationLabel": "Certificate",
+      "weightLabel": "Wazan",
+      "availabilityLabel": "Uplabdh",
+      "stonesLabel": "Stones",
+      "craftLabel": "Kaise bana hai"
+    },
+    "shortlist": {
+      "title": "Aapki pasand",
+      "emptyTitle": "Abhi kuch pasand nahi kiya",
+      "emptyBody": "Kisi bhi piece par dil dabaayein, phir poori list ek message mein showroom ko bhejein.",
+      "sendAll": "List WhatsApp par Bhejein",
+      "count": "{count} pieces",
+      "remove": "Hatayein"
+    },
+    "luckyBoxForm": {
+      "errorSummary": "{count} jagah sudhaar karein.",
+      "submitting": "Bhej rahe hain",
+      "done": "Theek hai",
+      "failed": "Entry nahi gayi. Internet check karke dobara koshish karein."
+    },
+    "share": {
+      "native": "Apps se share karein",
+      "qrAlt": "QR code jo {url} kholta hai"
+    },
+    "labels": {
+      "metal": {
+        "yellowGold": "Yellow gold",
+        "roseGold": "Rose gold",
+        "whiteGold": "White gold",
+        "platinum": "Platinum",
+        "silver925": "Sterling silver",
+        "twoTone": "Two-tone gold"
+      },
+      "certification": {
+        "IGI": "IGI certified",
+        "GIA": "GIA certified",
+        "BIS-HUID": "BIS hallmarked with HUID",
+        "none": "Not applicable"
+      },
+      "availability": {
+        "inStore": "Available in store",
+        "madeToOrder": "Made to order",
+        "viewingOnly": "Viewing by appointment"
+      },
+      "stone": {
+        "diamond": "Diamond",
+        "polki": "Polki diamond",
+        "kundan": "Kundan",
+        "ruby": "Ruby",
+        "emerald": "Emerald",
+        "pearl": "Pearl",
+        "none": "No stones"
+      },
+      "occasion": {
+        "bridal": "Bridal",
+        "daily": "Everyday",
+        "festive": "Festive",
+        "gifting": "Gifting",
+        "engagement": "Engagement"
+      },
+      "social": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "youtube": "YouTube",
+        "google": "Google reviews"
+      }
+    },
+    "a11y": {
+      "skip": "Content par jaayein",
+      "close": "Band karein",
+      "save": "{name} pasand karein",
+      "unsave": "{name} pasand se hatayein",
+      "savedCount": "{count} pasand",
+      "home": "{brandName}, upar jaayein",
+      "themeOption": "{name} theme",
+      "filters": "Collection filter"
+    },
+    "footer": {
+      "copyright": "© {year} {brandName}"
+    },
+    "reviews": {
+      "placeholderNote": "Placeholder review. Production build mein nahi dikhega.",
+      "ratingLabel": "{rating} out of 5"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+raw_assets/
+node_modules/
+dist/
+__pycache__/

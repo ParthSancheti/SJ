@@ -1,0 +1,170 @@
+/* =====================================================================
+   THEMES — same layout, different palette, type and tints.
+   Photos and floating pieces per theme come from storeData.json.
+   ===================================================================== */
+
+:root,
+[data-theme='shaadi'] {
+  color-scheme: light;
+  --bg: #fff7ec;
+  --surface: #ffffff;
+  --card: #fcebd5;
+  --card-2: #f8dcc6;
+  --ink: #2a1410;
+  --muted: #6e5046;
+  --accent: #8e1b2e;
+  --accent-ink: #fff7ec;
+  --gold: #e9a23b;
+  --gold-ink: #2a1410;
+  --line: rgba(42, 20, 16, 0.12);
+  --dark: #3b0d16;
+  --dark-ink: #ffefd6;
+  --dark-muted: #e6c9a8;
+  --shade: 46, 10, 16;
+  --offer-a: #fbbf47;
+  --offer-b: #f3743a;
+  --offer-ink: #2a1410;
+  --small-1: #fde2c8;
+  --small-2: #fbd5d5;
+  --tint-diamond: #f6e7dc;
+  --tint-gold: #fde6c4;
+  --tint-silver: #ece7e2;
+  --halo: rgba(255, 255, 255, 0.85);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.025em;
+  --display-style: normal;
+}
+
+[data-theme='heera'] {
+  color-scheme: dark;
+  --bg: #0f0d0c;
+  --surface: #181513;
+  --card: #1f1b18;
+  --card-2: #2a241f;
+  --ink: #f6f1e8;
+  --muted: #b3a795;
+  --accent: #e8cfa0;
+  --accent-ink: #0f0d0c;
+  --gold: #e8cfa0;
+  --gold-ink: #0f0d0c;
+  --line: rgba(246, 241, 232, 0.12);
+  --dark: #000000;
+  --dark-ink: #f6f1e8;
+  --dark-muted: #b3a795;
+  --shade: 0, 0, 0;
+  --offer-a: #2b241d;
+  --offer-b: #120f0c;
+  --offer-ink: #f6f1e8;
+  --small-1: #1f1b18;
+  --small-2: #241e1a;
+  --tint-diamond: #1d1a19;
+  --tint-gold: #221c14;
+  --tint-silver: #1b1b1d;
+  --halo: rgba(232, 207, 160, 0.16);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.01em;
+  --display-style: normal;
+}
+
+[data-theme='darbar'] {
+  color-scheme: dark;
+  --bg: #0e2f27;
+  --surface: #123a30;
+  --card: #164236;
+  --card-2: #1c4f41;
+  --ink: #f3ebd8;
+  --muted: #bcc7b6;
+  --accent: #d8b46a;
+  --accent-ink: #0e2f27;
+  --gold: #d8b46a;
+  --gold-ink: #0e2f27;
+  --line: rgba(243, 235, 216, 0.14);
+  --dark: #071d18;
+  --dark-ink: #f3ebd8;
+  --dark-muted: #bcc7b6;
+  --shade: 5, 24, 19;
+  --offer-a: #1f5a49;
+  --offer-b: #0b2a22;
+  --offer-ink: #f3ebd8;
+  --small-1: #164236;
+  --small-2: #1a4a3d;
+  --tint-diamond: #184538;
+  --tint-gold: #1d4a3a;
+  --tint-silver: #17403a;
+  --halo: rgba(216, 180, 106, 0.2);
+  --font-display: 'Marcellus', Georgia, serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: 0;
+  --display-style: normal;
+}
+
+[data-theme='gulabi'] {
+  color-scheme: light;
+  --bg: #fff5f5;
+  --surface: #ffffff;
+  --card: #fbe3e8;
+  --card-2: #efe3f7;
+  --ink: #2e1a22;
+  --muted: #6f5560;
+  --accent: #b4475e;
+  --accent-ink: #ffffff;
+  --gold: #f4b6c6;
+  --gold-ink: #2e1a22;
+  --line: rgba(46, 26, 34, 0.1);
+  --dark: #4a1d2c;
+  --dark-ink: #fff0f3;
+  --dark-muted: #f0c6d2;
+  --shade: 74, 29, 44;
+  --offer-a: #f9c9d6;
+  --offer-b: #d9c6f2;
+  --offer-ink: #2e1a22;
+  --small-1: #fde7ec;
+  --small-2: #ece4fb;
+  --tint-diamond: #f7e8f2;
+  --tint-gold: #fdebe4;
+  --tint-silver: #eeeaf6;
+  --halo: rgba(255, 255, 255, 0.9);
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.035em;
+  --display-style: normal;
+}
+
+[data-theme='chandi'] {
+  color-scheme: light;
+  --bg: #eef1f8;
+  --surface: #ffffff;
+  --card: #dfe5f2;
+  --card-2: #e7e3f0;
+  --ink: #151c33;
+  --muted: #4f5874;
+  --accent: #24366e;
+  --accent-ink: #ffffff;
+  --gold: #c9d3ea;
+  --gold-ink: #151c33;
+  --line: rgba(21, 28, 51, 0.12);
+  --dark: #142046;
+  --dark-ink: #eef1f8;
+  --dark-muted: #b9c3e0;
+  --shade: 14, 22, 52;
+  --offer-a: #c8d4f0;
+  --offer-b: #8fa3d6;
+  --offer-ink: #151c33;
+  --small-1: #e2e8f6;
+  --small-2: #e9e4f3;
+  --tint-diamond: #e6eaf4;
+  --tint-gold: #efe9df;
+  --tint-silver: #dde3f1;
+  --halo: rgba(255, 255, 255, 0.85);
+  --font-display: 'Young Serif', Georgia, serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.015em;
+  --display-style: normal;
+}

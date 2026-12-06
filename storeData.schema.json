@@ -1,0 +1,499 @@
+{
+  "$contract": {
+    "name": "Retobiz Jewellery Store CMS Contract",
+    "version": "2.0.0",
+    "typeNotation": "Values are types. Arrays show one item shape. No price keys anywhere.",
+    "forbiddenKeys": [
+      "price",
+      "mrp",
+      "discountPercent",
+      "salePrice",
+      "cart",
+      "checkout"
+    ],
+    "rules": [
+      "Every image path must exist under public/.",
+      "Every SKU referenced by themes, offers or browse tiles must exist in catalogue or floatingImages.",
+      "Reviews with isPlaceholder: true are dropped from production builds."
+    ]
+  },
+  "schemaVersion": "string",
+  "placeholderFields": [
+    "string"
+  ],
+  "tenantMeta": {
+    "storeCode": "string",
+    "category": "string",
+    "brandName": "string",
+    "monogram": "string",
+    "tagline": "string",
+    "defaultVariation": "string",
+    "allowedVariations": [
+      "string"
+    ],
+    "whatsappNumber": "string",
+    "phone": "string",
+    "address": {
+      "line1": "string",
+      "line2": "string",
+      "locality": "string",
+      "city": "string",
+      "district": "string",
+      "state": "string",
+      "pincode": "string",
+      "display": "string"
+    },
+    "geo": {
+      "lat": "number",
+      "lng": "number"
+    },
+    "mapsUrl": "string",
+    "hours": [
+      {
+        "days": "string",
+        "open": "string",
+        "close": "string",
+        "note": "string"
+      }
+    ],
+    "socials": [
+      {
+        "platform": "string",
+        "url": "string",
+        "handle": "string"
+      }
+    ],
+    "shareUrl": "string",
+    "seo": {
+      "title": "string",
+      "description": "string",
+      "ogImage": {
+        "id": "string",
+        "src": {
+          "mobile": "string",
+          "desktop": "string"
+        },
+        "alt": "string",
+        "aspect": "string",
+        "focalPoint": {
+          "x": "number",
+          "y": "number"
+        },
+        "placeholderGlyph": "string",
+        "hasAlpha": "boolean",
+        "toneVariants": {}
+      }
+    },
+    "locale": "string",
+    "retobizCredit": {
+      "label": "string",
+      "url": "string"
+    }
+  },
+  "whatsappTemplates": {
+    "productEnquiry": "string",
+    "generalEnquiry": "string",
+    "offerEnquiry": "string",
+    "shortlistEnquiry": "string",
+    "launchRsvp": "string"
+  },
+  "announcement": {
+    "text": "string",
+    "cta": {
+      "label": "string",
+      "action": "string",
+      "target": "string"
+    }
+  },
+  "themes": [
+    {
+      "id": "string",
+      "name": "string",
+      "swatch": [
+        "string"
+      ],
+      "hero": {
+        "image": {
+          "desktop": "string",
+          "tablet": "string",
+          "mobile": "string",
+          "alt": "string"
+        },
+        "eyebrow": "string",
+        "headline": "string",
+        "subheadline": "string",
+        "floating": [
+          "string"
+        ],
+        "video": "string"
+      },
+      "editorial": {
+        "image": {
+          "desktop": "string",
+          "tablet": "string",
+          "mobile": "string",
+          "alt": "string"
+        },
+        "line": "string",
+        "sub": "string"
+      },
+      "featuredCategory": "string"
+    }
+  ],
+  "defaultTheme": "string",
+  "floatingImages": {
+    "loose-diamond": {
+      "id": "string",
+      "src": "string",
+      "srcSmall": "string",
+      "alt": "string"
+    },
+    "gift-box": {
+      "id": "string",
+      "src": "string",
+      "srcSmall": "string",
+      "alt": "string"
+    }
+  },
+  "launchDates": [
+    {
+      "id": "string",
+      "label": "string",
+      "displayDate": "string"
+    }
+  ],
+  "heroCtas": {
+    "primary": {
+      "label": "string",
+      "action": "string",
+      "target": "string",
+      "whatsappTemplateKey": "string"
+    },
+    "secondary": {
+      "label": "string",
+      "action": "string",
+      "target": "string"
+    }
+  },
+  "heroBadge": {
+    "top": "string",
+    "bottom": "string"
+  },
+  "activeOffers": [
+    {
+      "id": "string",
+      "size": "string",
+      "type": "string",
+      "kicker": "string",
+      "title": "string",
+      "description": "string",
+      "badge": {
+        "value": "string",
+        "label": "string"
+      },
+      "pill": "string",
+      "visual": [
+        "string"
+      ],
+      "cta": {
+        "label": "string",
+        "action": "string",
+        "target": "string",
+        "whatsappTemplateKey": "string"
+      },
+      "validTo": "string",
+      "isActive": "boolean",
+      "sortOrder": "number"
+    }
+  ],
+  "browseTiles": [
+    {
+      "id": "string",
+      "label": "string",
+      "filter": {
+        "category": "string"
+      },
+      "image": "string"
+    }
+  ],
+  "categories": [
+    {
+      "id": "string",
+      "name": "string",
+      "tagline": "string",
+      "pieceCount": "number",
+      "purityLine": "string",
+      "sortOrder": "number"
+    }
+  ],
+  "collections": [
+    {
+      "id": "string",
+      "name": "string",
+      "categoryId": "string",
+      "description": "string"
+    }
+  ],
+  "catalogue": [
+    {
+      "sku": "string",
+      "slug": "string",
+      "name": "string",
+      "category": "string",
+      "collectionId": "string",
+      "type": "string",
+      "purityTag": "string",
+      "metal": "string",
+      "karat": "string",
+      "certification": "string",
+      "stones": [
+        {
+          "kind": "string",
+          "shape": "string",
+          "count": "number",
+          "caratApprox": "string"
+        }
+      ],
+      "weightApprox": "string",
+      "craftNote": "string",
+      "occasion": [
+        "string"
+      ],
+      "isFeatured": "boolean",
+      "isNew": "boolean",
+      "availability": "string",
+      "sortOrder": "number",
+      "image": {
+        "id": "string",
+        "src": "string",
+        "srcSmall": "string",
+        "alt": "string"
+      },
+      "tag": "string"
+    }
+  ],
+  "trustPillars": [
+    {
+      "id": "string",
+      "icon": "string",
+      "title": "string",
+      "body": "string"
+    }
+  ],
+  "brandStory": {
+    "eyebrow": "string",
+    "title": "string",
+    "paragraphs": [
+      "string"
+    ],
+    "signature": "string"
+  },
+  "reviews": [
+    {
+      "id": "string",
+      "author": "string",
+      "locality": "string",
+      "rating": "number",
+      "text": "string",
+      "occasion": "string",
+      "source": "string",
+      "date": "string",
+      "isPlaceholder": "boolean"
+    }
+  ],
+  "luckyBoxModule": {
+    "enabled": "boolean",
+    "phase": "number",
+    "title": "string",
+    "subtitle": "string",
+    "eligibility": "string",
+    "minBillAmount": "number",
+    "steps": [
+      {
+        "order": "number",
+        "label": "string"
+      }
+    ],
+    "fields": [
+      {
+        "name": "string",
+        "label": "string",
+        "type": "string",
+        "inputMode": "string",
+        "required": "boolean",
+        "maxLength": "number",
+        "pattern": "string",
+        "errorMessage": "string",
+        "autocomplete": "string"
+      }
+    ],
+    "submitLabel": "string",
+    "confirmation": {
+      "title": "string",
+      "message": "string"
+    },
+    "termsNote": "string"
+  },
+  "connect": {
+    "title": "string",
+    "body": "string",
+    "ctas": [
+      {
+        "label": "string",
+        "action": "string",
+        "target": "string"
+      }
+    ]
+  },
+  "shareModal": {
+    "title": "string",
+    "body": "string",
+    "qrValue": "string",
+    "copyLabel": "string",
+    "copiedLabel": "string",
+    "poweredByLabel": "string"
+  },
+  "uiCopy": {
+    "nav": {
+      "links": [
+        {
+          "label": "string",
+          "target": "string"
+        }
+      ],
+      "saved": "string",
+      "whatsapp": "string",
+      "share": "string"
+    },
+    "theme": {
+      "label": "string",
+      "title": "string"
+    },
+    "sections": {
+      "offers": {
+        "title": "string",
+        "aside": "string"
+      },
+      "browse": {
+        "title": "string",
+        "aside": "string"
+      },
+      "collection": {
+        "title": "string",
+        "aside": "string"
+      },
+      "bharosa": {
+        "title": "string"
+      },
+      "lucky": {
+        "cta": "string",
+        "stepsTitle": "string"
+      },
+      "visit": {
+        "addressLabel": "string",
+        "hoursLabel": "string",
+        "mapLabel": "string"
+      },
+      "story": {
+        "reviewsTitle": "string"
+      }
+    },
+    "catalogue": {
+      "filterAll": "string",
+      "enquire": "string",
+      "enquireLong": "string",
+      "save": "string",
+      "saved": "string",
+      "details": "string",
+      "empty": "string",
+      "count": "string"
+    },
+    "quickView": {
+      "collectionLabel": "string",
+      "metalLabel": "string",
+      "certificationLabel": "string",
+      "weightLabel": "string",
+      "availabilityLabel": "string",
+      "stonesLabel": "string",
+      "craftLabel": "string"
+    },
+    "shortlist": {
+      "title": "string",
+      "emptyTitle": "string",
+      "emptyBody": "string",
+      "sendAll": "string",
+      "count": "string",
+      "remove": "string"
+    },
+    "luckyBoxForm": {
+      "errorSummary": "string",
+      "submitting": "string",
+      "done": "string",
+      "failed": "string"
+    },
+    "share": {
+      "native": "string",
+      "qrAlt": "string"
+    },
+    "labels": {
+      "metal": {
+        "yellowGold": "string",
+        "roseGold": "string",
+        "whiteGold": "string",
+        "platinum": "string",
+        "silver925": "string",
+        "twoTone": "string"
+      },
+      "certification": {
+        "IGI": "string",
+        "GIA": "string",
+        "BIS-HUID": "string",
+        "none": "string"
+      },
+      "availability": {
+        "inStore": "string",
+        "madeToOrder": "string",
+        "viewingOnly": "string"
+      },
+      "stone": {
+        "diamond": "string",
+        "polki": "string",
+        "kundan": "string",
+        "ruby": "string",
+        "emerald": "string",
+        "pearl": "string",
+        "none": "string"
+      },
+      "occasion": {
+        "bridal": "string",
+        "daily": "string",
+        "festive": "string",
+        "gifting": "string",
+        "engagement": "string"
+      },
+      "social": {
+        "instagram": "string",
+        "facebook": "string",
+        "youtube": "string",
+        "google": "string"
+      }
+    },
+    "a11y": {
+      "skip": "string",
+      "close": "string",
+      "save": "string",
+      "unsave": "string",
+      "savedCount": "string",
+      "home": "string",
+      "themeOption": "string",
+      "filters": "string"
+    },
+    "footer": {
+      "copyright": "string"
+    },
+    "reviews": {
+      "placeholderNote": "string",
+      "ratingLabel": "string"
+    }
+  }
+}
