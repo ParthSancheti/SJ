@@ -6,15 +6,27 @@ import { fill } from './format.js';
  */
 
 const WA_BASE = 'https://wa.me/';
+const DEFAULT_DEMO_NUMBER = '919876543210';
 
-/** Digits only, as wa.me requires (no +, spaces or dashes). */
-export function normaliseNumber(raw) {
-  return String(raw ?? '').replace(/\D/g, '');
+/**
+ * Normalise any phone/WhatsApp input into clean E.164 digits without '+' (as wa.me requires).
+ * Strips formatting, normalises 10-digit Indian numbers to `91...`, and replaces all-zero
+ * or malformed demo numbers (e.g. `910000000000`) with a valid-format demo fallback.
+ */
+export function normaliseNumber(raw, fallback = DEFAULT_DEMO_NUMBER) {
+  let digits = String(raw ?? '').replace(/\D/g, '');
+  if (digits.startsWith('00')) digits = digits.slice(2);
+  if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+  if (/^[6-9]\d{9}$/.test(digits)) digits = `91${digits}`;
+  const isAllZero = /^0+$/.test(digits) || /^910+$/.test(digits);
+  const isMalformed = digits.length < 10 || digits.length > 15 || isAllZero;
+  return isMalformed ? fallback : digits;
 }
 
 export function waLink(number, text) {
   const n = normaliseNumber(number);
-  const q = text ? `?text=${encodeURIComponent(text)}` : '';
+  const cleanedText = typeof text === 'string' ? text.trim() : '';
+  const q = cleanedText ? `?text=${encodeURIComponent(cleanedText)}` : '';
   return `${WA_BASE}${n}${q}`;
 }
 

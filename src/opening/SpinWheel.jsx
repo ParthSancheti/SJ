@@ -102,7 +102,7 @@ function drawFace(segments, size, dpr, fonts) {
   return c;
 }
 
-const ease = (x) => 1 - (1 - x) ** 4;
+const ease = (x) => 1 - (1 - x) ** 4.2;
 
 const SpinWheel = forwardRef(function SpinWheel({ segments, onRequest, onLand, reduced = false, disabled = false }, ref) {
   const hostRef = useRef(null);

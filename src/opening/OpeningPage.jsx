@@ -45,7 +45,9 @@ function openGift(openDrawTheater, game, from) {
 
 function OpeningHero({ invite }) {
   const { store, themeData, openDrawTheater, drawTemplate, navigateToSection } = useApp();
-  const { gift } = useGiftState();
+  const { giftFor } = useGiftState();
+  const activeGame = GAMES.find((g) => g.id === drawTemplate) ?? GAMES[0];
+  const gift = giftFor(activeGame.id);
   const cd = useCountdown(store.openingRewards?.opensAt);
   const img = themeData.hero.image;
   const prizes = rewardPool(store);
@@ -90,14 +92,16 @@ function OpeningHero({ invite }) {
               <button
                 type="button"
                 className={`go-ticket ${gift ? 'is-unlocked' : ''}`}
-                onClick={() => openGift(openDrawTheater, drawTemplate, 'hero-ticket')}
+                onClick={() => openGift(openDrawTheater, activeGame.id, 'hero-ticket')}
               >
                 <span className="go-ticket__art" aria-hidden="true">
-                  <img src="/assets/opening/gift-box-200.webp" alt="" />
+                  <img src={activeGame.thumb} alt="" />
                 </span>
                 <span className="go-ticket__text">
-                  <span className="go-ticket__kicker">{gift ? 'Aapka gift khul chuka hai' : '1 opening gift aapke naam'}</span>
-                  <span className="go-ticket__title">{gift ? gift.reward.title : 'Kholiye aur jeetiye'}</span>
+                  <span className="go-ticket__kicker">
+                    {gift ? `${activeGame.label} gift khul chuka hai` : `${activeGame.label} · 1 gift aapke naam`}
+                  </span>
+                  <span className="go-ticket__title">{gift ? gift.reward.title : `${activeGame.action} aur jeetiye`}</span>
                   {!gift ? (
                     <span className="go-ticket__prizes">
                       {prizes.map((p) => <span key={p.id}>{p.big}</span>)}
@@ -109,7 +113,7 @@ function OpeningHero({ invite }) {
                 <span className="go-ticket__go" aria-hidden="true"><Icon name="arrowRight" size={20} /></span>
               </button>
               <div className="go-hero__actions">
-                <button type="button" className="go-btn go-btn--primary go-btn--lg go-btn--shine" onClick={() => openGift(openDrawTheater, drawTemplate, 'hero-cta')}>
+                <button type="button" className="go-btn go-btn--primary go-btn--lg go-btn--shine" onClick={() => openGift(openDrawTheater, activeGame.id, 'hero-cta')}>
                   <Icon name="gift" size={20} /> {gift ? 'Mera gift dekhiye' : 'Apna gift kholiye'}
                 </button>
                 <button type="button" className="go-btn go-btn--glass go-btn--lg" onClick={() => navigateToSection('visit')}>
@@ -158,10 +162,12 @@ function MiniBox() {
 const ART = { box: MiniBox, wheel: MiniWheel, scratch: MiniScratch };
 
 function GiftBand() {
-  const { store, openDrawTheater, drawTemplate } = useApp();
-  const { gift } = useGiftState();
+  const { store, openDrawTheater, drawTemplate, setDrawTemplate } = useApp();
+  const { gifts, giftFor } = useGiftState();
   const prizes = rewardPool(store);
   const ordered = [...GAMES].sort((a, b) => (a.id === drawTemplate ? -1 : b.id === drawTemplate ? 1 : 0));
+  const featuredGift = giftFor(drawTemplate) ?? gifts.box ?? gifts.wheel ?? gifts.scratch;
+  const featuredMeta = GAMES.find((g) => g.id === featuredGift?.game);
 
   return (
     <section className="go-gifts" id="gifts" aria-labelledby="go-gifts-title">
@@ -175,20 +181,20 @@ function GiftBand() {
           <p className="go-lead">Jo khel pasand ho, chuniye. Gift code turant milega, aur showroom par bill mein lagega.</p>
         </div>
 
-        {gift ? (
+        {featuredGift ? (
           <div className="go-unlocked">
-            <PrizeGlyph icon={gift.reward.icon} />
+            <PrizeGlyph icon={featuredGift.reward.icon} />
             <div className="go-unlocked__text">
-              <p className="go-unlocked__kicker">Aapka gift khul chuka hai</p>
-              <p className="go-unlocked__title">{gift.reward.title}</p>
-              <p className="go-unlocked__code">Code <strong>{gift.code}</strong></p>
+              <p className="go-unlocked__kicker">{featuredMeta?.label ?? 'Opening'} gift khul chuka hai</p>
+              <p className="go-unlocked__title">{featuredGift.reward.title}</p>
+              <p className="go-unlocked__code">Code <strong>{featuredGift.code}</strong></p>
             </div>
             <div className="go-unlocked__actions">
-              <a className="go-btn go-btn--wa" href={giftWhatsAppLink(store, gift)} target="_blank" rel="noopener noreferrer"
-                onClick={() => track('reward_whatsapp', { rewardId: gift.reward.id, from: 'band' })}>
+              <a className="go-btn go-btn--wa" href={giftWhatsAppLink(store, featuredGift)} target="_blank" rel="noopener noreferrer"
+                onClick={() => track('reward_whatsapp', { rewardId: featuredGift.reward.id, from: 'band' })}>
                 <Icon name="whatsapp" size={18} /> WhatsApp par save karein
               </a>
-              <button type="button" className="go-btn go-btn--glass" onClick={() => openGift(openDrawTheater, gift.game ?? 'box', 'band-view')}>
+              <button type="button" className="go-btn go-btn--glass" onClick={() => openGift(openDrawTheater, featuredGift.game ?? 'box', 'band-view')}>
                 Gift dekhiye
               </button>
             </div>
@@ -196,17 +202,27 @@ function GiftBand() {
         ) : null}
 
         <ul className="go-games" role="list">
-          {ordered.map((g, i) => {
+          {ordered.map((g) => {
             const Art = ART[g.id];
+            const gameGift = giftFor(g.id);
             return (
               <li key={g.id}>
-                <button type="button" className={`go-game ${i === 0 ? 'is-featured' : ''}`} onClick={() => openGift(openDrawTheater, g.id, 'band-card')}>
+                <button
+                  type="button"
+                  className={`go-game ${g.id === drawTemplate ? 'is-featured' : ''} ${gameGift ? 'is-unlocked' : ''}`}
+                  onClick={() => {
+                    setDrawTemplate(g.id);
+                    openGift(openDrawTheater, g.id, 'band-card');
+                  }}
+                >
                   <span className="go-game__art"><Art /></span>
                   <span className="go-game__body">
                     <span className="go-game__name">{g.label}</span>
-                    <span className="go-game__line">{g.line}</span>
+                    <span className="go-game__line">{gameGift ? `Unlocked: ${gameGift.reward.title}` : g.line}</span>
                   </span>
-                  <span className="go-game__cta">{gift ? 'Khelna hai' : 'Kholiye'} <Icon name="arrowRight" size={16} /></span>
+                  <span className="go-game__cta">
+                    {gameGift ? `${gameGift.reward.big} · Dekhiye` : g.action} <Icon name="arrowRight" size={16} />
+                  </span>
                 </button>
               </li>
             );

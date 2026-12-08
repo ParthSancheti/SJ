@@ -5,15 +5,17 @@ import { useApp } from '../context/AppContext.jsx';
 import { haptic } from '../lib/haptics.js';
 import { sfx } from '../lib/sfx.js';
 import { track } from '../lib/api.js';
-import { useGiftState } from './giftState.jsx';
+import { GAMES, useGiftState } from './giftState.jsx';
 
 /**
  * Sticky gift bar (Grand Opening theme). Appears once the hero has scrolled away,
- * so the gift is one thumb-tap away on every screen. Shows the code after unlock.
+ * so the selected opening gift game (or unlocked prize) is one thumb-tap away.
  */
 export default function GiftDock() {
   const { store, theme, overlay, openDrawTheater, drawTemplate } = useApp();
-  const { gift } = useGiftState();
+  const { giftFor } = useGiftState();
+  const activeGame = GAMES.find((g) => g.id === drawTemplate) ?? GAMES[0];
+  const gift = giftFor(activeGame.id);
   const location = useLocation();
   const [show, setShow] = useState(false);
   const enabled = theme === 'grand-opening' && store.luckyBoxModule?.enabled && !location.pathname.includes('/offer/');
@@ -23,8 +25,12 @@ export default function GiftDock() {
     let raf = 0;
     const check = () => {
       raf = 0;
+      const heroEl = document.getElementById('top');
+      const pastHero = heroEl
+        ? heroEl.getBoundingClientRect().bottom <= 90
+        : window.scrollY > window.innerHeight * 0.85;
       const nearEnd = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 220;
-      setShow(window.scrollY > window.innerHeight * 0.65 && !nearEnd);
+      setShow(pastHero && !nearEnd);
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -49,19 +55,23 @@ export default function GiftDock() {
         onClick={() => {
           haptic('medium');
           sfx.unlock();
-          track('gift_view', { from: 'dock' });
-          openDrawTheater(gift?.game ?? drawTemplate);
+          track('gift_view', { from: 'dock', game: activeGame.id });
+          openDrawTheater(activeGame.id);
         }}
       >
         <span className="gift-dock__art" aria-hidden="true">
-          <img src="/assets/opening/gift-box-200.webp" alt="" />
+          <img src={activeGame.thumb} alt="" />
         </span>
         <span className="gift-dock__text">
-          <span className="gift-dock__kicker">{gift ? `Code ${gift.code}` : 'Opening gift ready hai'}</span>
-          <span className="gift-dock__title">{gift ? gift.reward.title : 'Tap karke kholiye'}</span>
+          <span className="gift-dock__kicker">
+            {gift ? `${activeGame.label} · ${gift.code}` : `${activeGame.label} ready hai`}
+          </span>
+          <span className="gift-dock__title">
+            {gift ? gift.reward.title : activeGame.line}
+          </span>
         </span>
         <span className="gift-dock__go">
-          {gift ? 'Dekhiye' : 'Kholiye'} <Icon name="arrowRight" size={16} />
+          {gift ? 'Dekhiye' : activeGame.action} <Icon name="arrowRight" size={16} />
         </span>
       </button>
     </div>

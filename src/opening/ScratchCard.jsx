@@ -75,9 +75,10 @@ export default function ScratchCard({ children, onStart, onReveal, threshold = 0
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const dustRef = useRef(null);
-  const st = useRef({ drawing: false, last: null, moves: 0, started: false, done: revealed, dpr: 1, w: 0, h: 0, lastDust: 0 });
+  const st = useRef({ drawing: false, last: null, moves: 0, started: false, done: revealed, dpr: 1, w: 0, h: 0, lastDust: 0, timers: [] });
   const [cleared, setCleared] = useState(revealed);
   const [progress, setProgress] = useState(0);
+  const [stylus, setStylus] = useState(null);
   const cb = useRef({ onStart, onReveal });
   cb.current = { onStart, onReveal };
 
@@ -87,6 +88,7 @@ export default function ScratchCard({ children, onStart, onReveal, threshold = 0
     if (!wrap || !c || st.current.done) return;
     const w = wrap.clientWidth;
     const h = wrap.clientHeight;
+    if (!w || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     c.width = Math.round(w * dpr);
     c.height = Math.round(h * dpr);
@@ -99,6 +101,16 @@ export default function ScratchCard({ children, onStart, onReveal, threshold = 0
   useEffect(() => {
     paint();
     document.fonts?.ready?.then(paint);
+    const wrap = wrapRef.current;
+    const ro = wrap && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => {
+      if (!st.current.started && !st.current.done && wrap.clientWidth !== st.current.w) paint();
+    }) : null;
+    if (ro && wrap) ro.observe(wrap);
+    return () => {
+      ro?.disconnect();
+      st.current.timers.forEach(clearTimeout);
+      st.current.timers = [];
+    };
   }, [paint]);
 
   const finish = useCallback(() => {
@@ -144,7 +156,8 @@ export default function ScratchCard({ children, onStart, onReveal, threshold = 0
       d.style.setProperty('--dy', `${20 + Math.random() * 40}px`);
       d.style.setProperty('--s', `${0.5 + Math.random()}`);
       host.appendChild(d);
-      setTimeout(() => d.remove(), 700);
+      const id = setTimeout(() => d.remove(), 700);
+      st.current.timers.push(id);
     }
   };
 
@@ -152,6 +165,7 @@ export default function ScratchCard({ children, onStart, onReveal, threshold = 0
     const s = st.current;
     const c = canvasRef.current;
     if (!c) return;
+    setStylus({ x, y });
     const g = c.getContext('2d');
     g.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
     g.globalCompositeOperation = 'destination-out';
@@ -202,6 +216,7 @@ export default function ScratchCard({ children, onStart, onReveal, threshold = 0
   const onUp = () => {
     st.current.drawing = false;
     st.current.last = null;
+    setStylus(null);
     if (!st.current.done) {
       const p = measure();
       setProgress(p);
@@ -233,6 +248,9 @@ export default function ScratchCard({ children, onStart, onReveal, threshold = 0
         />
         <span className="scratch__sheen" aria-hidden="true" />
         <span className="scratch__dusthost" ref={dustRef} aria-hidden="true" />
+        {stylus && !cleared ? (
+          <span className="scratch__coin" style={{ left: `${stylus.x}px`, top: `${stylus.y}px` }} aria-hidden="true" />
+        ) : null}
       </div>
       <div className="scratch__meta">
         <div className="scratch__bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label="Foil removed">

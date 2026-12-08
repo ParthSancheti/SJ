@@ -1,11 +1,35 @@
 import { useCallback, useEffect, useState } from 'react';
 import store from '../data/storeData.json';
-import { readSavedGift } from '../lib/rewards.js';
+import { readAllSavedGifts } from '../lib/rewards.js';
 
 export const GAMES = [
-  { id: 'box', label: 'Lucky Box', line: '3 tap, aur dhakkan khulega', thumb: '/assets/opening/gift-box-200.webp' },
-  { id: 'wheel', label: 'Spin Wheel', line: 'Ghumaiye, cut-cut sunte rahiye', thumb: '/assets/opening/wheel-200.webp' },
-  { id: 'scratch', label: 'Scratch Card', line: 'Sone ki parat ghisiye', thumb: '/assets/opening/scratch-200.webp' },
+  {
+    id: 'box',
+    label: 'Lucky Box',
+    line: '3 tap, aur dhakkan khulega',
+    thumb: '/assets/opening/gift-box-200.webp',
+    action: 'Kholiye',
+    revealBadge: '3D Velvet Box Unlocked',
+    revealTitle: 'Box khul gaya!',
+  },
+  {
+    id: 'wheel',
+    label: 'Spin Wheel',
+    line: 'Ghumaiye, cut-cut sunte rahiye',
+    thumb: '/assets/opening/wheel-200.webp',
+    action: 'Ghumaiye',
+    revealBadge: 'Fortune Wheel Landed',
+    revealTitle: 'Wheel ruk gaya!',
+  },
+  {
+    id: 'scratch',
+    label: 'Scratch Card',
+    line: 'Sone ki parat ghisiye',
+    thumb: '/assets/opening/scratch-200.webp',
+    action: 'Ghisiye',
+    revealBadge: '24K Foil Pass Scratched',
+    revealTitle: 'Parat hat gayi!',
+  },
 ];
 
 const subs = new Set();
@@ -13,11 +37,11 @@ export function notifyGift() {
   subs.forEach((fn) => fn());
 }
 
-/** Saved gift for this device, live-updated across the page when a game reveals it. */
-export function useGiftState() {
-  const [gift, setGift] = useState(() => readSavedGift(store));
+/** Per-game saved gifts for this device, live-updated across the page when any mode reveals a reward. */
+export function useGiftState(game) {
+  const [gifts, setGifts] = useState(() => readAllSavedGifts(store));
   useEffect(() => {
-    const fn = () => setGift(readSavedGift(store));
+    const fn = () => setGifts(readAllSavedGifts(store));
     subs.add(fn);
     const onStorage = (e) => {
       if (e.key?.startsWith('retobiz:opening-gift')) fn();
@@ -29,7 +53,10 @@ export function useGiftState() {
     };
   }, []);
   const refresh = useCallback(() => notifyGift(), []);
-  return { gift, refresh };
+  const giftFor = useCallback((id) => gifts[id] ?? null, [gifts]);
+  const gift = game ? gifts[game] ?? null : gifts.box ?? gifts.wheel ?? gifts.scratch ?? null;
+  const unlockedCount = Object.values(gifts).filter(Boolean).length;
+  return { gift, gifts, giftFor, unlockedCount, refresh };
 }
 
 const GLYPHS = {
