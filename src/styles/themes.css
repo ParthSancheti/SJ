@@ -36,14 +36,13 @@
   --tint-gold: linear-gradient(155deg, #fff5dc 0%, #fbe0a2 100%);
   --tint-silver: linear-gradient(155deg, #f5f2ed 0%, #eae2d6 100%);
   --halo: rgba(248, 213, 110, 0.65);
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
   --display-weight: 600;
   --display-tracking: -0.025em;
   --display-style: normal;
 }
 
-[data-theme='grand-opening'],
 [data-theme='heera'] {
   color-scheme: dark;
   --bg: #080706;
@@ -77,9 +76,50 @@
   --tint-silver: linear-gradient(155deg, #1b1b1e 0%, #131316 100%);
   --halo: rgba(247, 212, 114, 0.34);
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
   --display-weight: 600;
   --display-tracking: -0.01em;
+  --display-style: normal;
+}
+
+/* Grand Opening: ivory silk, oxblood velvet, champagne gold, a touch of marigold.
+   Light and celebratory by default; the gift band and modal go dark velvet. */
+[data-theme='grand-opening'] {
+  color-scheme: light;
+  --bg: #fbf6ee;
+  --surface: #ffffff;
+  --card: #f6ecdc;
+  --card-2: #efdcbc;
+  --ink: #2a1214;
+  --muted: #6e4f45;
+  --accent: #7a1424;
+  --accent-grad: linear-gradient(135deg, #8e1a2c 0%, #6a0f1e 60%, #4a0a15 100%);
+  --accent-ink: #fff6e6;
+  --gold: #b8873b;
+  --gold-grad: linear-gradient(135deg, #fbecc2 0%, #e2bb6f 45%, #b8873b 100%);
+  --gold-grad-soft: linear-gradient(145deg, #fffaf0 0%, #f8ead0 56%, #f1dcb2 100%);
+  --gold-ink: #2a1214;
+  --line: rgba(122, 20, 36, 0.14);
+  --dark: #3a0812;
+  --dark-grad: radial-gradient(120% 80% at 50% 0%, #6e1224 0%, #3a0812 55%, #22050b 100%);
+  --dark-ink: #fff3dc;
+  --dark-muted: #ecd2b0;
+  --shade: 34, 6, 12;
+  --offer-a: #f8e2b0;
+  --offer-b: #e0b465;
+  --offer-ink: #2a1214;
+  --small-1: #fbf0dc;
+  --small-1-b: #f2dbb0;
+  --small-2: #fbeee6;
+  --small-2-b: #f1d3c4;
+  --tint-diamond: linear-gradient(155deg, #fffaf2 0%, #f3e6d2 100%);
+  --tint-gold: linear-gradient(155deg, #fff6e2 0%, #f6dfae 100%);
+  --tint-silver: linear-gradient(155deg, #f7f3ee 0%, #ebe3d8 100%);
+  --halo: rgba(226, 187, 111, 0.55);
+  --font-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-body: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --display-weight: 560;
+  --display-tracking: -0.02em;
   --display-style: normal;
 }
 
@@ -116,7 +156,7 @@
   --tint-silver: linear-gradient(155deg, #19443e 0%, #12342f 100%);
   --halo: rgba(223, 188, 112, 0.28);
   --font-display: 'Marcellus', Georgia, serif;
-  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
   --display-weight: 400;
   --display-tracking: 0;
   --display-style: normal;
@@ -154,8 +194,8 @@
   --tint-gold: linear-gradient(155deg, #fff2e8 0%, #fae0cf 100%);
   --tint-silver: linear-gradient(155deg, #f3eff8 0%, #e9e2f2 100%);
   --halo: rgba(255, 240, 224, 0.85);
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
   --display-weight: 700;
   --display-tracking: -0.035em;
   --display-style: normal;
@@ -194,7 +234,7 @@
   --tint-silver: linear-gradient(155deg, #eaeef8 0%, #d8e0ef 100%);
   --halo: rgba(255, 250, 238, 0.85);
   --font-display: 'Young Serif', Georgia, serif;
-  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
   --display-weight: 400;
   --display-tracking: -0.015em;
   --display-style: normal;

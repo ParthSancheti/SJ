@@ -64,7 +64,7 @@ export default function CustomizeMenu() {
           <div className="customize-menu__group">
             <p className="customize-menu__heading">Showroom view</p>
             <div className="customize-menu__row" role="group" aria-label="Page layout">
-              {(allowStagePreview ? [['opening', 'Opening'], ['invite', 'Invite']] : [['spotlight', 'Spotlight']]).map(([value, label]) => {
+              {(allowStagePreview ? [['opening', 'Grand Opening']] : [['spotlight', 'Spotlight']]).map(([value, label]) => {
                 const active = mode === 'spotlight' && (value === 'spotlight' || stage === value);
                 return (
                   <button
@@ -123,6 +123,20 @@ export default function CustomizeMenu() {
             <div className="customize-menu__group">
               <p className="customize-menu__heading">Showroom Controls</p>
               <div className="customize-menu__row">
+                {allowStagePreview ? (
+                  <button
+                    type="button"
+                    className={`customize-menu__pill ${mode === 'spotlight' && stage === 'invite' ? 'is-on' : ''}`}
+                    aria-pressed={mode === 'spotlight' && stage === 'invite'}
+                    onClick={() => {
+                      haptic('light');
+                      setStage(mode === 'spotlight' && stage === 'invite' ? 'opening' : 'invite');
+                      setOpen(false);
+                    }}
+                  >
+                    Invite preview
+                  </button>
+                ) : null}
                 {allowOffersControl ? (
                   <button
                     type="button"
@@ -142,9 +156,9 @@ export default function CustomizeMenu() {
 
           {allowStagePreview && (
             <label className="customize-menu__group customize-menu__draw">
-              <span className="customize-menu__heading">Opening draw</span>
+              <span className="customize-menu__heading">Default gift game</span>
               <select value={drawTemplate} onChange={(event) => setDrawTemplate(event.target.value)}>
-                <option value="box">Gift Box</option>
+                <option value="box">Lucky Box (3D)</option>
                 <option value="wheel">Spin Wheel</option>
                 <option value="scratch">Scratch Card</option>
               </select>

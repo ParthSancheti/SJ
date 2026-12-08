@@ -11,7 +11,7 @@
   border-top: 1px solid var(--line);
 }
 
-[data-theme='grand-opening'] .se-gallery {
+[data-theme='go-legacy'] .se-gallery {
   background:
     radial-gradient(ellipse 80% 50% at 50% 0%, rgba(242, 201, 93, 0.14), transparent 64%),
     linear-gradient(180deg, #120C06 0%, #1B1209 55%, #120C06 100%);
@@ -54,7 +54,7 @@
   grid-template-rows: auto 1fr;
 }
 
-[data-theme='grand-opening'] .se-gallery__item {
+[data-theme='go-legacy'] .se-gallery__item {
   background: linear-gradient(155deg, #281A0D 0%, #170F07 100%);
   border-color: rgba(242, 201, 93, 0.28);
 }
@@ -122,7 +122,7 @@
 }
 
 .se-gallery__item.is-featured figcaption span,
-[data-theme='grand-opening'] .se-gallery__item figcaption span {
+[data-theme='go-legacy'] .se-gallery__item figcaption span {
   color: #F2C95D;
 }
 
@@ -145,12 +145,12 @@
 }
 
 /* Centered Section Header alignment for Signature Diamond Preview */
-[data-theme='grand-opening'] .se-signature .se-section-head {
+[data-theme='go-legacy'] .se-signature .se-section-head {
   text-align: center;
   display: grid;
   justify-items: center;
 }
-[data-theme='grand-opening'] .se-signature .se-signature__grid {
+[data-theme='go-legacy'] .se-signature .se-signature__grid {
   max-width: 1120px;
   margin-inline: auto;
 }
@@ -190,7 +190,7 @@
   color: var(--ink);
 }
 
-[data-theme='grand-opening'] .lucky--tactile {
+[data-theme='go-legacy'] .lucky--tactile {
   background:
     radial-gradient(ellipse 75% 65% at 25% 20%, rgba(242, 201, 93, 0.16), transparent 60%),
     linear-gradient(155deg, #2B1C0E 0%, #160F08 62%, #2E1D0C 100%);
@@ -212,7 +212,7 @@
   align-content: start;
 }
 
-[data-theme='grand-opening'] .lucky--tactile .lucky__sub {
+[data-theme='go-legacy'] .lucky--tactile .lucky__sub {
   color: #DEC9A8;
 }
 
@@ -451,7 +451,7 @@
   line-height: 1.48;
 }
 
-[data-theme='grand-opening'] .draw-exp__summary {
+[data-theme='go-legacy'] .draw-exp__summary {
   color: #D5C4AE;
 }
 

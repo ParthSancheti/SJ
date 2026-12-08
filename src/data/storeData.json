@@ -11,7 +11,8 @@
     "shareModal.qrValue",
     "activeOffers (confirm each offer with the store)",
     "brandStory",
-    "reviews"
+    "reviews",
+    "openingRewards.prizes (confirm each gift and its weight with the store)"
   ],
   "tenantMeta": {
     "storeCode": "S002",
@@ -101,7 +102,8 @@
     "generalEnquiry": "Namaste {brandName}, main showroom aana chahta/chahti hoon. Kaunsa time theek rahega?",
     "offerEnquiry": "Namaste {brandName}, mujhe is offer ke baare mein batayein: {offerTitle}.",
     "shortlistEnquiry": "Namaste {brandName}, maine ye pieces pasand kiye hain, showroom mein dekhna chahta/chahti hoon:\n{itemList}",
-    "launchRsvp": "Namaste {brandName}, main naye Diamond Showroom ki opening par aana chahta/chahti hoon. Guest list mein naam jod dijiye."
+    "launchRsvp": "Namaste {brandName}, main naye Diamond Showroom ki opening par aana chahta/chahti hoon. Guest list mein naam jod dijiye.",
+    "giftClaim": "Namaste {brandName}, mujhe website par opening gift mila hai: {rewardTitle}. Gift code: {code}. Showroom aakar lagwana hai."
   },
   "announcement": {
     "text": "Diamond Showroom ka Grand Opening 30 Dec ko. Opening offers 12 Dec se shuru.",
@@ -172,10 +174,10 @@
       },
       "editorial": {
         "image": {
-          "desktop": "/assets/hero/gulabi-1536.webp",
-          "tablet": "/assets/hero/gulabi-1024.webp",
-          "mobile": "/assets/hero/gulabi-mobile.webp",
-          "alt": "A young woman in a lilac kurta wearing rose gold diamond studs, a tennis bracelet and a solitaire ring"
+          "desktop": "/assets/hero/heera-ed-1536.webp",
+          "tablet": "/assets/hero/heera-ed-1024.webp",
+          "mobile": "/assets/hero/heera-ed-mobile.webp",
+          "alt": "A woman in a black silk saree wearing a diamond necklace, chandelier earrings and a tennis bracelet"
         },
         "line": "Ek heera, poori zindagi.",
         "sub": "Engagement se anniversary tak."
@@ -207,10 +209,10 @@
       },
       "editorial": {
         "image": {
-          "desktop": "/assets/hero/shaadi-1536.webp",
-          "tablet": "/assets/hero/shaadi-1024.webp",
-          "mobile": "/assets/hero/shaadi-mobile.webp",
-          "alt": "A bride in a maroon silk lehenga wearing a 22K gold temple necklace and jhumkas, lit by diyas"
+          "desktop": "/assets/hero/darbar-ed-1536.webp",
+          "tablet": "/assets/hero/darbar-ed-1024.webp",
+          "mobile": "/assets/hero/darbar-ed-mobile.webp",
+          "alt": "A bride in an emerald Banarasi saree wearing a polki choker with emerald drops and a maang tikka"
         },
         "line": "Darbar wali shaan, aaj ki dulhan ke liye.",
         "sub": "Bridal private viewing, appointment par."
@@ -242,10 +244,10 @@
       },
       "editorial": {
         "image": {
-          "desktop": "/assets/hero/noir-1536.webp",
-          "tablet": "/assets/hero/noir-1024.webp",
-          "mobile": "/assets/hero/noir-mobile.webp",
-          "alt": "A woman in a black silk saree wearing a diamond necklace and diamond drop earrings"
+          "desktop": "/assets/hero/gulabi-ed-1536.webp",
+          "tablet": "/assets/hero/gulabi-ed-1024.webp",
+          "mobile": "/assets/hero/gulabi-ed-mobile.webp",
+          "alt": "A young woman in a blush linen shirt laughing over chai, wearing rose gold diamond studs, a tennis bracelet and a solitaire"
         },
         "line": "Chhota sa heera, badi si muskaan.",
         "sub": "Gifting ke liye perfect."
@@ -277,10 +279,10 @@
       },
       "editorial": {
         "image": {
-          "desktop": "/assets/hero/emerald-1536.webp",
-          "tablet": "/assets/hero/emerald-1024.webp",
-          "mobile": "/assets/hero/emerald-mobile.webp",
-          "alt": "A bride in an ivory and green silk saree wearing a polki choker with emerald drops"
+          "desktop": "/assets/hero/chandi-ed-1536.webp",
+          "tablet": "/assets/hero/chandi-ed-1024.webp",
+          "mobile": "/assets/hero/chandi-ed-mobile.webp",
+          "alt": "Oxidised silver ghungroo payal, stacked bangles and a kamarbandh against an indigo block-printed saree"
         },
         "line": "Purani kala, naya andaaz.",
         "sub": "Kamarbandh se toe rings tak."
@@ -289,17 +291,17 @@
     },
     {
       "id": "grand-opening",
-      "name": "Grand Opening Special Edition",
+      "name": "Grand Opening",
       "swatch": [
-        "#100E10",
-        "#FFE8A8"
+        "#7A1424",
+        "#F3DFA9"
       ],
       "hero": {
         "image": {
-          "desktop": "/assets/hero/noir-1536.webp",
-          "tablet": "/assets/hero/noir-1024.webp",
-          "mobile": "/assets/hero/noir-mobile.webp",
-          "alt": "A woman in a black silk saree wearing a diamond necklace and diamond drop earrings"
+          "desktop": "/assets/opening/opening-wide-1480.webp",
+          "tablet": "/assets/opening/opening-wide-1024.webp",
+          "mobile": "/assets/opening/opening-portrait-1080.webp",
+          "alt": "A woman in an ivory silk saree cutting the gold ribbon at the new Shubham Jewellers showroom"
         },
         "eyebrow": "Sinnar ka pehla Diamond Showroom",
         "headline": "Sinnar, heere dekhne aaiye.",
@@ -312,13 +314,13 @@
       },
       "editorial": {
         "image": {
-          "desktop": "/assets/hero/gulabi-1536.webp",
-          "tablet": "/assets/hero/gulabi-1024.webp",
-          "mobile": "/assets/hero/gulabi-mobile.webp",
-          "alt": "A young woman in a lilac kurta wearing rose gold diamond studs, a tennis bracelet and a solitaire ring"
+          "desktop": "/assets/opening/showroom-1480.webp",
+          "tablet": "/assets/opening/showroom-1024.webp",
+          "mobile": "/assets/opening/showroom-1024.webp",
+          "alt": "The new diamond showroom decorated with marigold and jasmine for its opening"
         },
-        "line": "Ek heera, poori zindagi.",
-        "sub": "Engagement se anniversary tak."
+        "line": "Naya showroom, aapke swagat mein.",
+        "sub": "30 December se Shivaji Chowk par. Parivaar ke saath aaiye."
       },
       "featuredCategory": "diamond"
     }
@@ -1619,17 +1621,9 @@
     "previewTheme": "grand-opening",
     "headline": "Sinnar, heere dekhne aaiye.",
     "deck": "Sinnar ka pehla dedicated IGI-certified diamond showroom. Aapko parivaar ke saath nimantran hai.",
-    "wide": "ring-open-1080/frame_001.webp",
-    "portrait": "ring-open-1080/frame_001.webp",
     "craft": "setting-bench.webp",
     "profile": "diamond-profile.webp",
-    "box": "draw-velvet-box.webp",
-    "loop": "lid-opens-solitaire-clean.mp4",
     "soundInvite": null,
-    "frames": {
-      "pattern": "ring-open-1080/frame_%03d.webp",
-      "count": 60
-    },
     "signatureTitle": "Signature Diamond Preview",
     "signatureSkus": [
       "SJ-DIA-001",
@@ -1698,5 +1692,60 @@
     "seriesDigits": 6,
     "emailLabel": "Email (optional)",
     "confirmation": "Entry submitted! Your Lucky Draw coupon code will be activated and shared with you once Shubham Jewellers verifies your bill."
+  },
+  "openingRewards": {
+    "codePrefix": "SJ",
+    "opensAt": "2026-12-30T10:30:00+05:30",
+    "validity": "30 Dec se 15 Jan tak, sirf Shivaji Chowk showroom par.",
+    "terms": "Ek phone par ek gift. Code showroom par dikhaiye; staff bill par verify karke lagayenge. Kisi aur offer ke saath tabhi judega jab store bataye.",
+    "prizes": [
+      {
+        "id": "making-20",
+        "weight": 40,
+        "big": "20%",
+        "small": "Making off",
+        "icon": "diamond",
+        "title": "Diamond making charges par 20% off",
+        "detail": "Showroom ki kisi bhi diamond jewellery ki making charges par. 12–31 December."
+      },
+      {
+        "id": "silver-coin",
+        "weight": 25,
+        "big": "Chandi",
+        "small": "Sikka gift",
+        "icon": "coin",
+        "placeholder": true,
+        "title": "Chandi ka sikka, opening gift",
+        "detail": "₹25,000 ya usse zyada ki kharidi par ek chandi ka sikka, hamari taraf se."
+      },
+      {
+        "id": "gold-check",
+        "weight": 15,
+        "big": "Free",
+        "small": "Purity check",
+        "icon": "scale",
+        "title": "Purane sone ki free karatmeter jaanch",
+        "detail": "Aapke saamne purity test. Exchange value saaf-saaf, bina kisi charge ke."
+      },
+      {
+        "id": "lucky-draw",
+        "weight": 20,
+        "big": "₹1 Lakh",
+        "small": "Grand draw",
+        "icon": "gift",
+        "title": "Krishna Diamond Grand Lucky Draw",
+        "detail": "₹25,000+ diamond kharidi par lucky coupon. Grand gift ₹90,000–1,00,000 ka."
+      }
+    ],
+    "wheel": [
+      "making-20",
+      "silver-coin",
+      "lucky-draw",
+      "gold-check",
+      "making-20",
+      "silver-coin",
+      "lucky-draw",
+      "gold-check"
+    ]
   }
 }

@@ -8,7 +8,9 @@ import Footer from './components/chrome/Footer.jsx';
 import QuickView from './components/modals/QuickView.jsx';
 import ShortlistDrawer from './components/modals/ShortlistDrawer.jsx';
 import LuckyBoxModal from './components/modals/LuckyBoxModal.jsx';
-import DrawTheaterModal from './components/modals/DrawTheaterModal.jsx';
+import GiftStudio from './opening/GiftStudio.jsx';
+import GiftDock from './opening/GiftDock.jsx';
+import OpeningPage, { GiftBand, OpeningHero } from './opening/OpeningPage.jsx';
 import ShareQRModal from './components/modals/ShareQRModal.jsx';
 import Hero from './sections/Hero.jsx';
 import Offers from './sections/Offers.jsx';
@@ -18,11 +20,11 @@ import Editorial from './sections/Editorial.jsx';
 import Bharosa from './sections/Bharosa.jsx';
 import LuckyDraw from './sections/LuckyDraw.jsx';
 import { Story, Visit } from './sections/StoryVisit.jsx';
-import SpecialHero from './sections/SpecialHero.jsx';
-import Spotlight, { GiftFeature } from './sections/Spotlight.jsx';
+import Spotlight from './sections/Spotlight.jsx';
 import OfferDetail from './sections/OfferDetail.jsx';
 import './styles/special-edition.css';
 import './styles/draw-theater.css';
+import './styles/opening.css';
 
 const PAGE_EASE = [0.22, 1, 0.36, 1];
 
@@ -100,18 +102,19 @@ function StoreProfile() {
   }, [location.pathname, location.hash, mode, setMode, focusTargetRef]);
 
   if (mode === 'spotlight') {
-    return <Spotlight hero={theme === 'grand-opening' ? <SpecialHero key={stage} /> : <Hero />} />;
+    if (theme === 'grand-opening') return <OpeningPage key={stage} />;
+    return <Spotlight hero={<Hero />} />;
   }
 
   return (
     <>
-      <Hero />
+      {theme === 'grand-opening' ? <OpeningHero /> : <Hero />}
       <Offers />
       <Browse />
       <Collection />
       <Editorial />
       <Bharosa />
-      {theme === 'grand-opening' ? <GiftFeature /> : <LuckyDraw />}
+      {theme === 'grand-opening' ? <GiftBand /> : <LuckyDraw />}
       <Story />
       <Visit />
     </>
@@ -159,7 +162,8 @@ export default function App() {
           <QuickView />
           <ShortlistDrawer />
           <LuckyBoxModal />
-          <DrawTheaterModal />
+          <GiftStudio />
+          <GiftDock />
           <ShareQRModal />
         </LayoutGroup>
       </AppProvider>

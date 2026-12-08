@@ -7,7 +7,7 @@ const loaded = new Set(['shaadi']);
 function loadFonts(id) {
   if (loaded.has(id)) return;
   loaded.add(id);
-  const href = THEME_FONTS[id];
+  const href = THEME_FONTS?.[id];
   if (!href) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';

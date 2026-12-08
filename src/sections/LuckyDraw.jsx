@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import Button from '../components/ui/Button.jsx';
 import Floaty from '../components/ui/Floaty.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
-import DrawExperience, { GiftBox3D } from './DrawExperience.jsx';
+import DrawExperience from './DrawExperience.jsx';
 import { useApp } from '../context/AppContext.jsx';
 import { useParallax } from '../hooks/useParallax.js';
 
@@ -55,21 +55,18 @@ export default function LuckyDraw() {
                   />
                   <div className="lucky__theater-cta">
                     <Button onClick={() => openDrawTheater(drawTemplate)} variant="gold" icon="gift">
-                      Play &amp; Reveal Gift Now ✦
+                      Apna gift kholiye
                     </Button>
                     <button
                       type="button"
                       className="btn btn--outline btn--sm"
-                      onClick={() => {
-                        setDrawTemplate(drawTemplate);
-                        openLuckyBox();
-                      }}
+                      onClick={() => openDrawTheater('draw')}
                     >
-                      Sidha Registration Form Kholein
+                      Bill se draw entry karein
                     </button>
                     {drawReceipt ? (
                       <button type="button" className="btn btn--outline btn--sm" onClick={openLuckyBox}>
-                        Saved demo receipt dekhein
+                        Meri entry dekhiye
                       </button>
                     ) : null}
                   </div>
@@ -91,18 +88,14 @@ export default function LuckyDraw() {
               )}
             </div>
 
-            {showInteractive && drawTemplate === 'box' ? (
-              <div className="opening-draw-3d" aria-hidden="true">
-                <div className="opening-draw-3d__stage theater-3d-stage"><GiftBox3D /></div>
-              </div>
-            ) : (
+            
               <div className="lucky__stage" aria-hidden="true">
                 <span className="lucky__glow" />
                 <Floaty image={cutout('gift-box')} depth={0.5} rotate={-6} className="lucky__fl lucky__fl--box" />
                 <Floaty image={cutout('loose-diamond')} depth={1} rotate={18} delay={1} className="lucky__fl lucky__fl--gem" />
                 <Floaty image={cutout('SJ-DIA-005')} depth={0.8} rotate={-14} delay={2} className="lucky__fl lucky__fl--studs" />
               </div>
-            )}
+            
           </div>
         </Reveal>
       </div>
