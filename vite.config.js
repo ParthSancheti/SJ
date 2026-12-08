@@ -36,7 +36,7 @@ function storeMetaPlugin() {
         '__STORE_OG_ALT__': seo.ogImage.alt,
         '__STORE_NAME__': tenantMeta.brandName,
         '__STORE_OG_LOCALE__': tenantMeta.locale.replace('-', '_'),
-        '__STORE_THEME__': store.defaultTheme,
+        '__STORE_THEME__': store.specialEdition?.previewTheme ?? store.defaultTheme,
       };
       return Object.entries(tokens).reduce(
         (out, [token, value]) => out.split(token).join(escapeHtml(value)),

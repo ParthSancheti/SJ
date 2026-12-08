@@ -1,8 +1,8 @@
 {
   "$contract": {
     "name": "Retobiz Jewellery Store CMS Contract",
-    "version": "2.0.0",
-    "typeNotation": "Values are types. Arrays show one item shape. No price keys anywhere.",
+    "version": "2.1.0",
+    "typeNotation": "Values are types. Arrays show one item shape. No price keys anywhere. Root fields specialEdition, modeConfig, reels, serviceReach, newsletter, drawTemplates and activeOffers[].detail are optional v2.1 extensions.",
     "forbiddenKeys": [
       "price",
       "mrp",
@@ -201,9 +201,28 @@
         "target": "string",
         "whatsappTemplateKey": "string"
       },
-      "validTo": "string",
+      "validTo": "string (optional)",
       "isActive": "boolean",
-      "sortOrder": "number"
+      "sortOrder": "number",
+      "detail": {
+        "placement": "string (optional)",
+        "stage": "string (optional)",
+        "category": "string (optional)",
+        "validity": "string (optional)",
+        "hook": "string (optional)",
+        "paragraphs": [
+          "string"
+        ],
+        "eligibility": [
+          "string"
+        ],
+        "terms": [
+          "string"
+        ],
+        "gallery": [
+          "string"
+        ]
+      }
     }
   ],
   "browseTiles": [
@@ -495,5 +514,71 @@
       "placeholderNote": "string",
       "ratingLabel": "string"
     }
+  },
+  "specialEdition": {
+    "previewTheme": "string (optional)",
+    "headline": "string",
+    "deck": "string",
+    "wide": "string (optional)",
+    "portrait": "string (optional)",
+    "craft": "string (optional)",
+    "profile": "string (optional)",
+    "box": "string (optional)",
+    "loop": "string (optional)",
+    "soundInvite": "string | null (optional)",
+    "frames": {
+      "pattern": "string",
+      "count": "number"
+    },
+    "signatureTitle": "string",
+    "signatureSkus": [
+      "string"
+    ],
+    "collectionCta": "string",
+    "craftTitle": "string",
+    "craftBody": "string",
+    "credit": "string",
+    "inviteDownload": "string | null (optional)"
+  },
+  "modeConfig": {
+    "defaultMode": "string (optional)",
+    "offersVisible": "boolean (optional)",
+    "stage": "string (optional)",
+    "stakeholderPreview": "boolean (optional)"
+  },
+  "reels": [
+    {
+      "id": "string",
+      "title": "string",
+      "posterSku": "string",
+      "video": "string | null (optional)"
+    }
+  ],
+  "serviceReach": {
+    "title": "string",
+    "body": "string"
+  },
+  "newsletter": {
+    "enabled": "boolean",
+    "label": "string",
+    "consent": "string"
+  },
+  "drawTemplates": {
+    "selected": "string",
+    "options": [
+      "string"
+    ],
+    "partner": "string",
+    "giftMin": "number",
+    "giftMax": "number",
+    "couponTarget": "number",
+    "durationMonths": [
+      "number"
+    ],
+    "couponsPerInvoice": "number",
+    "seriesPrefix": "string",
+    "seriesDigits": "number",
+    "emailLabel": "string",
+    "confirmation": "string"
   }
 }

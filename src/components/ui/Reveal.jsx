@@ -35,7 +35,28 @@ export default function Reveal({ as: Tag = 'div', delay = 0, variant = 'rise', c
       { rootMargin: '140px 0px 40px 0px', threshold: 0 },
     );
     io.observe(el);
-    return () => io.disconnect();
+
+    let timer = 0;
+    const onScrollOrResize = () => {
+      if (timer) return;
+      timer = window.setTimeout(() => {
+        timer = 0;
+        if (check()) {
+          io.disconnect();
+          window.removeEventListener('scroll', onScrollOrResize);
+          window.removeEventListener('resize', onScrollOrResize);
+        }
+      }, 160);
+    };
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+    return () => {
+      if (timer) window.clearTimeout(timer);
+      io.disconnect();
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
   }, []);
 
   return (

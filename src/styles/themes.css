@@ -43,6 +43,7 @@
   --display-style: normal;
 }
 
+[data-theme='grand-opening'],
 [data-theme='heera'] {
   color-scheme: dark;
   --bg: #080706;

@@ -9,7 +9,7 @@ export default function ThemePicker() {
   const [open, setOpen] = useState(false);
   const wrap = useRef(null);
   const id = useId();
-  const current = store.themes.find((t) => t.id === theme);
+  const current = store.themes.find((t) => t.id === theme) ?? store.themes[0];
 
   useEffect(() => {
     if (!open) return undefined;

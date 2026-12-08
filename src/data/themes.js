@@ -13,8 +13,10 @@ export const THEME_FONTS = {
   chandi:
     'https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600&display=swap',
 };
+THEME_FONTS['grand-opening'] = THEME_FONTS.heera;
 
 export const THEME_COLOR = {
+  'grand-opening': '#101512',
   shaadi: '#FFF7EC',
   heera: '#0F0D0C',
   darbar: '#0E2F27',

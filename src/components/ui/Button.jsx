@@ -1,11 +1,14 @@
+import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import { haptic } from '../../lib/haptics.js';
 
 /**
- * One rounded pill button for links and actions.
+ * One rounded pill button for links, router navigation and actions.
  * Tactile spring press + haptic pulse on click.
  */
 export default function Button({
+  to,
+  state,
   href,
   onClick,
   external = false,
@@ -31,6 +34,14 @@ export default function Button({
     haptic('light');
     onClick?.(e);
   };
+
+  if (to) {
+    return (
+      <Link to={to} state={state} className={cls} onClick={handleClick} {...rest}>
+        {content}
+      </Link>
+    );
+  }
 
   if (href) {
     return (

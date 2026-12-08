@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0.0",
+  "schemaVersion": "2.1.0",
   "placeholderFields": [
     "tenantMeta.whatsappNumber",
     "tenantMeta.phone",
@@ -133,8 +133,7 @@
           "SJ-GLD-001",
           "SJ-GLD-002",
           "SJ-GLD-003"
-        ],
-        "video": "/assets/hero/shaadi-loop.mp4"
+        ]
       },
       "editorial": {
         "image": {
@@ -287,6 +286,41 @@
         "sub": "Kamarbandh se toe rings tak."
       },
       "featuredCategory": "silver"
+    },
+    {
+      "id": "grand-opening",
+      "name": "Grand Opening Special Edition",
+      "swatch": [
+        "#100E10",
+        "#FFE8A8"
+      ],
+      "hero": {
+        "image": {
+          "desktop": "/assets/hero/noir-1536.webp",
+          "tablet": "/assets/hero/noir-1024.webp",
+          "mobile": "/assets/hero/noir-mobile.webp",
+          "alt": "A woman in a black silk saree wearing a diamond necklace and diamond drop earrings"
+        },
+        "eyebrow": "Sinnar ka pehla Diamond Showroom",
+        "headline": "Sinnar, heere dekhne aaiye.",
+        "subheadline": "Shivaji Chowk par hamare naye diamond showroom ka nimantran.",
+        "floating": [
+          "SJ-DIA-001",
+          "loose-diamond",
+          "SJ-DIA-005"
+        ]
+      },
+      "editorial": {
+        "image": {
+          "desktop": "/assets/hero/gulabi-1536.webp",
+          "tablet": "/assets/hero/gulabi-1024.webp",
+          "mobile": "/assets/hero/gulabi-mobile.webp",
+          "alt": "A young woman in a lilac kurta wearing rose gold diamond studs, a tennis bracelet and a solitaire ring"
+        },
+        "line": "Ek heera, poori zindagi.",
+        "sub": "Engagement se anniversary tak."
+      },
+      "featuredCategory": "diamond"
     }
   ],
   "defaultTheme": "shaadi",
@@ -358,7 +392,26 @@
       },
       "validTo": "2026-12-31",
       "isActive": true,
-      "sortOrder": 1
+      "sortOrder": 1,
+      "detail": {
+        "stage": "opening",
+        "category": "diamond",
+        "placement": "hero",
+        "validity": "Opening season · 31 Dec tak",
+        "hook": "Diamond jewellery ki making charges par.",
+        "paragraphs": [
+          "Diamond jewellery ki making charges par."
+        ],
+        "eligibility": [
+          "Showroom se applicable designs aur final terms confirm karein."
+        ],
+        "terms": [
+          "Showroom se applicable designs aur final terms confirm karein."
+        ],
+        "gallery": [
+          "/assets/cutouts/SJ-DIA-001-800.webp"
+        ]
+      }
     },
     {
       "id": "offer-exchange",
@@ -377,7 +430,26 @@
         "whatsappTemplateKey": "offerEnquiry"
       },
       "isActive": true,
-      "sortOrder": 2
+      "sortOrder": 2,
+      "detail": {
+        "stage": "opening",
+        "category": "gold",
+        "placement": "strip",
+        "validity": "Showroom confirmation par",
+        "hook": "Purane sone ki purity saamne check karvaayein.",
+        "paragraphs": [
+          "Purane sone ki purity saamne check karvaayein."
+        ],
+        "eligibility": [
+          "Assessment ke baad exchange terms samjhein."
+        ],
+        "terms": [
+          "Assessment ke baad exchange terms samjhein."
+        ],
+        "gallery": [
+          "/assets/cutouts/SJ-GLD-004-800.webp"
+        ]
+      }
     },
     {
       "id": "offer-bridal",
@@ -396,7 +468,147 @@
         "whatsappTemplateKey": "offerEnquiry"
       },
       "isActive": true,
-      "sortOrder": 3
+      "sortOrder": 3,
+      "detail": {
+        "stage": "both",
+        "category": "gold",
+        "placement": "editorial",
+        "validity": "Appointment par",
+        "hook": "Apne parivaar ke saath bridal pieces dekhiye.",
+        "paragraphs": [
+          "Apne parivaar ke saath bridal pieces dekhiye."
+        ],
+        "eligibility": [
+          "Slot aur pieces WhatsApp par confirm karein."
+        ],
+        "terms": [
+          "Slot aur pieces WhatsApp par confirm karein."
+        ],
+        "gallery": [
+          "/assets/cutouts/SJ-GLD-002-800.webp"
+        ]
+      }
+    },
+    {
+      "id": "heere-ki-pehchaan",
+      "title": "Heere ki pehchaan",
+      "description": "Loupe ke neeche setting dekhiye, phir report padhiye.",
+      "type": "launch",
+      "kicker": "Shubham Jewellers · Sinnar",
+      "size": "large",
+      "visual": [
+        "SJ-DIA-001",
+        "loose-diamond"
+      ],
+      "cta": {
+        "label": "Poora dekhein",
+        "action": "whatsapp",
+        "target": "",
+        "whatsappTemplateKey": "offerEnquiry"
+      },
+      "isActive": true,
+      "sortOrder": 0,
+      "detail": {
+        "placement": "hero",
+        "stage": "both",
+        "category": "diamond",
+        "hook": "Loupe ke neeche setting dekhiye, phir report padhiye.",
+        "paragraphs": [
+          "Solitaire ka side profile dekhiye. Prongs aur finish ko showroom mein paas se dekh sakte hain.",
+          "Team se apne chune hue stone ki report samjhaane ko kahiye."
+        ],
+        "eligibility": [
+          "Diamond dekhne aane wale sabhi mehmaan."
+        ],
+        "terms": [
+          "Report usi stone ke liye dekhein."
+        ],
+        "validity": "Digital invite se · appointment showroom se confirm karein",
+        "gallery": [
+          "/assets/cutouts/SJ-DIA-001-800.webp",
+          "/assets/cutouts/loose-diamond-800.webp"
+        ]
+      }
+    },
+    {
+      "id": "diamond-viewing",
+      "title": "Parivaar ke saath diamond viewing",
+      "description": "Studs aur bracelet ek saath roshni mein dekhiye.",
+      "type": "bridal",
+      "kicker": "Shubham Jewellers · Sinnar",
+      "size": "small",
+      "visual": [
+        "SJ-DIA-005",
+        "SJ-DIA-003"
+      ],
+      "cta": {
+        "label": "Poora dekhein",
+        "action": "whatsapp",
+        "target": "",
+        "whatsappTemplateKey": "offerEnquiry"
+      },
+      "isActive": true,
+      "sortOrder": 4,
+      "detail": {
+        "placement": "editorial",
+        "stage": "both",
+        "category": "diamond",
+        "hook": "Studs aur bracelet ek saath roshni mein dekhiye.",
+        "paragraphs": [
+          "Apni pasand WhatsApp par bhejein. Showroom team se milne ka waqt tay karein."
+        ],
+        "eligibility": [
+          "Showroom appointment par."
+        ],
+        "terms": [
+          "Piece aur slot ki uplabdhata team se confirm karein."
+        ],
+        "validity": "Digital invite se · appointment showroom se confirm karein",
+        "gallery": [
+          "/assets/cutouts/SJ-DIA-005-800.webp",
+          "/assets/cutouts/SJ-DIA-003-800.webp"
+        ]
+      }
+    },
+    {
+      "id": "krishna-diamond-draw",
+      "title": "Krishna Diamond Lucky Draw",
+      "description": "Diamond ki ₹25,000+ kharidi par ek coupon.",
+      "type": "luckyDraw",
+      "kicker": "Shubham Jewellers · Sinnar",
+      "size": "small",
+      "visual": [
+        "gift-box",
+        "SJ-DIA-001"
+      ],
+      "cta": {
+        "label": "Poora dekhein",
+        "action": "modal:luckyBox",
+        "target": ""
+      },
+      "isActive": true,
+      "sortOrder": 4,
+      "detail": {
+        "placement": "strip",
+        "stage": "opening",
+        "category": "diamond",
+        "hook": "Diamond ki ₹25,000+ kharidi par ek coupon.",
+        "paragraphs": [
+          "Grand gift ₹90,000–₹1,00,000. Abhiyaan 4–5 mahine chalega; lakshya 500 coupons.",
+          "Bill verify hone ke baad team coupon share karegi."
+        ],
+        "eligibility": [
+          "Eligible diamond invoice ka amount kam se kam ₹25,000."
+        ],
+        "terms": [
+          "Ek eligible invoice par ek coupon. Gift ka turant allotment nahi hota."
+        ],
+        "validity": "30 Dec se · 4–5 mahine, final tareekh showroom se",
+        "gallery": [
+          "/assets/cutouts/gift-box-800.webp",
+          "/assets/cutouts/SJ-DIA-001-800.webp"
+        ]
+      }
     }
   ],
   "browseTiles": [
@@ -1402,5 +1614,89 @@
       "placeholderNote": "Placeholder review. Production build mein nahi dikhega.",
       "ratingLabel": "{rating} out of 5"
     }
+  },
+  "specialEdition": {
+    "previewTheme": "grand-opening",
+    "headline": "Sinnar, heere dekhne aaiye.",
+    "deck": "Sinnar ka pehla dedicated IGI-certified diamond showroom. Aapko parivaar ke saath nimantran hai.",
+    "wide": "ring-open-1080/frame_001.webp",
+    "portrait": "ring-open-1080/frame_001.webp",
+    "craft": "setting-bench.webp",
+    "profile": "diamond-profile.webp",
+    "box": "draw-velvet-box.webp",
+    "loop": "lid-opens-solitaire-clean.mp4",
+    "soundInvite": null,
+    "frames": {
+      "pattern": "ring-open-1080/frame_%03d.webp",
+      "count": 60
+    },
+    "signatureTitle": "Signature Diamond Preview",
+    "signatureSkus": [
+      "SJ-DIA-001",
+      "SJ-DIA-005",
+      "SJ-DIA-003",
+      "SJ-DIA-002"
+    ],
+    "collectionCta": "Poora Collection Dekhein →",
+    "craftTitle": "Heere ki pehchaan, paas se.",
+    "craftBody": "Prong ki pakad dekhiye. Phir stone ki IGI report aur gold setting ka hallmark showroom mein samajhiye.",
+    "credit": "Media Partner & Powered by Retobiz",
+    "inviteDownload": null
+  },
+  "modeConfig": {
+    "defaultMode": "spotlight",
+    "offersVisible": true,
+    "stage": "invite",
+    "stakeholderPreview": true
+  },
+  "reels": [
+    {
+      "id": "setting",
+      "title": "Setting ko paas se dekhiye",
+      "posterSku": "SJ-DIA-001",
+      "video": null
+    },
+    {
+      "id": "light",
+      "title": "Roshni mein halo studs",
+      "posterSku": "SJ-DIA-005",
+      "video": null
+    },
+    {
+      "id": "finish",
+      "title": "Bracelet ki finishing",
+      "posterSku": "SJ-DIA-003",
+      "video": null
+    }
+  ],
+  "serviceReach": {
+    "title": "Sinnar mein milte hain",
+    "body": "Shivaji Chowk, Satpur Lane, Sinnar, Nashik. Showroom aane ka raasta WhatsApp par poochhein."
+  },
+  "newsletter": {
+    "enabled": false,
+    "label": "Showroom ki khabrein",
+    "consent": "Mujhe showroom ke updates email par bhejein."
+  },
+  "drawTemplates": {
+    "selected": "box",
+    "options": [
+      "box",
+      "wheel",
+      "scratch"
+    ],
+    "partner": "Krishna Diamond",
+    "giftMin": 90000,
+    "giftMax": 100000,
+    "couponTarget": 500,
+    "durationMonths": [
+      4,
+      5
+    ],
+    "couponsPerInvoice": 1,
+    "seriesPrefix": "SJ-DIA-",
+    "seriesDigits": 6,
+    "emailLabel": "Email (optional)",
+    "confirmation": "Entry submitted! Your Lucky Draw coupon code will be activated and shared with you once Shubham Jewellers verifies your bill."
   }
 }

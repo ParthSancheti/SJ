@@ -8,7 +8,14 @@ import { fill } from '../lib/format.js';
 import { haptic } from '../lib/haptics.js';
 import { productEnquiryLink } from '../lib/whatsapp.js';
 
-function ProductCard({ product, index }) {
+function formatTypeLabel(type) {
+  if (!type) return '';
+  return type
+    .replace(/([A-Z])/g, ' $1')
+    .replace(/^./, (s) => s.toUpperCase());
+}
+
+export function ProductCard({ product, index = 0, enquireLabel }) {
   const { store, ui, openQuickView } = useApp();
   const open = () => {
     haptic('medium');
@@ -40,7 +47,7 @@ function ProductCard({ product, index }) {
               onClick={() => haptic('light')}
             >
               <Icon name="whatsapp" size={16} />
-              <span>{ui.catalogue.enquire}</span>
+              <span>{enquireLabel ?? 'Put an Enquiry'}</span>
             </a>
           </div>
         </div>
@@ -49,31 +56,30 @@ function ProductCard({ product, index }) {
   );
 }
 
-/** The collection: filter chips (category + occasion) over a grid of cut-out cards. */
+/** The collection: category, derived subtype, and occasion filter chips over cut-out cards. */
 export default function Collection() {
   const { store, ui, filter, setFilter } = useApp();
   const c = ui.catalogue;
   const s = ui.sections.collection;
 
-  const chips = useMemo(
-    () => [
-      { key: 'all', label: c.filterAll, value: {} },
-      ...store.categories.map((cat) => ({ key: cat.id, label: cat.name, value: { category: cat.id } })),
-      ...['bridal', 'daily', 'gifting'].map((o) => ({ key: o, label: ui.labels.occasion[o], value: { occasion: o } })),
-    ],
-    [store, ui, c.filterAll],
-  );
+  const subtypeChoices = useMemo(() => {
+    const pool =
+      filter.category === 'all'
+        ? store.catalogue
+        : store.catalogue.filter((p) => p.category === filter.category);
+    return Array.from(new Set(pool.map((p) => p.type).filter(Boolean)));
+  }, [store.catalogue, filter.category]);
+
+  const occasionChoices = ['bridal', 'daily', 'gifting'];
 
   const items = store.catalogue
     .filter((p) => filter.category === 'all' || p.category === filter.category)
+    .filter((p) => filter.type === 'all' || p.type === filter.type)
     .filter((p) => filter.occasion === 'all' || p.occasion.includes(filter.occasion))
     .sort((a, b) => a.sortOrder - b.sortOrder);
 
-  const isOn = (v) =>
-    (v.category ?? 'all') === filter.category && (v.occasion ?? 'all') === filter.occasion;
-
   return (
-    <section id="collection" className="section" aria-labelledby="collection-title">
+    <section id="collection" tabIndex={-1} className="section" aria-labelledby="collection-title">
       <div className="wrap">
         <Reveal className="section-head">
           <h2 id="collection-title" className="section-title">
@@ -81,29 +87,113 @@ export default function Collection() {
           </h2>
           <p className="section-aside">{s.aside}</p>
         </Reveal>
+
         <div className="chips" role="group" aria-label={ui.a11y.filters}>
-          {chips.map((ch) => (
+          <button
+            type="button"
+            className={`chip ${filter.category === 'all' && filter.type === 'all' && filter.occasion === 'all' ? 'is-on' : ''}`}
+            aria-pressed={filter.category === 'all' && filter.type === 'all' && filter.occasion === 'all'}
+            onClick={() => {
+              haptic('light');
+              setFilter({ category: 'all', type: 'all', occasion: 'all' });
+            }}
+          >
+            {c.filterAll}
+          </button>
+
+          {store.categories.map((cat) => {
+            const active = filter.category === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                className={`chip ${active ? 'is-on' : ''}`}
+                aria-pressed={active}
+                onClick={() => {
+                  haptic('light');
+                  setFilter({
+                    category: active ? 'all' : cat.id,
+                    type: 'all',
+                    occasion: filter.occasion,
+                  });
+                }}
+              >
+                {cat.name}
+              </button>
+            );
+          })}
+
+          {occasionChoices.map((o) => {
+            const active = filter.occasion === o;
+            return (
+              <button
+                key={o}
+                type="button"
+                className={`chip ${active ? 'is-on' : ''}`}
+                aria-pressed={active}
+                onClick={() => {
+                  haptic('light');
+                  setFilter({
+                    category: filter.category,
+                    type: filter.type,
+                    occasion: active ? 'all' : o,
+                  });
+                }}
+              >
+                {ui.labels.occasion[o]}
+              </button>
+            );
+          })}
+        </div>
+
+        {subtypeChoices.length ? (
+          <div className="chips chips--sub" role="group" aria-label="Piece type filter">
             <button
-              key={ch.key}
               type="button"
-              className={`chip ${isOn(ch.value) ? 'is-on' : ''}`}
-              aria-pressed={isOn(ch.value)}
+              className={`chip chip--sub ${filter.type === 'all' ? 'is-on' : ''}`}
+              aria-pressed={filter.type === 'all'}
               onClick={() => {
                 haptic('light');
-                setFilter(ch.value);
+                setFilter({
+                  category: filter.category,
+                  type: 'all',
+                  occasion: filter.occasion,
+                });
               }}
             >
-              {ch.label}
+              All types
             </button>
-          ))}
-        </div>
+            {subtypeChoices.map((t) => {
+              const active = filter.type === t;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  className={`chip chip--sub ${active ? 'is-on' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => {
+                    haptic('light');
+                    setFilter({
+                      category: filter.category,
+                      type: active ? 'all' : t,
+                      occasion: filter.occasion,
+                    });
+                  }}
+                >
+                  {formatTypeLabel(t)}
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+
         <p className="collection__count" aria-live="polite">
           {fill(c.count, { count: items.length })}
         </p>
         {items.length ? (
           <ul className="grid">
             {items.map((p, i) => (
-              <ProductCard key={p.sku} product={p} index={i} />
+              <ProductCard key={p.sku} product={p} index={i} enquireLabel="Put an Enquiry" />
             ))}
           </ul>
         ) : (

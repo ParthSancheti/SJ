@@ -1,15 +1,39 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import Icon from '../ui/Icon.jsx';
-import ThemePicker from './ThemePicker.jsx';
 import { useApp } from '../../context/AppContext.jsx';
 import { fill } from '../../lib/format.js';
 import { haptic } from '../../lib/haptics.js';
+import { profileHomePath } from '../../lib/offers.js';
 import { generalEnquiryLink } from '../../lib/whatsapp.js';
 import { resolveCta } from '../../lib/cta.js';
 
 export function AnnouncementBar() {
   const app = useApp();
-  const { store } = app;
+  const { store, isInviteStage, offersVisible, navigateToSection } = app;
+  const suppressed = isInviteStage || !offersVisible;
+
+  if (suppressed) {
+    return (
+      <div className="announce">
+        <p>
+          <span>Sinnar ka pehla IGI-certified diamond showroom · Opening 30 Dec</span>
+          <a
+            href="#visit"
+            className="announce__link"
+            onClick={(e) => {
+              e.preventDefault();
+              haptic('light');
+              navigateToSection('visit');
+            }}
+          >
+            Showroom Dekhein
+          </a>
+        </p>
+      </div>
+    );
+  }
+
   const a = store.announcement;
   const cta = resolveCta(a.cta, store, app);
   return (
@@ -17,7 +41,17 @@ export function AnnouncementBar() {
       <p>
         <span>{a.text}</span>
         {cta ? (
-          <a href={cta.href} className="announce__link" onClick={() => haptic('light')}>
+          <a
+            href={cta.href}
+            className="announce__link"
+            onClick={(e) => {
+              haptic('light');
+              if (a.cta?.action === 'anchor' && a.cta?.target) {
+                e.preventDefault();
+                navigateToSection(a.cta.target);
+              }
+            }}
+          >
             {a.cta.label}
           </a>
         ) : null}
@@ -26,11 +60,19 @@ export function AnnouncementBar() {
   );
 }
 
-/** Simple sticky header. No tabs, no dock: logo, links, saved, theme, WhatsApp. */
+/** Simple sticky header. Measures height for sticky ModeDock offset and supports cross-mode anchors. */
 export default function Header() {
-  const { store, ui, shortlist, openShortlist } = useApp();
+  const { store, ui, offers, shortlist, offerLikes, openShortlist, navigateToSection } = useApp();
   const { tenantMeta } = store;
+  const location = useLocation();
+  const headerRef = useRef(null);
   const [stuck, setStuck] = useState(false);
+
+  const savedTotal = shortlist.count + offerLikes.count;
+
+  const isOfferRoute = location.pathname.includes('/offer/');
+  const homePath = profileHomePath(location.pathname);
+  const navLinks = ui.nav.links.filter((l) => l.target !== 'offers' || offers.length > 0);
 
   useEffect(() => {
     const on = () => setStuck(window.scrollY > 40);
@@ -39,34 +81,80 @@ export default function Header() {
     return () => window.removeEventListener('scroll', on);
   }, []);
 
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const sync = () => {
+      document.documentElement.style.setProperty('--header-h', `${Math.round(el.getBoundingClientRect().height)}px`);
+    };
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   return (
-    <header className={`header ${stuck ? 'is-stuck' : ''}`}>
+    <header ref={headerRef} className={`header ${stuck ? 'is-stuck' : ''}`}>
       <div className="header__inner">
-        <a
-          href="#top"
-          className="logo"
-          aria-label={fill(ui.a11y.home, { brandName: tenantMeta.brandName })}
-          onClick={() => haptic('light')}
-        >
-          <span className="logo__mark" aria-hidden="true">
-            <Icon name="diamond" size={18} />
-          </span>
-          <span className="logo__text">
-            <span className="logo__name">{tenantMeta.brandName}</span>
-            <span className="logo__place">{tenantMeta.address.locality}</span>
-          </span>
-        </a>
+        {isOfferRoute ? (
+          <Link
+            to={`${homePath}${location.search}`}
+            className="logo"
+            aria-label={fill(ui.a11y.home, { brandName: tenantMeta.brandName })}
+            onClick={() => haptic('light')}
+          >
+            <span className="logo__mark" aria-hidden="true">
+              <Icon name="diamond" size={18} />
+            </span>
+            <span className="logo__text">
+              <span className="logo__name">{tenantMeta.brandName}</span>
+              <span className="logo__place">{tenantMeta.address.locality}</span>
+            </span>
+          </Link>
+        ) : (
+          <a
+            href="#top"
+            className="logo"
+            aria-label={fill(ui.a11y.home, { brandName: tenantMeta.brandName })}
+            onClick={(e) => {
+              e.preventDefault();
+              haptic('light');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          >
+            <span className="logo__mark" aria-hidden="true">
+              <Icon name="diamond" size={18} />
+            </span>
+            <span className="logo__text">
+              <span className="logo__name">{tenantMeta.brandName}</span>
+              <span className="logo__place">{tenantMeta.address.locality}</span>
+            </span>
+          </a>
+        )}
 
         <nav className="header__nav" aria-label={tenantMeta.brandName}>
-          {ui.nav.links.map((l) => (
-            <a key={l.target} href={`#${l.target}`} onClick={() => haptic('light')}>
-              {l.label}
-            </a>
-          ))}
+          {navLinks.map((l) =>
+            isOfferRoute ? (
+              <Link key={l.target} to={`${homePath}${location.search}#${l.target}`} onClick={() => haptic('light')}>
+                {l.label}
+              </Link>
+            ) : (
+              <a
+                key={l.target}
+                href={`#${l.target}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  haptic('light');
+                  navigateToSection(l.target);
+                }}
+              >
+                {l.label}
+              </a>
+            ),
+          )}
         </nav>
 
         <div className="header__actions">
-          <ThemePicker />
           <button
             type="button"
             className="icon-pill"
@@ -74,13 +162,13 @@ export default function Header() {
               haptic('light');
               openShortlist();
             }}
-            aria-label={fill(ui.a11y.savedCount, { count: shortlist.count })}
+            aria-label={fill(ui.a11y.savedCount, { count: savedTotal })}
           >
-            <Icon name="heart" size={20} filled={shortlist.count > 0} />
+            <Icon name="heart" size={20} filled={savedTotal > 0} />
             <span className="icon-pill__text">{ui.nav.saved}</span>
-            {shortlist.count > 0 ? (
-              <span key={shortlist.count} className="count-badge" aria-hidden="true">
-                {shortlist.count}
+            {savedTotal > 0 ? (
+              <span key={savedTotal} className="count-badge" aria-hidden="true">
+                {savedTotal}
               </span>
             ) : null}
           </button>

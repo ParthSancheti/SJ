@@ -18,9 +18,13 @@ export function waLink(number, text) {
   return `${WA_BASE}${n}${q}`;
 }
 
+function canonicalBaseUrl(store) {
+  return String(store?.tenantMeta?.shareUrl ?? '').replace(/\/+$/, '');
+}
+
 /** Deep link back to a product: opens its Quick View on load. */
 export function productPageUrl(store, sku) {
-  const base = store.tenantMeta.shareUrl;
+  const base = store?.tenantMeta?.shareUrl ?? '';
   try {
     const url = new URL(base);
     url.searchParams.set('sku', sku);
@@ -30,54 +34,169 @@ export function productPageUrl(store, sku) {
   }
 }
 
+/** Canonical offer detail URL anchored to tenantMeta.shareUrl. */
+export function offerPageUrl(store, offerId) {
+  const base = canonicalBaseUrl(store);
+  const slug = encodeURIComponent(offerId ?? '');
+  return base ? `${base}/offer/${slug}` : `/offer/${slug}`;
+}
+
 function lookups(store) {
-  const categories = Object.fromEntries(store.categories.map((c) => [c.id, c.name]));
-  const collections = Object.fromEntries(store.collections.map((c) => [c.id, c.name]));
+  const categories = Object.fromEntries((store?.categories ?? []).map((c) => [c.id, c.name]));
+  const collections = Object.fromEntries((store?.collections ?? []).map((c) => [c.id, c.name]));
   return { categories, collections };
 }
 
-export function productEnquiryLink(store, product) {
+function resolveProductRecord(store, product) {
+  if (!product) return null;
+  const fromCatalogue = (store?.catalogue ?? []).find((p) => p.sku === product.sku);
+  return fromCatalogue ?? product;
+}
+
+function resolveOfferRecord(store, offer) {
+  if (!offer) return null;
+  const fromStore = (store?.activeOffers ?? []).find((o) => o.id === offer.id);
+  return fromStore ?? offer;
+}
+
+function resolveOfferCategoryId(store, offer) {
+  if (offer?.detail?.category) return offer.detail.category;
+  for (const visualId of offer?.visual ?? []) {
+    const match = (store?.catalogue ?? []).find((p) => p.sku === visualId);
+    if (match?.category) return match.category;
+  }
+  return '';
+}
+
+function appendContext(text, parts) {
+  const meta = parts.filter(Boolean).join(' · ');
+  return meta ? `${text}\n${meta}` : text;
+}
+
+/**
+ * Single WhatsApp URL builder across products, offers, launch RSVP, shortlist and general enquiries.
+ * @param {object} store
+ * @param {{kind:'product';product:object}|{kind:'offer';offer:object}|{kind:'launch'}|{kind:'shortlist';products:object[]}|{kind:'general'}} context
+ */
+export function buildWhatsAppUrl(store, context = { kind: 'general' }) {
+  const meta = store?.tenantMeta ?? {};
+  const templates = store?.whatsappTemplates ?? {};
+  const brandName = meta.brandName ?? '';
+  const storeCode = meta.storeCode ?? '';
+  const pageUrl = meta.shareUrl ?? '';
   const { categories, collections } = lookups(store);
-  const text = fill(store.whatsappTemplates.productEnquiry, {
-    brandName: store.tenantMeta.brandName,
-    productName: product.name,
-    sku: product.sku,
-    category: categories[product.category] ?? product.category,
-    collection: collections[product.collectionId] ?? product.collectionId,
-    pageUrl: productPageUrl(store, product.sku),
-  });
-  return waLink(store.tenantMeta.whatsappNumber, text);
+
+  let text = '';
+
+  switch (context?.kind) {
+    case 'product': {
+      const product = resolveProductRecord(store, context.product);
+      if (!product) {
+        text = appendContext(
+          fill(templates.generalEnquiry, { brandName, storeCode, pageUrl }),
+          [storeCode ? `Store: ${storeCode}` : null, pageUrl ? `Link: ${pageUrl}` : null],
+        );
+        break;
+      }
+      const category = categories[product.category] ?? product.category ?? '';
+      const collection = collections[product.collectionId] ?? product.collectionId ?? '';
+      const url = productPageUrl(store, product.sku);
+      const body = fill(templates.productEnquiry, {
+        brandName,
+        productName: product.name,
+        sku: product.sku,
+        category,
+        collection,
+        pageUrl: url,
+        storeCode,
+      });
+      text = storeCode && !body.includes(storeCode) ? appendContext(body, [`Store: ${storeCode}`]) : body;
+      break;
+    }
+
+    case 'offer': {
+      const offer = resolveOfferRecord(store, context.offer);
+      const catId = resolveOfferCategoryId(store, offer);
+      const category = categories[catId] ?? catId;
+      const offerTitle = offer?.title ?? '';
+      const url = offer?.id ? offerPageUrl(store, offer.id) : pageUrl;
+      const body = fill(templates.offerEnquiry, {
+        brandName,
+        offerTitle,
+        category,
+        storeCode,
+        pageUrl: url,
+      });
+      text = appendContext(body, [
+        category ? `Category: ${category}` : null,
+        storeCode ? `Store: ${storeCode}` : null,
+        url ? `Link: ${url}` : null,
+      ]);
+      break;
+    }
+
+    case 'launch': {
+      const body = fill(templates.launchRsvp, { brandName, storeCode, pageUrl });
+      text = appendContext(body, [
+        storeCode ? `Store: ${storeCode}` : null,
+        pageUrl ? `Link: ${pageUrl}` : null,
+      ]);
+      break;
+    }
+
+    case 'shortlist': {
+      const list = (context.products ?? []).map((p) => resolveProductRecord(store, p)).filter(Boolean);
+      const itemList = list
+        .map((p) => {
+          const cat = categories[p.category] ?? p.category;
+          return cat ? `- ${p.name} (${p.sku}, ${cat})` : `- ${p.name} (${p.sku})`;
+        })
+        .join('\n');
+      const body = fill(templates.shortlistEnquiry, {
+        brandName,
+        itemList,
+        storeCode,
+        pageUrl,
+      });
+      text = appendContext(body, [
+        storeCode ? `Store: ${storeCode}` : null,
+        pageUrl ? `Link: ${pageUrl}` : null,
+      ]);
+      break;
+    }
+
+    case 'general':
+    default: {
+      const body = fill(templates.generalEnquiry, { brandName, storeCode, pageUrl });
+      text = appendContext(body, [
+        storeCode ? `Store: ${storeCode}` : null,
+        pageUrl ? `Link: ${pageUrl}` : null,
+      ]);
+      break;
+    }
+  }
+
+  return waLink(normaliseNumber(meta.whatsappNumber), text);
+}
+
+export function productEnquiryLink(store, product) {
+  return buildWhatsAppUrl(store, { kind: 'product', product });
 }
 
 export function generalEnquiryLink(store) {
-  const text = fill(store.whatsappTemplates.generalEnquiry, {
-    brandName: store.tenantMeta.brandName,
-  });
-  return waLink(store.tenantMeta.whatsappNumber, text);
+  return buildWhatsAppUrl(store, { kind: 'general' });
 }
 
 export function offerEnquiryLink(store, offer) {
-  const text = fill(store.whatsappTemplates.offerEnquiry, {
-    brandName: store.tenantMeta.brandName,
-    offerTitle: offer?.title ?? '',
-  });
-  return waLink(store.tenantMeta.whatsappNumber, text);
+  return buildWhatsAppUrl(store, { kind: 'offer', offer });
 }
 
 export function launchRsvpLink(store) {
-  const text = fill(store.whatsappTemplates.launchRsvp, {
-    brandName: store.tenantMeta.brandName,
-  });
-  return waLink(store.tenantMeta.whatsappNumber, text);
+  return buildWhatsAppUrl(store, { kind: 'launch' });
 }
 
 export function shortlistEnquiryLink(store, products) {
-  const itemList = products.map((p) => `- ${p.name} (${p.sku})`).join('\n');
-  const text = fill(store.whatsappTemplates.shortlistEnquiry, {
-    brandName: store.tenantMeta.brandName,
-    itemList,
-  });
-  return waLink(store.tenantMeta.whatsappNumber, text);
+  return buildWhatsAppUrl(store, { kind: 'shortlist', products });
 }
 
 /**
@@ -88,17 +207,19 @@ export function templateLink(store, key, context = {}) {
   switch (key) {
     case 'productEnquiry': {
       const product =
-        context.product ?? store.catalogue.find((p) => p.sku === store.featured3dPiece?.sku);
-      return product ? productEnquiryLink(store, product) : generalEnquiryLink(store);
+        context.product ?? store?.catalogue?.find((p) => p.sku === store?.featured3dPiece?.sku);
+      return product
+        ? buildWhatsAppUrl(store, { kind: 'product', product })
+        : buildWhatsAppUrl(store, { kind: 'general' });
     }
     case 'offerEnquiry':
-      return offerEnquiryLink(store, context.offer);
+      return buildWhatsAppUrl(store, { kind: 'offer', offer: context.offer });
     case 'launchRsvp':
-      return launchRsvpLink(store);
+      return buildWhatsAppUrl(store, { kind: 'launch' });
     case 'shortlistEnquiry':
-      return shortlistEnquiryLink(store, context.products ?? []);
+      return buildWhatsAppUrl(store, { kind: 'shortlist', products: context.products ?? [] });
     case 'generalEnquiry':
     default:
-      return generalEnquiryLink(store);
+      return buildWhatsAppUrl(store, { kind: 'general' });
   }
 }
