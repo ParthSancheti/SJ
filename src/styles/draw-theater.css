@@ -358,11 +358,7 @@
   border: 1px solid rgba(242, 201, 93, 0.38);
   color: #FDF6E8;
   cursor: pointer;
-  transition: transform 0.24s var(--ease-out), border-color 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out);
-}
-.draw-choice.is-selected {
-  border-color: #FFE8A8;
-  box-shadow: 0 0 0 1px rgba(255, 232, 168, 0.45), 0 14px 28px -12px rgba(242, 201, 93, 0.4);
+  transition: transform 0.24s var(--ease-out), border-color 0.24s var(--ease-out);
 }
 
 @media (min-width: 600px) {

@@ -22,7 +22,6 @@ export default function CustomizeMenu() {
     allowStagePreview,
     drawTemplate,
     setDrawTemplate,
-    openDrawTheater,
   } = useApp();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
@@ -155,50 +154,16 @@ export default function CustomizeMenu() {
             </div>
           ) : null}
 
-          {store.drawTemplates?.options?.length ? (
-            <div className="customize-menu__group customize-menu__draw">
-              <div className="customize-menu__head-row">
-                <span className="customize-menu__heading">Opening gift mode</span>
-                <button
-                  type="button"
-                  className="customize-menu__launch"
-                  onClick={() => {
-                    haptic('medium');
-                    setOpen(false);
-                    openDrawTheater(drawTemplate);
-                  }}
-                >
-                  Open mode →
-                </button>
-              </div>
-              <div className="customize-menu__seg" role="radiogroup" aria-label="Select gift game mode">
-                {[
-                  ['box', 'Lucky Box'],
-                  ['wheel', 'Spin Wheel'],
-                  ['scratch', 'Scratch Card'],
-                ]
-                  .filter(([id]) => store.drawTemplates.options.includes(id))
-                  .map(([id, label]) => {
-                    const active = drawTemplate === id;
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        role="radio"
-                        aria-checked={active}
-                        className={`customize-menu__pill ${active ? 'is-on' : ''}`}
-                        onClick={() => {
-                          haptic('light');
-                          setDrawTemplate(id);
-                        }}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-              </div>
-            </div>
-          ) : null}
+          {allowStagePreview && (
+            <label className="customize-menu__group customize-menu__draw">
+              <span className="customize-menu__heading">Default gift game</span>
+              <select value={drawTemplate} onChange={(event) => setDrawTemplate(event.target.value)}>
+                <option value="box">Lucky Box (3D)</option>
+                <option value="wheel">Spin Wheel</option>
+                <option value="scratch">Scratch Card</option>
+              </select>
+            </label>
+          )}
         </div>
       ) : null}
     </div>

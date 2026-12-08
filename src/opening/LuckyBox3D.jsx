@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -127,30 +127,15 @@ function webglOk() {
   }
 }
 
-const LuckyBox3D = forwardRef(function LuckyBox3D(
-  { taps = 3, reduced = false, onProgress, onOpen, opened = false, className = '' },
-  ref,
-) {
+export default function LuckyBox3D({ taps = 3, reduced = false, onProgress, onOpen, opened = false, className = '' }) {
   const hostRef = useRef(null);
   const apiRef = useRef(null);
   const tapsRef = useRef(0);
   const doneRef = useRef(opened);
-  const timersRef = useRef([]);
   const [fallback, setFallback] = useState(() => typeof window !== 'undefined' && !webglOk());
   const [fbState, setFbState] = useState(opened ? 'open' : 'idle');
   const cbRef = useRef({ onProgress, onOpen });
   cbRef.current = { onProgress, onOpen };
-
-  const queue = (fn, ms) => {
-    const id = setTimeout(fn, ms);
-    timersRef.current.push(id);
-    return id;
-  };
-
-  useEffect(() => () => {
-    timersRef.current.forEach(clearTimeout);
-    timersRef.current = [];
-  }, []);
 
   const handleTap = () => {
     if (doneRef.current) return;
@@ -161,23 +146,22 @@ const LuckyBox3D = forwardRef(function LuckyBox3D(
     if (n >= taps || reduced) {
       doneRef.current = true;
       sfx.pop();
-      queue(() => sfx.whoosh(0.7), 40);
-      queue(() => sfx.shimmer(1.3), 160);
+      setTimeout(() => sfx.whoosh(0.7), 40);
+      setTimeout(() => sfx.shimmer(1.3), 160);
       buzz([18, 40, 26]);
       apiRef.current?.open();
       setFbState('open');
-      queue(() => cbRef.current.onOpen?.(), reduced ? 150 : 950);
+      setTimeout(() => cbRef.current.onOpen?.(), reduced ? 150 : 950);
     } else {
       sfx.thump(n);
       buzz(10 + n * 8);
       apiRef.current?.shake(n);
       setFbState(`shake${n}`);
-      queue(() => setFbState('idle'), 520);
+      setTimeout(() => setFbState('idle'), 520);
     }
   };
   const tapRef = useRef(handleTap);
   tapRef.current = handleTap;
-  useImperativeHandle(ref, () => ({ tap: () => tapRef.current?.() }), []);
 
   useEffect(() => {
     if (fallback) return undefined;
@@ -647,6 +631,4 @@ const LuckyBox3D = forwardRef(function LuckyBox3D(
       </button>
     </div>
   );
-});
-
-export default LuckyBox3D;
+}

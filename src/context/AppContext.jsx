@@ -21,18 +21,7 @@ export function AppProvider({ children }) {
   const [overlay, setOverlay] = useState({ name: null, sku: null });
   const [filter, setFilterState] = useState({ category: 'all', type: 'all', occasion: 'all' });
   const [offersVisible, setOffersVisibleState] = useState(() => store.modeConfig?.offersVisible ?? true);
-  const [drawTemplate, setDrawTemplateState] = useState(() => {
-    const allowed = store.drawTemplates?.options ?? ['box', 'wheel', 'scratch'];
-    const urlDraw = new URLSearchParams(location.search).get('draw');
-    if (allowed.includes(urlDraw)) return urlDraw;
-    try {
-      const saved = sessionStorage.getItem(`retobiz:draw-template:${store.tenantMeta.storeCode}`);
-      if (allowed.includes(saved)) return saved;
-    } catch {
-      // ignore
-    }
-    return store.drawTemplates?.selected ?? 'box';
-  });
+  const [drawTemplate, setDrawTemplateState] = useState(() => store.drawTemplates?.selected ?? 'box');
   const [drawReceipt, setDrawReceipt] = useState(() => readSessionReceipt(store.tenantMeta.storeCode));
   const [activeOfferLayoutId, setActiveOfferLayoutId] = useState(null);
 
@@ -55,14 +44,9 @@ export function AppProvider({ children }) {
   const allowStagePreview = Boolean(store.modeConfig?.stakeholderPreview);
 
   const setDrawTemplate = useCallback((next) => {
-    const allowed = store.drawTemplates?.options ?? ['box', 'wheel', 'scratch'];
-    if (allowed.includes(next)) {
+    if (!store.modeConfig?.stakeholderPreview) return;
+    if (next === 'box' || next === 'wheel' || next === 'scratch') {
       setDrawTemplateState(next);
-      try {
-        sessionStorage.setItem(`retobiz:draw-template:${store.tenantMeta.storeCode}`, next);
-      } catch {
-        // ignore
-      }
     }
   }, []);
 

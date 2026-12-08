@@ -51,7 +51,6 @@ export default function LuckyDraw() {
                   <DrawExperience
                     config={store.drawTemplates}
                     selected={drawTemplate}
-                    onSelect={setDrawTemplate}
                     preview={allowStagePreview}
                   />
                   <div className="lucky__theater-cta">

@@ -7,75 +7,35 @@ import { hasBackend, postJson, track, visitorId } from './api.js';
  * - With VITE_REWARD_ENDPOINT set, the server decides the prize and issues the code
  *   (recommended for launch: one code per phone, staff verify at the counter).
  * - Without it, the browser picks by weight and makes a preview code.
- * - Independent gift per game mode: Lucky Box, Spin Wheel and Scratch Card each manage their own reward.
+ * - One gift per device: every game reveals the same saved gift after the first one.
  */
 
-export const GAME_IDS = ['box', 'wheel', 'scratch'];
+const KEY = (store) => `retobiz:opening-gift:${store?.tenantMeta?.storeCode ?? 'S002'}`;
 
-export function normalizeGame(game) {
-  return GAME_IDS.includes(game) ? game : 'box';
-}
-
-const KEY = (store, game = 'box') =>
-  `retobiz:opening-gift:${store?.tenantMeta?.storeCode ?? 'S002'}:${normalizeGame(game)}`;
-const LEGACY_KEY = (store) => `retobiz:opening-gift:${store?.tenantMeta?.storeCode ?? 'S002'}`;
-
-export function readSavedGift(store, game) {
+export function readSavedGift(store) {
   try {
-    if (!game) {
-      for (const id of GAME_IDS) {
-        const found = readSavedGift(store, id);
-        if (found) return found;
-      }
-      return null;
-    }
-    const gId = normalizeGame(game);
-    let raw = localStorage.getItem(KEY(store, gId));
-    if (!raw) {
-      const legacyRaw = localStorage.getItem(LEGACY_KEY(store));
-      if (legacyRaw) {
-        const legacy = JSON.parse(legacyRaw);
-        if (normalizeGame(legacy?.game) === gId) {
-          raw = legacyRaw;
-          localStorage.setItem(KEY(store, gId), legacyRaw);
-        }
-      }
-    }
+    const raw = localStorage.getItem(KEY(store));
     if (!raw) return null;
     const g = JSON.parse(raw);
     const reward = rewardById(store, g.rewardId);
-    return reward ? { ...g, game: gId, reward } : null;
+    return reward ? { ...g, reward } : null;
   } catch {
     return null;
   }
 }
 
-export function readAllSavedGifts(store) {
-  return {
-    box: readSavedGift(store, 'box'),
-    wheel: readSavedGift(store, 'wheel'),
-    scratch: readSavedGift(store, 'scratch'),
-  };
-}
-
-function saveGift(store, gift, game = gift?.game) {
+function saveGift(store, gift) {
   try {
-    const gId = normalizeGame(game);
     const { reward, ...rest } = gift;
-    localStorage.setItem(KEY(store, gId), JSON.stringify({ ...rest, game: gId }));
+    localStorage.setItem(KEY(store), JSON.stringify(rest));
   } catch {
     // storage blocked: the gift lives in memory for this visit
   }
 }
 
-export function clearSavedGift(store, game) {
+export function clearSavedGift(store) {
   try {
-    if (game) {
-      localStorage.removeItem(KEY(store, normalizeGame(game)));
-      return;
-    }
-    GAME_IDS.forEach((id) => localStorage.removeItem(KEY(store, id)));
-    localStorage.removeItem(LEGACY_KEY(store));
+    localStorage.removeItem(KEY(store));
   } catch {
     // ignore
   }
@@ -114,13 +74,11 @@ function previewCode(prefix = 'SJ') {
 }
 
 /**
- * Ask for this visitor's gift for a specific game mode.
- * Resolves to { reward, code, game, unlockedAt, source }.
- * Already unlocked for this mode -> returns that mode's saved gift; other modes stay independent.
+ * Ask for this visitor's gift. Resolves to { reward, code, game, unlockedAt, source }.
+ * Already unlocked on this device → returns the same gift (honest, one per visitor).
  */
 export async function requestGift(store, game) {
-  const gId = normalizeGame(game);
-  const saved = readSavedGift(store, gId);
+  const saved = readSavedGift(store);
   if (saved) return { ...saved, repeat: true };
 
   const pool = rewardPool(store);
@@ -132,7 +90,7 @@ export async function requestGift(store, game) {
     try {
       const res = await postJson('VITE_REWARD_ENDPOINT', {
         storeCode: store.tenantMeta.storeCode,
-        game: gId,
+        game,
         visitorId: visitorId(),
       });
       const reward = rewardById(store, res.rewardId) ?? pool[0];
@@ -147,18 +105,11 @@ export async function requestGift(store, game) {
     }
   }
   if (!gift) {
-    const existing = readAllSavedGifts(store);
-    const usedIds = new Set(
-      GAME_IDS.filter((id) => id !== gId)
-        .map((id) => existing[id]?.rewardId)
-        .filter(Boolean),
-    );
-    const freshPool = pool.filter((p) => !usedIds.has(p.id));
-    const reward = pickWeighted(freshPool.length ? freshPool : pool);
+    const reward = pickWeighted(pool);
     gift = { rewardId: reward.id, code: previewCode(prefix), expiresAt: null, source: 'preview' };
   }
-  gift = { ...gift, game: gId, unlockedAt: new Date().toISOString() };
-  saveGift(store, gift, gId);
-  track('reward_reveal', { game: gId, rewardId: gift.rewardId, source: gift.source });
+  gift = { ...gift, game, unlockedAt: new Date().toISOString() };
+  saveGift(store, gift);
+  track('reward_reveal', { game, rewardId: gift.rewardId, source: gift.source });
   return { ...gift, reward: rewardById(store, gift.rewardId) };
 }
