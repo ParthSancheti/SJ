@@ -590,7 +590,7 @@
       "sortOrder": 4,
       "detail": {
         "placement": "strip",
-        "stage": "opening",
+        "stage": "both",
         "category": "diamond",
         "hook": "Diamond ki ₹25,000+ kharidi par ek coupon.",
         "paragraphs": [
@@ -1646,7 +1646,7 @@
   "modeConfig": {
     "defaultMode": "spotlight",
     "offersVisible": true,
-    "stage": "invite",
+    "stage": "opening",
     "stakeholderPreview": true
   },
   "reels": [

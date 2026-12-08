@@ -20,7 +20,6 @@ export function AppProvider({ children }) {
 
   const [overlay, setOverlay] = useState({ name: null, sku: null });
   const [filter, setFilterState] = useState({ category: 'all', type: 'all', occasion: 'all' });
-  const [stageOverride, setStageOverride] = useState(null);
   const [offersVisible, setOffersVisibleState] = useState(() => store.modeConfig?.offersVisible ?? true);
   const [drawTemplate, setDrawTemplateState] = useState(() => store.drawTemplates?.selected ?? 'box');
   const [drawReceipt, setDrawReceipt] = useState(() => readSessionReceipt(store.tenantMeta.storeCode));
@@ -38,7 +37,8 @@ export function AppProvider({ children }) {
   const mode =
     queryMode === 'spotlight' || queryMode === 'details' ? queryMode : configuredDefaultMode;
 
-  const stage = resolveStage(store, stageOverride);
+  const stageParam = new URLSearchParams(location.search).get('stage');
+  const stage = resolveStage(store, ['opening', 'invite'].includes(stageParam) ? stageParam : null);
   const isInviteStage = Boolean(store.modeConfig && stage === 'invite');
   const allowOffersControl = store.modeConfig?.offersVisible !== false;
   const allowStagePreview = Boolean(store.modeConfig?.stakeholderPreview);
@@ -70,8 +70,12 @@ export function AppProvider({ children }) {
 
   const setStage = useCallback((next) => {
     if (!store.modeConfig?.stakeholderPreview) return;
-    if (next === 'invite' || next === 'opening') setStageOverride(next);
-  }, []);
+    if (next !== 'invite' && next !== 'opening') return;
+    const params = new URLSearchParams(location.search);
+    params.set('stage', next);
+    navigate({ pathname: location.pathname, search: params.toString() });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname, location.search, navigate]);
 
   const setOffersVisible = useCallback((next) => {
     if (store.modeConfig?.offersVisible === false) return;
@@ -125,8 +129,8 @@ export function AppProvider({ children }) {
   const openShortlist = useCallback(() => setOverlay({ name: 'shortlist', sku: null }), []);
   const openLuckyBox = useCallback(() => setOverlay({ name: 'luckyBox', sku: null }), []);
   const openDrawTheater = useCallback(
-    (template) => setOverlay({ name: 'drawTheater', sku: template || 'box' }),
-    [],
+    (template) => setOverlay({ name: 'drawTheater', sku: template || drawTemplate }),
+    [drawTemplate],
   );
   const openShare = useCallback(() => setOverlay({ name: 'share', sku: null }), []);
 

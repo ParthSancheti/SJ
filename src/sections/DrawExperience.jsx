@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { useApp } from '../context/AppContext.jsx';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { haptic } from '../lib/haptics.js';
 import { playBoxUnlock, playScratchGrain, playWheelTick, playWinFanfare } from '../lib/soundFx.js';
+
+const ThreeGiftBox = lazy(() => import('../components/ui/ThreeGiftBox.jsx'));
 
 const DEFAULT_CONFIG = {
   selected: 'box',
@@ -115,8 +117,8 @@ export function GiftBox3D({ phase = 'idle', size = 'lg', compact = false }) {
 }
 
 /**
- * 10x Full-Stage 3D Gift Box unboxing with anticipation tremble, flying lid,
- * orbiting 3D jewellery/coin elements, fanfare, and 1-step Claim CTA.
+ * 10x Interactive WebGL 3D Gift Box Stage (Three.js beveled velvet & 24K gold box)
+ * with fallback isometric rig, anticipation shake, confetti burst, and 1-step Claim CTA.
  */
 export function GiftBoxStage10x({ reduced, revealed, onReveal, onClaim, giftLabel }) {
   const [phase, setPhase] = useState(revealed || reduced ? 'revealed' : 'idle');
@@ -147,7 +149,7 @@ export function GiftBoxStage10x({ reduced, revealed, onReveal, onClaim, giftLabe
       burstGoldConfetti(reduced);
       onReveal?.();
       timerRef.current = window.setTimeout(() => setPhase('revealed'), 900);
-    }, 360);
+    }, 380);
   };
 
   const isRevealed = phase === 'burst' || phase === 'revealed';
@@ -159,15 +161,16 @@ export function GiftBoxStage10x({ reduced, revealed, onReveal, onClaim, giftLabe
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: reduced ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
     >
-      <button
-        type="button"
-        className="theater-box-trigger"
-        onClick={isRevealed ? undefined : triggerOpen}
-        disabled={isRevealed || phase === 'anticipate'}
-        aria-label={isRevealed ? 'Gift box opened' : 'Tap to open 3D gift box'}
-      >
-        <GiftBox3D phase={phase} size="lg" />
-      </button>
+      <div className={`theater-3d-stage ${isRevealed ? 'is-open' : ''}`}>
+        <Suspense fallback={<GiftBox3D phase={phase} size="lg" />}>
+          <ThreeGiftBox
+            phase={phase}
+            reduced={reduced}
+            interactive
+            onTap={isRevealed ? undefined : triggerOpen}
+          />
+        </Suspense>
+      </div>
 
       <div className="theater-stage__status" aria-live="polite">
         {isRevealed ? (
@@ -182,7 +185,7 @@ export function GiftBoxStage10x({ reduced, revealed, onReveal, onClaim, giftLabe
             <p className="theater-win-card__note">Register your ₹25,000+ Diamond invoice to lock your draw entry.</p>
           </motion.div>
         ) : (
-          <p className="theater-stage__hint">Tap the 3D Gift Box to reveal your Grand Opening Privilege</p>
+          <p className="theater-stage__hint">Drag to rotate in 3D · Tap the box to open</p>
         )}
       </div>
 
@@ -205,7 +208,7 @@ export function GiftBoxStage10x({ reduced, revealed, onReveal, onClaim, giftLabe
             disabled={phase === 'anticipate'}
             onClick={triggerOpen}
           >
-            {phase === 'anticipate' ? 'Unlocking…' : 'Open Gift Box'}
+            {phase === 'anticipate' ? 'Unlocking…' : 'Open 3D Gift Box'}
           </button>
         )}
       </div>
@@ -515,68 +518,161 @@ export function SpinWheelStage10x({ reduced, revealed, onReveal, onClaim, giftLa
 }
 
 /**
- * 10x 3D Perspective Tilt VIP Scratch Card in dark obsidian, crimson & brushed foil.
+ * Interactive Dual-Canvas 24K Gold Foil Scratch Card with live golden star-dust particle sparks,
+ * engraved diamond guilloche foil grain, 3D tilt glare, and progress completion meter.
  */
 export function ScratchCardStage10x({ reduced, revealed, onReveal, onClaim, giftLabel }) {
   const canvasRef = useRef(null);
+  const fxCanvasRef = useRef(null);
   const drawingRef = useRef(false);
   const lastPtRef = useRef(null);
   const rafRef = useRef(0);
+  const fxRafRef = useRef(0);
+  const particlesRef = useRef([]);
   const [done, setDone] = useState(Boolean(reduced || revealed));
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [pct, setPct] = useState(Boolean(reduced || revealed) ? 100 : 0);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
 
   useEffect(() => {
-    if (reduced || revealed) setDone(true);
+    if (reduced || revealed) {
+      setDone(true);
+      setPct(100);
+    }
   }, [reduced, revealed]);
 
   useEffect(() => {
     if (done || reduced) return undefined;
     const canvas = canvasRef.current;
+    const fxCanvas = fxCanvasRef.current;
     if (!canvas) return undefined;
-    const w = 340;
-    const h = 152;
+    const w = 420;
+    const h = 176;
     canvas.width = w;
     canvas.height = h;
+    if (fxCanvas) {
+      fxCanvas.width = w;
+      fxCanvas.height = h;
+    }
+
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
 
     ctx.clearRect(0, 0, w, h);
     ctx.save();
 
+    // Rich 5-stop luxury metallic foil base
     const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, '#D9A238');
-    grad.addColorStop(0.28, '#FFF2BE');
-    grad.addColorStop(0.55, '#E8BA4A');
-    grad.addColorStop(0.82, '#B67D1B');
-    grad.addColorStop(1, '#F7D777');
+    grad.addColorStop(0, '#BF953F');
+    grad.addColorStop(0.24, '#FCF6BA');
+    grad.addColorStop(0.5, '#D49E32');
+    grad.addColorStop(0.76, '#FBF5B7');
+    grad.addColorStop(1, '#AA771C');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // Brushed metallic foil grain lines
-    ctx.strokeStyle = 'rgba(255, 252, 232, 0.24)';
-    ctx.lineWidth = 1.2;
-    for (let x = -40; x < w + 40; x += 9) {
+    // Subtle guilloche radial arcs + brushed metallic grain
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+    ctx.lineWidth = 1.1;
+    for (let x = -50; x < w + 50; x += 8) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
-      ctx.lineTo(x + 28, h);
+      ctx.lineTo(x + 36, h);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(110, 68, 12, 0.14)';
+    ctx.lineWidth = 1;
+    for (let r = 24; r < 240; r += 22) {
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    // Subtle engraved inner frame
-    ctx.strokeStyle = 'rgba(43, 27, 8, 0.25)';
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(8, 8, w - 16, h - 16);
+    // Inner metallic border
+    ctx.strokeStyle = 'rgba(46, 26, 4, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(10, 10, w - 20, h - 20);
 
-    ctx.fillStyle = '#241606';
-    ctx.font = '800 16px Manrope, sans-serif';
+    // Central emblem & serif typography
+    ctx.fillStyle = '#241404';
+    ctx.font = '800 18px Manrope, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('SCRATCH GOLD FOIL', w / 2, h / 2 - 4);
-    ctx.font = '700 12px Manrope, sans-serif';
-    ctx.fillText('✦ REVEAL GRAND PRIZE ✦', w / 2, h / 2 + 18);
+    ctx.fillText('24K GOLD FOIL · SCRATCH', w / 2, h / 2 - 4);
+    ctx.font = '700 12.5px Manrope, sans-serif';
+    ctx.fillStyle = 'rgba(36, 20, 4, 0.8)';
+    ctx.fillText('✦ SWIPE TO REVEAL GRAND PRIZE ✦', w / 2, h / 2 + 20);
     ctx.restore();
 
-    return () => cancelAnimationFrame(rafRef.current);
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      cancelAnimationFrame(fxRafRef.current);
+    };
   }, [done, reduced]);
+
+  const stepFx = useCallback(() => {
+    fxRafRef.current = 0;
+    const fx = fxCanvasRef.current;
+    if (!fx) return;
+    const ctx = fx.getContext('2d');
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, fx.width, fx.height);
+    const alive = [];
+    for (const p of particlesRef.current) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.14;
+      p.life -= 0.035;
+      if (p.life > 0) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        const s = p.size;
+        ctx.beginPath();
+        ctx.moveTo(0, -s);
+        ctx.lineTo(s * 0.35, -s * 0.35);
+        ctx.lineTo(s, 0);
+        ctx.lineTo(s * 0.35, s * 0.35);
+        ctx.lineTo(0, s);
+        ctx.lineTo(-s * 0.35, s * 0.35);
+        ctx.lineTo(-s, 0);
+        ctx.lineTo(-s * 0.35, -s * 0.35);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        alive.push(p);
+      }
+    }
+    particlesRef.current = alive;
+    if (alive.length) {
+      fxRafRef.current = requestAnimationFrame(stepFx);
+    }
+  }, []);
+
+  const spawnSparks = useCallback(
+    (x, y) => {
+      const palette = ['#FFF9DE', '#F2C95D', '#FFE082', '#FFFFFF'];
+      for (let i = 0; i < 5; i += 1) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 0.8 + Math.random() * 2.6;
+        particlesRef.current.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.1,
+          size: 3 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI,
+          life: 1,
+          color: palette[i % palette.length],
+        });
+      }
+      if (!fxRafRef.current) {
+        fxRafRef.current = requestAnimationFrame(stepFx);
+      }
+    },
+    [stepFx],
+  );
 
   const computeCoverage = useCallback(() => {
     rafRef.current = 0;
@@ -590,20 +686,24 @@ export function ScratchCardStage10x({ reduced, revealed, onReveal, onClaim, gift
 
     let inside = 0;
     let cleared = 0;
-    for (let r = 1; r < 15; r += 1) {
-      const py = Math.floor((r / 16) * h);
-      for (let c = 1; c < 19; c += 1) {
-        const px = Math.floor((c / 20) * w);
+    for (let r = 1; r < 16; r += 1) {
+      const py = Math.floor((r / 17) * h);
+      for (let c = 1; c < 21; c += 1) {
+        const px = Math.floor((c / 22) * w);
         inside += 1;
         const alpha = data[(py * w + px) * 4 + 3];
         if (alpha < 64) cleared += 1;
       }
     }
 
-    if (inside > 0 && cleared / inside >= 0.38) {
+    const ratio = inside > 0 ? cleared / inside : 0;
+    setPct(Math.min(100, Math.round((ratio / 0.36) * 100)));
+
+    if (ratio >= 0.36) {
       haptic('success');
       playWinFanfare();
       burstGoldConfetti(reduced);
+      setPct(100);
       setDone(true);
       onReveal?.();
     }
@@ -624,18 +724,19 @@ export function ScratchCardStage10x({ reduced, revealed, onReveal, onClaim, gift
     ctx.globalCompositeOperation = 'destination-out';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 30;
+    ctx.lineWidth = 38;
     ctx.beginPath();
     if (lastPtRef.current) {
       ctx.moveTo(lastPtRef.current.x, lastPtRef.current.y);
       ctx.lineTo(x, y);
       ctx.stroke();
     } else {
-      ctx.arc(x, y, 16, 0, Math.PI * 2);
+      ctx.arc(x, y, 20, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
     lastPtRef.current = { x, y };
+    spawnSparks(x, y);
     playScratchGrain();
 
     if (!rafRef.current) {
@@ -646,20 +747,29 @@ export function ScratchCardStage10x({ reduced, revealed, onReveal, onClaim, gift
   return (
     <motion.div
       className="theater-stage theater-stage--scratch"
-      initial={reduced ? false : { opacity: 0, rotateX: 24, rotateY: -18, scale: 0.84, y: 36 }}
+      initial={reduced ? false : { opacity: 0, rotateX: 20, rotateY: -14, scale: 0.88, y: 32 }}
       animate={{ opacity: 1, rotateX: tilt.rx, rotateY: tilt.ry, scale: 1, y: 0 }}
-      transition={{ duration: reduced ? 0 : 0.56, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: reduced ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
       style={{ perspective: 1000 }}
       onPointerMove={(e) => {
-        if (reduced || drawingRef.current) return;
+        if (reduced) return;
         const r = e.currentTarget.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
-        const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
-        setTilt({ rx: -ny * 8, ry: nx * 10 });
+        const nx = (e.clientX - r.left) / Math.max(1, r.width);
+        const ny = (e.clientY - r.top) / Math.max(1, r.height);
+        setTilt({
+          rx: drawingRef.current ? 0 : -(ny - 0.5) * 9,
+          ry: drawingRef.current ? 0 : (nx - 0.5) * 11,
+          gx: Math.round(nx * 100),
+          gy: Math.round(ny * 100),
+        });
       }}
-      onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
+      onPointerLeave={() => setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 })}
     >
-      <div className={`vip-scratch ${done ? 'is-revealed' : ''}`}>
+      <div
+        className={`vip-scratch ${done ? 'is-revealed' : ''}`}
+        style={{ '--glare-x': `${tilt.gx}%`, '--glare-y': `${tilt.gy}%` }}
+      >
+        <div className="vip-scratch__glare" aria-hidden="true" />
         <div className="vip-scratch__head">
           <div className="vip-scratch__head-row">
             <span className="vip-scratch__kicker">Shubham Diamond Privilege</span>
@@ -671,41 +781,49 @@ export function ScratchCardStage10x({ reduced, revealed, onReveal, onClaim, gift
         </div>
 
         <div className="vip-scratch__foil-zone">
-          <div className="vip-scratch__prize-under">
+          <div className={`vip-scratch__prize-under ${done ? 'is-won' : ''}`}>
             <span className="vip-scratch__star" aria-hidden="true">✦</span>
             <strong>{giftLabel}</strong>
             <span>Grand Opening Draw Privilege</span>
           </div>
           {!done && !reduced ? (
-            <canvas
-              ref={canvasRef}
-              className="vip-scratch__canvas"
-              aria-label="Scratch metallic foil zone to reveal gift"
-              onPointerDown={(e) => {
-                haptic('light');
-                drawingRef.current = true;
-                lastPtRef.current = null;
-                e.currentTarget.setPointerCapture?.(e.pointerId);
-                eraseAt(e.clientX, e.clientY);
-              }}
-              onPointerMove={(e) => {
-                if (!drawingRef.current) return;
-                eraseAt(e.clientX, e.clientY);
-              }}
-              onPointerUp={(e) => {
-                drawingRef.current = false;
-                lastPtRef.current = null;
-                e.currentTarget.releasePointerCapture?.(e.pointerId);
-              }}
-              onPointerCancel={() => {
-                drawingRef.current = false;
-                lastPtRef.current = null;
-              }}
-            />
+            <>
+              <canvas
+                ref={canvasRef}
+                className="vip-scratch__canvas"
+                aria-label="Scratch metallic foil zone to reveal gift"
+                onPointerDown={(e) => {
+                  haptic('light');
+                  drawingRef.current = true;
+                  lastPtRef.current = null;
+                  e.currentTarget.setPointerCapture?.(e.pointerId);
+                  eraseAt(e.clientX, e.clientY);
+                }}
+                onPointerMove={(e) => {
+                  if (!drawingRef.current) return;
+                  eraseAt(e.clientX, e.clientY);
+                }}
+                onPointerUp={(e) => {
+                  drawingRef.current = false;
+                  lastPtRef.current = null;
+                  e.currentTarget.releasePointerCapture?.(e.pointerId);
+                }}
+                onPointerCancel={() => {
+                  drawingRef.current = false;
+                  lastPtRef.current = null;
+                }}
+              />
+              <canvas ref={fxCanvasRef} className="vip-scratch__fx" aria-hidden="true" />
+            </>
           ) : null}
         </div>
 
-        <p className="vip-scratch__sub">Valid on single Diamond invoice ₹25,000+ · Sinnar Grand Opening</p>
+        <div className="vip-scratch__meter" aria-hidden="true">
+          <span className="vip-scratch__meter-fill" style={{ width: `${pct}%` }} />
+        </div>
+        <p className="vip-scratch__sub">
+          {done ? 'Revealed · ₹25,000+ Diamond invoice eligible' : `Scratched ${pct}% · Reveal at 100%`}
+        </p>
       </div>
 
       <div className="theater-stage__status" aria-live="polite">
@@ -764,20 +882,20 @@ export default function DrawExperience({ config, onClaim }) {
     {
       id: 'box',
       title: '3D Gift Box',
-      desc: 'Unbox floating solitaire & gold surprises in full screen',
+      desc: 'Spin & unbox 3D solitaire treasure',
       cta: 'Open Box',
     },
     {
       id: 'wheel',
-      title: 'Spin & Win Wheel',
-      desc: 'Gold crown wheel with mechanical ratchet ticks',
+      title: 'Spin & Win',
+      desc: 'Gold crown prize wheel',
       cta: 'Spin Now',
     },
     {
       id: 'scratch',
-      title: '3D Scratch & Win',
-      desc: 'Tilt & scratch the champagne foil card to unlock',
-      cta: 'Scratch Card',
+      title: 'Scratch Card',
+      desc: 'Rub 24K foil to reveal',
+      cta: 'Scratch',
     },
   ].filter((c) => cfg.options.includes(c.id));
 
@@ -806,15 +924,9 @@ export default function DrawExperience({ config, onClaim }) {
         ))}
       </div>
 
-      <ul className="draw-exp__facts">
-        <li>₹25,000+ Diamond purchase = 1 coupon per eligible invoice</li>
-        <li>
-          {cfg.partner} Grand Gift: {giftLabel}
-        </li>
-        <li>
-          Target {cfg.couponTarget} coupons · {cfg.durationMonths?.join('–')} months · Sirf staff bill verification ke baad coupon activate hoga
-        </li>
-      </ul>
+      <p className="draw-exp__summary">
+        ₹25,000+ Diamond purchase = 1 coupon · {cfg.partner} Grand Gift: {giftLabel} · Target {cfg.couponTarget} coupons ({cfg.durationMonths?.join('–')} months)
+      </p>
 
       {onClaim ? (
         <div className="draw-exp__direct">

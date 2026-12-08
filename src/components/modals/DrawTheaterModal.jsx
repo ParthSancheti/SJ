@@ -24,7 +24,7 @@ function formatInr(n) {
  * - Seamless transition from prize reveal -> "1 step away" bill registration -> locked receipt
  */
 export default function DrawTheaterModal() {
-  const { store, overlay, close, drawTemplate, setDrawTemplate, drawReceipt } = useApp();
+  const { store, overlay, close, drawTemplate, drawReceipt } = useApp();
   const reduced = useReducedMotion();
   const dt = store.drawTemplates ?? { options: ['box', 'wheel', 'scratch'], giftMin: 90000, giftMax: 100000 };
 
@@ -71,13 +71,6 @@ export default function DrawTheaterModal() {
 
   const markRevealed = (tab) => {
     setRevealedMap((prev) => ({ ...prev, [tab]: true }));
-  };
-
-  const selectTab = (tab) => {
-    haptic('light');
-    setActiveTab(tab);
-    setDrawTemplate?.(tab);
-    setStep('play');
   };
 
   const toggleSound = () => {
@@ -155,21 +148,6 @@ export default function DrawTheaterModal() {
 
             {step === 'play' ? (
               <>
-                <div className="draw-theater__tabs" role="tablist" aria-label="Choose interactive draw experience">
-                  {(dt.options ?? ['box', 'wheel', 'scratch']).map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTab === tab}
-                      className={`draw-theater__tab ${activeTab === tab ? 'is-active' : ''}`}
-                      onClick={() => selectTab(tab)}
-                    >
-                      {DRAW_TEMPLATE_LABELS[tab] || tab}
-                    </button>
-                  ))}
-                </div>
-
                 <div className="draw-theater__stage-wrap">
                   {activeTab === 'wheel' ? (
                     <SpinWheelStage10x

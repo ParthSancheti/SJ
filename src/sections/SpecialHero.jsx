@@ -3,7 +3,6 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useApp } from '../context/AppContext.jsx';
-import { GiftBox3D } from './DrawExperience.jsx';
 import { useHeroSequence } from '../hooks/useHeroSequence.js';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { haptic } from '../lib/haptics.js';
@@ -25,7 +24,7 @@ function resolveSpecialAsset(val, fallback) {
 }
 
 export default function SpecialHero() {
-  const { store, themeData, stage, openDrawTheater, navigateToSection } = useApp();
+  const { store, themeData, stage, openDrawTheater, drawTemplate, offers, navigateToSection } = useApp();
   const se = store.specialEdition ?? {};
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
@@ -49,6 +48,7 @@ export default function SpecialHero() {
 
   const headline = stage === 'opening' ? 'Grand Opening, 30 December.' : 'Sinnar, you’re invited.';
   const subheadline = se.deck ?? se.subheadline ?? themeData.hero.subheadline;
+  const diamondOffer = offers.find((offer) => offer.id === 'offer-making');
   const framePattern = se.frames?.pattern ?? null;
   const frameCount = se.frames?.count ?? 60;
   const videoSrc = se.loop ? resolveSpecialAsset(se.loop, null) : null;
@@ -296,35 +296,23 @@ export default function SpecialHero() {
               {headline}
             </h1>
             <p className="special-hero__intro">{subheadline}</p>
-            <dl className="special-hero__dates">
-              {store.launchDates.map((date) => (
-                <div key={date.id} className="special-hero__date">
-                  <dt>{date.label}</dt>
-                  <dd>{date.displayDate}</dd>
-                </div>
-              ))}
-            </dl>
+            {stage === 'opening' && diamondOffer && (
+              <p className="special-hero__opening-offer">{diamondOffer.title}</p>
+            )}
             <div className="special-hero__actions">
-              <a
-                className="special-hero__primary"
-                href={buildWhatsAppUrl(store, { kind: 'launch' })}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => haptic('medium')}
-              >
-                WhatsApp Karein
-              </a>
-              <a
-                className="special-hero__secondary"
-                href="#collection"
-                onClick={(e) => {
-                  e.preventDefault();
-                  haptic('light');
-                  navigateToSection('collection');
-                }}
-              >
-                Collection Dekhein
-              </a>
+              {stage === 'opening' ? (
+                <button type="button" className="special-hero__primary" onClick={() => {
+                  haptic('medium');
+                  openDrawTheater(drawTemplate);
+                }}>Unlock Gift</button>
+              ) : (
+                <a className="special-hero__primary" href={buildWhatsAppUrl(store, { kind: 'launch' })}
+                  target="_blank" rel="noopener noreferrer">WhatsApp par RSVP</a>
+              )}
+              <a className="special-hero__secondary" href="#visit" onClick={(event) => {
+                event.preventDefault();
+                navigateToSection('visit');
+              }}>Visit Showroom</a>
             </div>
             {(showPauseControl || soundSrc) ? (
               <div className="special-hero__media-controls">
@@ -342,18 +330,6 @@ export default function SpecialHero() {
             ) : null}
           </div>
 
-          <button
-            type="button"
-            className="opening-gift-link"
-            onClick={() => {
-              haptic('medium');
-              openDrawTheater('box');
-            }}
-            aria-label="Open 3D Gift Box, Spin Wheel & Scratch Card Draw"
-          >
-            <GiftBox3D compact size="xs" />
-            <span>{stage === 'opening' ? 'Play Lucky Draw ✦' : 'Unlock Gift ✦'}</span>
-          </button>
           <p className="special-hero__scroll" aria-hidden="true">
             SCROLL TO OPEN <span>↓</span>
           </p>

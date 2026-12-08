@@ -4,8 +4,6 @@ import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'framer-motio
 import { AppProvider, useApp } from './context/AppContext.jsx';
 import { useReducedMotion } from './hooks/useReducedMotion.js';
 import Header, { AnnouncementBar } from './components/chrome/Header.jsx';
-import ModeDock from './components/chrome/ModeDock.jsx';
-import FloatingGiftWidget from './components/chrome/FloatingGiftWidget.jsx';
 import Footer from './components/chrome/Footer.jsx';
 import QuickView from './components/modals/QuickView.jsx';
 import ShortlistDrawer from './components/modals/ShortlistDrawer.jsx';
@@ -55,6 +53,7 @@ function StoreProfile() {
   const {
     theme,
     mode,
+    stage,
     setMode,
     focusTargetRef,
     consumeOfferOrigin,
@@ -102,7 +101,7 @@ function StoreProfile() {
 
   const heroNode = theme === 'grand-opening' ? <SpecialHero /> : <Hero />;
 
-  if (mode === 'spotlight') {
+  if (mode === 'spotlight' || (theme === 'grand-opening' && stage === 'invite')) {
     return <Spotlight hero={heroNode} />;
   }
 
@@ -114,7 +113,7 @@ function StoreProfile() {
       <Collection />
       <Editorial />
       <Bharosa />
-      <LuckyDraw />
+      {theme !== 'grand-opening' && <LuckyDraw />}
       <Story />
       <Visit />
     </>
@@ -122,17 +121,7 @@ function StoreProfile() {
 }
 
 function Shell() {
-  const {
-    ui,
-    mode,
-    setMode,
-    offersVisible,
-    setOffersVisible,
-    allowOffersControl,
-    stage,
-    setStage,
-    allowStagePreview,
-  } = useApp();
+  const { ui } = useApp();
   const location = useLocation();
   const reduced = useReducedMotion();
   const motionProps = usePageMotion(reduced);
@@ -147,18 +136,6 @@ function Shell() {
       </a>
       <AnnouncementBar />
       <Header />
-      {!isOfferRoute ? (
-        <ModeDock
-          mode={mode}
-          onModeChange={(next) => setMode(next)}
-          offersVisible={offersVisible}
-          onOffersChange={setOffersVisible}
-          allowOffersControl={allowOffersControl}
-          stage={stage}
-          onStageChange={setStage}
-          allowStagePreview={allowStagePreview}
-        />
-      ) : null}
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.main id="main" tabIndex={-1} key={routeKey} {...motionProps}>
           <Routes location={location}>
@@ -181,7 +158,6 @@ export default function App() {
       <AppProvider>
         <LayoutGroup>
           <Shell />
-          <FloatingGiftWidget />
           <QuickView />
           <ShortlistDrawer />
           <LuckyBoxModal />

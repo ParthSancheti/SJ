@@ -187,6 +187,13 @@ const ICONS = {
       {P('M3 6.5h18v3H3z')}
     </>
   ),
+  moreVertical: (
+    <>
+      {C(12, 5.5, 1.3)}
+      {C(12, 12, 1.3)}
+      {C(12, 18.5, 1.3)}
+    </>
+  ),
 };
 
 export default function Icon({ name, size = 22, filled = false, className = '', title }) {

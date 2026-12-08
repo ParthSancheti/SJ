@@ -634,14 +634,14 @@
   }
   .special-hero__sticky {
     align-items: stretch;
-    top: calc(var(--header-h, 60px) + var(--dock-h, 102px) + env(safe-area-inset-top) + 6px);
-    height: calc(100svh - var(--header-h, 60px) - var(--dock-h, 102px) - env(safe-area-inset-top) - 8px);
-    min-height: 460px;
+    top: calc(var(--header-h, 60px) + var(--dock-h, 52px) + env(safe-area-inset-top) + 4px);
+    height: calc(100svh - var(--header-h, 60px) - var(--dock-h, 52px) - env(safe-area-inset-top) - 6px);
+    min-height: 480px;
   }
   .special-hero__media-plane {
     top: 0;
     bottom: auto;
-    height: 39%;
+    height: 45%;
   }
   .special-hero__picture,
   .special-hero__poster,
@@ -682,12 +682,17 @@
     margin-top: 12px;
     width: 100%;
   }
-  .special-hero__primary,
+  .special-hero__primary {
+    flex: 1 1 100%;
+    min-height: 46px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
   .special-hero__secondary {
-    flex: 1 1 136px;
+    flex: 1 1 130px;
     min-height: 44px;
-    padding: 0 14px;
-    font-size: 13px;
+    padding: 0 12px;
+    font-size: 12.5px;
   }
   .special-hero__scroll {
     left: 20px;
@@ -819,13 +824,13 @@
   filter: drop-shadow(0 18px 20px rgba(0, 0, 0, .28));
 }
 
-/* Dark Obsidian Craft & Hallmark Proof Spread */
+/* Theme-Aware Craft & Hallmark Proof Spread */
 .se-proof {
   padding: 52px 0;
-  background: #161215;
-  color: #FAF3E7;
-  border-top: 1px solid rgba(255, 232, 168, .14);
-  border-bottom: 1px solid rgba(255, 232, 168, .14);
+  background: var(--bg);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 @media (min-width: 1024px) {
@@ -866,17 +871,17 @@
 }
 
 .se-proof__title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
   font-weight: 600;
   font-size: clamp(2rem, 4vw, 3.4rem);
   line-height: 1.04;
-  color: #FAF3E7;
+  color: var(--ink);
 }
 
 .se-proof__lead {
   font-size: 16px;
   line-height: 1.6;
-  color: #D5C4AE;
+  color: var(--muted);
   max-width: 48ch;
 }
 
@@ -1302,7 +1307,7 @@
 }
 
 [data-theme='grand-opening'] section[id] {
-  scroll-margin-top: 138px;
+  scroll-margin-top: 86px;
 }
 
 /* Sculpted Concierge Form Fields (No Clunky 999px Pills or Nested Card Boxes) */
@@ -1364,6 +1369,145 @@
   font-size: 12.5px;
   line-height: 1.5;
   text-align: center;
+}
+
+/* Header 3-Dot Customize Menu, Theme Picker Contrast & Slim ModeDock */
+.customize-menu {
+  position: relative;
+}
+
+.customize-menu__pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 75;
+  width: min(336px, calc(100vw - 24px));
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid color-mix(in srgb, var(--gold) 38%, var(--line));
+  box-shadow: 0 24px 56px -14px rgba(0, 0, 0, .55);
+  display: grid;
+  gap: 14px;
+  transform-origin: top right;
+  animation: pop-menu 0.24s var(--ease-spring);
+}
+
+.customize-menu__group {
+  display: grid;
+  gap: 8px;
+}
+
+.customize-menu__heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.customize-menu__seg,
+.customize-menu__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.customize-menu__pill {
+  flex: 1 1 auto;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.customize-menu__pill.is-on,
+.customize-menu__pill--gold {
+  background: var(--gold-grad, var(--accent));
+  color: var(--gold-ink, var(--accent-ink));
+  border-color: transparent;
+}
+
+.customize-menu__themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.customize-menu__theme {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.customize-menu__theme.is-on {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.customize-menu__theme span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-theme='grand-opening'] .theme-picker__pop,
+[data-theme='grand-opening'] .customize-menu__pop {
+  background: linear-gradient(155deg, #2A1C0E 0%, #160F08 100%);
+  border-color: rgba(242, 201, 93, .45);
+  color: #FDF6E8;
+}
+
+[data-theme='grand-opening'] .theme-picker__opt,
+[data-theme='grand-opening'] .customize-menu__theme,
+[data-theme='grand-opening'] .customize-menu__pill:not(.is-on):not(.customize-menu__pill--gold) {
+  background: rgba(255, 243, 204, .06);
+  border-color: rgba(242, 201, 93, .26);
+  color: #FDF6E8;
+}
+
+[data-theme='grand-opening'] .theme-picker__opt.is-on,
+[data-theme='grand-opening'] .customize-menu__theme.is-on {
+  background: rgba(242, 201, 93, .16);
+  border-color: #F2C95D;
+}
+
+@media (max-width: 767px) {
+  .mode-dock-wrap {
+    position: relative;
+    top: 0;
+    padding: 6px 10px 4px;
+  }
+  .mode-dock {
+    padding: 3px;
+    gap: 3px;
+  }
+  .mode-dock__btn {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .special-hero__sticky {
+    top: calc(var(--header-h, 60px) + env(safe-area-inset-top));
+    height: calc(100svh - var(--header-h, 60px) - env(safe-area-inset-top));
+  }
 }
 
 /* LuckyBox form hint, error contrast & receipt meta */
@@ -1524,4 +1668,41 @@
   font-size: 14px;
   font-weight: 600;
   color: var(--gold, var(--accent));
+}
+
+/* The opening is a black diamond showroom. Silver marks actions and dividers. */
+[data-theme='grand-opening'] {
+  --se-stage:#090a0d; --se-velvet:#14171c; --se-paper:#f4f5fa;
+  --se-foil:#e4e8f2; --se-bronze:#737c8e;
+  --ink:#f4f5fa; --muted:#bbc1cd; --accent:#e4e8f2; --accent-ink:#111318;
+  --gold:#e4e8f2; --gold-ink:#111318; --line:#373e4c;
+  --card:#15181e; --card-2:#1d212b; --dark:#090a0d; --dark-muted:#bbc1cd;
+  --accent-grad:linear-gradient(135deg,#fff,#bac3d3);
+  --gold-grad:var(--accent-grad);
+  --gold-grad-soft:linear-gradient(155deg,#262d38,#13161d);
+  --dark-grad:linear-gradient(145deg,#171c25,#090a0d);
+  --tint-diamond:linear-gradient(150deg,#252c38,#11151d);
+  --tint-silver:var(--tint-diamond); --halo:#b9c9ed3d;
+}
+[data-theme='grand-opening'] body { background:#090a0d; }
+[data-theme='grand-opening'] :is(.header,.announce) { background:#090a0d; color:var(--ink); }
+[data-theme='grand-opening'] .customize-menu__pop { background:#161922; border-color:var(--line); }
+[data-theme='grand-opening'] :is(.se-proof,.se-hero-offer) { background:var(--dark-grad); border-color:var(--line); }
+[data-theme='grand-opening'] :is(.se-proof__bench,.se-proof__profile) { background:#14171c; border-color:var(--line); }
+[data-theme='grand-opening'] :is(.se-proof__icon,.special-hero__eyebrow,.special-hero__control) { color:#e4e8f2; }
+[data-theme='grand-opening'] :is(.special-hero,.special-hero__stage,.special-hero__sticky) { background:#090a0d; }
+[data-theme='grand-opening'] .special-hero__veil { background:linear-gradient(90deg,#090a0d 23%,#090a0ddd 40%,transparent 73%); }
+[data-theme='grand-opening'] .special-hero__primary { color:#111318; box-shadow:none; }
+.special-hero__opening-offer { color:#f4f5fa; margin-top:16px; font-weight:700; }
+.customize-menu__dots { display:flex; gap:3px; align-items:center; justify-content:center; }
+.customize-menu__dots i { display:block; width:4px; height:4px; border-radius:50%; background:currentColor; }
+.customize-menu__draw { display:grid; gap:8px; }
+.customize-menu__draw select { min-height:42px; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:0 10px; }
+.opening-visit-note { padding-block:clamp(32px,7vw,75px); }
+.opening-visit-note h2 { font:600 clamp(1.9rem,5vw,3rem)/1.1 var(--font-display); }
+.opening-visit-note p { margin-top:8px; color:var(--muted); }
+.se-offer-band .se-h2 { margin-bottom:18px; }
+.se-signature__grid { max-width:1040px; margin-inline:auto; }
+@media(max-width:767px) {
+ [data-theme='grand-opening'] .special-hero__veil { background:linear-gradient(0deg,#090a0d 48%,#090a0da0 65%,transparent 83%); }
 }

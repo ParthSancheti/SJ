@@ -17,7 +17,7 @@ export default function Reveal({ as: Tag = 'div', delay = 0, variant = 'rise', c
     }
     const check = () => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.98) {
+      if (rect.top < window.innerHeight * 1.15) {
         setShown(true);
         return true;
       }
@@ -27,32 +27,32 @@ export default function Reveal({ as: Tag = 'div', delay = 0, variant = 'rise', c
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 120) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 1.15) {
           setShown(true);
           io.disconnect();
         }
       },
-      { rootMargin: '140px 0px 40px 0px', threshold: 0 },
+      { rootMargin: '240px 0px 240px 0px', threshold: 0 },
     );
     io.observe(el);
 
-    let timer = 0;
+    let raf = 0;
     const onScrollOrResize = () => {
-      if (timer) return;
-      timer = window.setTimeout(() => {
-        timer = 0;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
         if (check()) {
           io.disconnect();
           window.removeEventListener('scroll', onScrollOrResize);
           window.removeEventListener('resize', onScrollOrResize);
         }
-      }, 160);
+      });
     };
     window.addEventListener('scroll', onScrollOrResize, { passive: true });
     window.addEventListener('resize', onScrollOrResize, { passive: true });
 
     return () => {
-      if (timer) window.clearTimeout(timer);
+      cancelAnimationFrame(raf);
       io.disconnect();
       window.removeEventListener('scroll', onScrollOrResize);
       window.removeEventListener('resize', onScrollOrResize);

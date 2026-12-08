@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Icon from '../ui/Icon.jsx';
+import CustomizeMenu from './CustomizeMenu.jsx';
 import { useApp } from '../../context/AppContext.jsx';
 import { fill } from '../../lib/format.js';
 import { haptic } from '../../lib/haptics.js';
@@ -62,7 +63,7 @@ export function AnnouncementBar() {
 
 /** Simple sticky header. Measures height for sticky ModeDock offset and supports cross-mode anchors. */
 export default function Header() {
-  const { store, ui, offers, shortlist, offerLikes, openShortlist, navigateToSection } = useApp();
+  const { store, ui, offers, shortlist, offerLikes, openShortlist, navigateToSection, theme, stage } = useApp();
   const { tenantMeta } = store;
   const location = useLocation();
   const headerRef = useRef(null);
@@ -72,7 +73,10 @@ export default function Header() {
 
   const isOfferRoute = location.pathname.includes('/offer/');
   const homePath = profileHomePath(location.pathname);
-  const navLinks = ui.nav.links.filter((l) => l.target !== 'offers' || offers.length > 0);
+  const isSpecialInvite = theme === 'grand-opening' && stage === 'invite';
+  const navLinks = ui.nav.links.filter((link) => (
+    isSpecialInvite ? link.target === 'visit' : link.target !== 'offers' || offers.length > 0
+  ));
 
   useEffect(() => {
     const on = () => setStuck(window.scrollY > 40);
@@ -172,6 +176,7 @@ export default function Header() {
               </span>
             ) : null}
           </button>
+          <CustomizeMenu />
           <a
             className="btn btn--accent btn--sm header__wa"
             href={generalEnquiryLink(store)}

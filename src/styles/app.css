@@ -224,17 +224,17 @@ html.is-theming * {
    Scroll-triggered Apple-style reveal choreography
    --------------------------------------------------------------------- */
 .reveal {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  opacity: 0.96;
+  transform: translate3d(0, 12px, 0);
   transition:
-    opacity 0.44s var(--ease-out) var(--reveal-delay, 0ms),
-    transform 0.54s var(--ease-out) var(--reveal-delay, 0ms);
+    opacity 0.28s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.42s var(--ease-out) var(--reveal-delay, 0ms);
 }
 .reveal--scale {
-  transform: translate3d(0, 12px, 0) scale(0.982);
+  transform: translate3d(0, 10px, 0) scale(0.985);
   transition:
-    opacity 0.42s var(--ease-out) var(--reveal-delay, 0ms),
-    transform 0.54s var(--ease-spring) var(--reveal-delay, 0ms);
+    opacity 0.28s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.44s var(--ease-spring) var(--reveal-delay, 0ms);
 }
 .reveal.is-visible {
   opacity: 1;
