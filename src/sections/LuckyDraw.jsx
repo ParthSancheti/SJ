@@ -1,12 +1,10 @@
-import { lazy, Suspense, useRef } from 'react';
+import { useRef } from 'react';
 import Button from '../components/ui/Button.jsx';
 import Floaty from '../components/ui/Floaty.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
 import DrawExperience, { GiftBox3D } from './DrawExperience.jsx';
 import { useApp } from '../context/AppContext.jsx';
 import { useParallax } from '../hooks/useParallax.js';
-
-const ThreeGiftBox = lazy(() => import('../components/ui/ThreeGiftBox.jsx'));
 
 /**
  * Lucky Draw module:
@@ -20,7 +18,6 @@ export default function LuckyDraw() {
     ui,
     theme,
     stage,
-    overlay,
     openLuckyBox,
     openDrawTheater,
     cutout,
@@ -36,7 +33,6 @@ export default function LuckyDraw() {
 
   const isSpecialDark = theme === 'grand-opening';
   const showInteractive = (stage === 'opening' || isSpecialDark) && Boolean(store.drawTemplates);
-  const theaterClosed = overlay.name !== 'drawTheater';
 
   return (
     <section id="lucky-draw" className="section section--tight" aria-labelledby="lucky-title">
@@ -95,18 +91,9 @@ export default function LuckyDraw() {
               )}
             </div>
 
-            {showInteractive ? (
-              <div className="opening-draw-3d">
-                <div className="opening-draw-3d__stage">
-                  {theaterClosed ? (
-                    <Suspense fallback={<GiftBox3D phase="idle" size="lg" />}>
-                      <ThreeGiftBox phase="idle" interactive onTap={() => openDrawTheater('box')} />
-                    </Suspense>
-                  ) : (
-                    <GiftBox3D phase="idle" size="lg" />
-                  )}
-                </div>
-                <p className="opening-draw-3d__hint">Interactive 3D Box · Drag to spin or tap to unlock</p>
+            {showInteractive && drawTemplate === 'box' ? (
+              <div className="opening-draw-3d" aria-hidden="true">
+                <div className="opening-draw-3d__stage theater-3d-stage"><GiftBox3D /></div>
               </div>
             ) : (
               <div className="lucky__stage" aria-hidden="true">

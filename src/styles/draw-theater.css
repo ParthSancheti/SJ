@@ -1506,3 +1506,115 @@
     transform: translate(var(--tx), var(--ty)) rotate(var(--tr));
   }
 }
+
+/* One persistent stage, with a raised lid, visible side and velvet-lined opening. */
+.theater-box-hit {
+  position: absolute;
+  z-index: 8;
+  inset: 16% 14% 8%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.theater-3d-stage .gbox3d--lg {
+  width: min(72vw, 300px);
+  height: min(61vw, 258px);
+}
+.theater-3d-stage .gbox3d__rig {
+  width: 84%;
+  height: 80%;
+  margin-top: 14%;
+  animation: none;
+}
+.theater-3d-stage .gbox3d.is-shaking .gbox3d__rig {
+  animation: gbox-shake .19s ease-in-out 2;
+}
+.theater-3d-stage .gbox3d__base {
+  left: 2%;
+  right: 23%;
+  bottom: 5%;
+  height: 49%;
+  border-radius: 3px 3px 10px 10px;
+  border-color: #695037;
+  background: linear-gradient(150deg, #3b3028, #1e1916 53%, #100e0d);
+  box-shadow: inset 0 0 16px #e7b16e27, 0 19px 30px #0008;
+}
+.theater-3d-stage .gbox3d__side {
+  position: absolute;
+  right: 3%;
+  width: 21%;
+  bottom: 5%;
+  height: 63%;
+  clip-path: polygon(0 20%, 100% 0, 100% 78%, 0 100%);
+  background: linear-gradient(125deg, #4d3929, #15100e 67%);
+  z-index: 2;
+}
+.theater-3d-stage .gbox3d__interior {
+  position: absolute;
+  left: 2%;
+  right: 3%;
+  top: 31%;
+  height: 16%;
+  clip-path: polygon(21% 0, 100% 0, 79% 100%, 0 100%);
+  background: linear-gradient(0deg, #eac383, #704726 15%, #2e1d17 28%, #110c0a 75%, #815538);
+  z-index: 3;
+}
+.theater-3d-stage .gbox3d__lid {
+  left: 0;
+  right: 1%;
+  top: 34%;
+  height: 17%;
+  transform-origin: 80% 100%;
+}
+.theater-3d-stage .gbox3d.is-open .gbox3d__lid {
+  transform: translate(19%, -200%) rotate(23deg) scale(.9);
+}
+.theater-3d-stage .gbox3d__lid-lip {
+  border: 1px solid #b48b57;
+  border-radius: 4px;
+  width: 79%;
+  background: linear-gradient(180deg, #68513b, #29201a 79%);
+}
+.theater-3d-stage .gbox3d__lid-lip::before {
+  content: '';
+  position: absolute;
+  left: 100%;
+  bottom: 0;
+  width: 28%;
+  height: 185%;
+  clip-path: polygon(0 46%, 100% 0, 100% 53%, 0 100%);
+  background: linear-gradient(145deg, #816045, #30231a 63%);
+}
+.theater-3d-stage .gbox3d__lid-top {
+  position: absolute;
+  inset: -85% 0 100%;
+  clip-path: polygon(22% 0%, 100% 0%, 79% 100%, 0% 100%);
+  background: linear-gradient(148deg, #8a6949, #4c3c2d 43%, #b88944 44%, #ffe5a5 54%, #b78743 61%, #4a3b30 62%, #2b211a);
+}
+.theater-3d-stage .gbox3d__bow {
+  z-index: 1;
+  left: 51%;
+  top: -180%;
+  width: 55%;
+  height: 143%;
+}
+.theater-3d-stage .gbox3d__loop {
+  border-width: clamp(5px, 1.25vw, 8px);
+  border-color: #edc279 #a67033 #6b451e #ffdf97;
+  box-shadow: inset 0 1px 3px #1a0f07, 0 2px 5px #0009;
+}
+.theater-3d-stage .gbox3d__orb--gem {
+  width: 82px;
+  height: 82px;
+  --tx: -50%;
+  --ty: -82%;
+  --tr: -9deg;
+  --od: 90ms;
+}
+.theater-3d-stage .gbox3d__popouts { inset: 0; }
+.theater-3d-stage .gbox3d__orb {
+  animation: orb-pop .57s cubic-bezier(.22, 1.15, .36, 1) var(--od, 0ms) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theater-3d-stage .gbox3d__beam { transition: none; }
+}

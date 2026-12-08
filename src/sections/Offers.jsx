@@ -66,7 +66,7 @@ function OfferVisualCard({ offer, to, originKey, variant = 'small', delay = 0, t
     <Reveal as="div" delay={delay} className={`offer-wrap offer-wrap--${sizeClass}`}>
       <article ref={ref} className={`offer offer--${sizeClass} offer--${offer.type}`}>
         <Link
-          to={to}
+          to={{ pathname: to, search: location.search }}
           data-offer-trigger={triggerId}
           className="offer__link"
           onClick={() => {

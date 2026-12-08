@@ -1,12 +1,10 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { useApp } from '../context/AppContext.jsx';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { haptic } from '../lib/haptics.js';
 import { playBoxUnlock, playScratchGrain, playWheelTick, playWinFanfare } from '../lib/soundFx.js';
-
-const ThreeGiftBox = lazy(() => import('../components/ui/ThreeGiftBox.jsx'));
 
 const DEFAULT_CONFIG = {
   selected: 'box',
@@ -19,7 +17,7 @@ const DEFAULT_CONFIG = {
 };
 
 export const DRAW_TEMPLATE_LABELS = {
-  box: '3D Gift Box',
+  box: 'Lucky Box',
   wheel: 'Spin & Win',
   scratch: 'Scratch & Win',
 };
@@ -79,16 +77,9 @@ export function GiftBox3D({ phase = 'idle', size = 'lg', compact = false }) {
 
       {!compact && isOpen ? (
         <div className="gbox3d__popouts">
-          <span className="gbox3d__orb gbox3d__orb--ring">
-            <img src="/assets/cutouts/SJ-DIA-001-400.webp" alt="" />
-          </span>
           <span className="gbox3d__orb gbox3d__orb--gem">
             <img src="/assets/cutouts/loose-diamond-400.webp" alt="" />
           </span>
-          <span className="gbox3d__orb gbox3d__orb--mini1" />
-          <span className="gbox3d__orb gbox3d__orb--mini2" />
-          <span className="gbox3d__orb gbox3d__orb--coin1">₹</span>
-          <span className="gbox3d__orb gbox3d__orb--coin2">✦</span>
           <span className="gbox3d__orb gbox3d__orb--spark1">✧</span>
           <span className="gbox3d__orb gbox3d__orb--spark2">✦</span>
           <span className="gbox3d__ribbon-curl gbox3d__ribbon-curl--l" />
@@ -104,29 +95,30 @@ export function GiftBox3D({ phase = 'idle', size = 'lg', compact = false }) {
             <span className="gbox3d__knot" />
           </div>
           <div className="gbox3d__lid-lip" />
+          <div className="gbox3d__lid-top" />
         </div>
         <div className="gbox3d__seam-glow" />
         <div className="gbox3d__base">
           <span className="gbox3d__rim-shine" />
           <span className="gbox3d__ribbon-v" />
-          <span className="gbox3d__ribbon-h" />
         </div>
+        <div className="gbox3d__side" />
+        <div className="gbox3d__interior" />
       </div>
     </div>
   );
 }
 
 /**
- * 10x Interactive WebGL 3D Gift Box Stage (Three.js beveled velvet & 24K gold box)
- * with fallback isometric rig, anticipation shake, confetti burst, and 1-step Claim CTA.
+ * Keep the same gift box mounted through entrance, anticipation and reveal.
  */
 export function GiftBoxStage10x({ reduced, revealed, onReveal, onClaim, giftLabel }) {
-  const [phase, setPhase] = useState(revealed || reduced ? 'revealed' : 'idle');
+  const [phase, setPhase] = useState(revealed ? 'revealed' : 'idle');
   const timerRef = useRef(0);
 
   useEffect(() => {
-    if (revealed || reduced) setPhase('revealed');
-  }, [revealed, reduced]);
+    if (revealed) setPhase((current) => current === 'burst' ? current : 'revealed');
+  }, [revealed]);
 
   useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
@@ -147,12 +139,15 @@ export function GiftBoxStage10x({ reduced, revealed, onReveal, onClaim, giftLabe
       haptic('success');
       playWinFanfare();
       burstGoldConfetti(reduced);
-      onReveal?.();
-      timerRef.current = window.setTimeout(() => setPhase('revealed'), 900);
+      timerRef.current = window.setTimeout(() => {
+        setPhase('revealed');
+        onReveal?.();
+      }, 660);
     }, 380);
   };
 
   const isRevealed = phase === 'burst' || phase === 'revealed';
+  const canClaim = phase === 'revealed';
 
   return (
     <motion.div
@@ -162,18 +157,12 @@ export function GiftBoxStage10x({ reduced, revealed, onReveal, onClaim, giftLabe
       transition={{ duration: reduced ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className={`theater-3d-stage ${isRevealed ? 'is-open' : ''}`}>
-        <Suspense fallback={<GiftBox3D phase={phase} size="lg" />}>
-          <ThreeGiftBox
-            phase={phase}
-            reduced={reduced}
-            interactive
-            onTap={isRevealed ? undefined : triggerOpen}
-          />
-        </Suspense>
+        {phase === 'idle' && <button type="button" className="theater-box-hit" aria-label="Open lucky box" tabIndex={-1} onClick={triggerOpen} />}
+        <GiftBox3D phase={phase} />
       </div>
 
       <div className="theater-stage__status" aria-live="polite">
-        {isRevealed ? (
+        {canClaim ? (
           <motion.div
             className="theater-win-card"
             initial={reduced ? false : { opacity: 0, y: 18, scale: 0.94 }}
@@ -185,12 +174,12 @@ export function GiftBoxStage10x({ reduced, revealed, onReveal, onClaim, giftLabe
             <p className="theater-win-card__note">Register your ₹25,000+ Diamond invoice to lock your draw entry.</p>
           </motion.div>
         ) : (
-          <p className="theater-stage__hint">Drag to rotate in 3D · Tap the box to open</p>
+          phase === 'idle' && <p className="theater-stage__hint">Open the box to reveal your showroom draw entry.</p>
         )}
       </div>
 
       <div className="theater-stage__cta-row">
-        {isRevealed ? (
+        {canClaim ? (
           <button
             type="button"
             className="theater-primary-btn"
@@ -205,10 +194,10 @@ export function GiftBoxStage10x({ reduced, revealed, onReveal, onClaim, giftLabe
           <button
             type="button"
             className="theater-primary-btn"
-            disabled={phase === 'anticipate'}
+            disabled={phase !== 'idle'}
             onClick={triggerOpen}
           >
-            {phase === 'anticipate' ? 'Unlocking…' : 'Open 3D Gift Box'}
+            {phase === 'idle' ? 'Open Lucky Box' : 'Unlocking…'}
           </button>
         )}
       </div>

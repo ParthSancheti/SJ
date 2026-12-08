@@ -285,7 +285,7 @@ export function useHeroSequence({ stageRef, canvasRef, pattern, count = 60, redu
         trigger = ScrollTrigger.create({
           trigger: triggerSection,
           start: () => `top ${parseFloat(getComputedStyle(stage.parentElement).top) || 0}px`,
-          end: 'bottom bottom',
+          end: () => `+=${Math.max(1, triggerSection.offsetHeight - stage.parentElement.offsetHeight)}`,
           onUpdate: updateFrame,
         });
         requestWindow(desiredIndex, direction);

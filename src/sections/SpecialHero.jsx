@@ -7,6 +7,7 @@ import { useHeroSequence } from '../hooks/useHeroSequence.js';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { haptic } from '../lib/haptics.js';
 import { buildWhatsAppUrl } from '../lib/whatsapp.js';
+import Icon from '../components/ui/Icon.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,20 +47,23 @@ export default function SpecialHero() {
   const [tiltDeg, setTiltDeg] = useState(0);
   const [dragging, setDragging] = useState(false);
 
-  const headline = stage === 'opening' ? 'Grand Opening, 30 December.' : 'Sinnar, you’re invited.';
-  const subheadline = se.deck ?? se.subheadline ?? themeData.hero.subheadline;
+  const isOpening = stage !== 'invite';
+  const headline = isOpening ? 'Grand Opening' : 'Private diamond viewing';
+  const subheadline = isOpening
+    ? 'Discover IGI-certified diamond jewellery at our new showroom in Sinnar.'
+    : 'Join us with your family for a closer look at our signature diamonds.';
   const diamondOffer = offers.find((offer) => offer.id === 'offer-making');
-  const framePattern = se.frames?.pattern ?? null;
+  const framePattern = isOpening ? se.frames?.pattern : null;
   const frameCount = se.frames?.count ?? 60;
-  const videoSrc = se.loop ? resolveSpecialAsset(se.loop, null) : null;
+  const videoSrc = isOpening && se.loop ? resolveSpecialAsset(se.loop, null) : null;
   const soundSrc = se.soundInvite ? resolveSpecialAsset(se.soundInvite, null) : null;
 
   const wideSrc = posterFallback
     ? themeData.hero.image.desktop
-    : resolveSpecialAsset(se.wide, themeData.hero.image.desktop);
+    : resolveSpecialAsset(isOpening ? se.wide : 'facet-invite-wide.webp', themeData.hero.image.desktop);
   const portraitSrc = posterFallback
     ? themeData.hero.image.mobile
-    : resolveSpecialAsset(se.portrait, themeData.hero.image.mobile);
+    : resolveSpecialAsset(isOpening ? se.portrait : 'facet-invite-wide.webp', themeData.hero.image.mobile);
   const openPoseSrc =
     reduced && framePattern && !posterFallback
       ? resolveSpecialAsset(framePattern.replace('%03d', String(frameCount).padStart(3, '0')), wideSrc)
@@ -135,7 +139,7 @@ export default function SpecialHero() {
 
   // Layered still fallback scroll progress (only when sequence AND video are unavailable).
   const isLayeredStillMode =
-    !reduced && (seqStatus === 'fallback' && (!videoSrc || videoFailed));
+    isOpening && !reduced && (seqStatus === 'fallback' && (!videoSrc || videoFailed));
 
   useEffect(() => {
     if (!isLayeredStillMode || userPaused || !inView || tabHidden) return undefined;
@@ -215,7 +219,7 @@ export default function SpecialHero() {
 
   return (
     <section
-      className={`special-hero ${reduced ? 'is-reduced' : ''} ${isLayeredStillMode ? 'is-layered' : ''} ${userPaused || tabHidden || !inView ? 'is-paused' : ''}`}
+      className={`special-hero ${isOpening ? '' : 'special-hero--invite'} ${reduced ? 'is-reduced' : ''} ${isLayeredStillMode ? 'is-layered' : ''} ${userPaused || tabHidden || !inView ? 'is-paused' : ''}`}
       ref={sectionRef}
       id="top"
       aria-labelledby="special-title"
@@ -238,7 +242,7 @@ export default function SpecialHero() {
               <img
                 className="special-hero__poster"
                 src={openPoseSrc}
-                alt="Graphite velvet ring box with a six-prong white-gold solitaire diamond ring"
+                alt={isOpening ? 'Graphite velvet solitaire ring box' : 'Shubham Jewellers diamond jewellery'}
                 fetchpriority="high"
                 decoding="async"
                 onError={() => {
@@ -291,20 +295,17 @@ export default function SpecialHero() {
           <div className="special-hero__veil" aria-hidden="true" />
 
           <div className="special-hero__content">
-            <p className="special-hero__eyebrow">{themeData.hero.eyebrow || 'Sinnar ka pehla Diamond Showroom'}</p>
+            <p className="special-hero__eyebrow">{isOpening ? '30 December · Sinnar' : 'By invitation · 12–13 December'}</p>
             <h1 id="special-title" className="special-hero__title">
               {headline}
             </h1>
             <p className="special-hero__intro">{subheadline}</p>
-            {stage === 'opening' && diamondOffer && (
-              <p className="special-hero__opening-offer">{diamondOffer.title}</p>
-            )}
             <div className="special-hero__actions">
-              {stage === 'opening' ? (
+              {isOpening ? (
                 <button type="button" className="special-hero__primary" onClick={() => {
                   haptic('medium');
                   openDrawTheater(drawTemplate);
-                }}>Unlock Gift</button>
+                }}><Icon name="gift" size={20} /> Unlock Gift</button>
               ) : (
                 <a className="special-hero__primary" href={buildWhatsAppUrl(store, { kind: 'launch' })}
                   target="_blank" rel="noopener noreferrer">WhatsApp par RSVP</a>
@@ -314,6 +315,12 @@ export default function SpecialHero() {
                 navigateToSection('visit');
               }}>Visit Showroom</a>
             </div>
+            {isOpening && diamondOffer && (
+              <a className="special-hero__opening-offer" href="#offers" onClick={(event) => {
+                event.preventDefault();
+                navigateToSection('offers');
+              }}><strong>{diamondOffer.badge?.value} off</strong> diamond making charges <span aria-hidden="true">↘</span></a>
+            )}
             {(showPauseControl || soundSrc) ? (
               <div className="special-hero__media-controls">
                 {showPauseControl ? (
@@ -330,9 +337,7 @@ export default function SpecialHero() {
             ) : null}
           </div>
 
-          <p className="special-hero__scroll" aria-hidden="true">
-            SCROLL TO OPEN <span>↓</span>
-          </p>
+          {isOpening && !reduced && <p className="special-hero__scroll" aria-hidden="true">Scroll to open the ring case <span>↓</span></p>}
 
           {soundOpen && soundSrc ? (
             <div className="special-hero__sound-overlay" role="dialog" aria-modal="true" aria-label="Showroom invitation video">

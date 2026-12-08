@@ -20,7 +20,7 @@ function offerStage(offer) {
  * Shared offer selector for nav, offer placements, saved offers, and detail routes.
  * Gates by isActive, validTo, offersVisible, and campaign stage when modeConfig is active.
  */
-export function visibleOffers(store, stage, offersVisible = true) {
+export function visibleOffers(store, stage, offersVisible = true, allStages = false) {
   const list = store?.activeOffers ?? [];
   if (!list.length) return [];
   if (offersVisible === false) return [];
@@ -31,7 +31,7 @@ export function visibleOffers(store, stage, offersVisible = true) {
   return list
     .filter((o) => o && o.isActive && isCurrent(o.validTo))
     .filter((o) => {
-      if (!activeStage) return true;
+      if (allStages || !activeStage) return true;
       const st = offerStage(o);
       return st === 'both' || st === activeStage;
     })

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Button from '../components/ui/Button.jsx';
 import Icon from '../components/ui/Icon.jsx';
+import Reveal from '../components/ui/Reveal.jsx';
 import { ProductCard } from './Collection.jsx';
 import { EditorialOffer, HeroOffer } from './Offers.jsx';
 import { Visit } from './StoryVisit.jsx';
@@ -12,6 +13,28 @@ import { offerDetailPath } from '../lib/offers.js';
 function resolveAsset(val, fallback) {
   if (!val) return fallback;
   return val.startsWith('/') ? val : `/assets/special/${val}`;
+}
+
+export function GiftFeature() {
+  const { store, drawTemplate, openDrawTheater } = useApp();
+  if (!store.luckyBoxModule?.enabled) return null;
+
+  return (
+    <section id="lucky-draw" className="se-band se-gift" aria-labelledby="se-gift-title">
+      <Reveal className="se-wrap se-gift__spread">
+        <img src="/assets/special/opening-portrait.webp" alt="Woman in an emerald sari holding a wrapped gift" loading="lazy" />
+        <div className="se-gift__copy">
+          <p className="se-kicker">Showroom lucky draw</p>
+          <h2 className="se-h2" id="se-gift-title">A gift waiting to be unlocked.</h2>
+          <p>Shopping for diamond jewellery worth ₹25,000 or more? Open your gift and register your qualifying showroom invoice to enter the draw.</p>
+          <button type="button" className="special-hero__primary" onClick={() => {
+            haptic('medium');
+            openDrawTheater(drawTemplate);
+          }}><Icon name="gift" size={20} /> Unlock Gift</button>
+        </div>
+      </Reveal>
+    </section>
+  );
 }
 
 function ProofSpread() {
@@ -26,7 +49,7 @@ function ProofSpread() {
   const proofPillars = store.trustPillars.slice(0, 2);
 
   return (
-    <section id="proof" className="se-proof" aria-labelledby="se-proof-title">
+    <section id="bharosa" tabIndex={-1} className="se-proof" aria-labelledby="se-proof-title">
       <div className="se-wrap">
         <div className="se-proof__grid">
           <figure className="se-proof__bench">
@@ -113,9 +136,16 @@ export default function Spotlight({ hero }) {
     return (
       <>
         {hero}
-        <section className="se-wrap opening-visit-note">
-          <h2>Private diamond viewing</h2>
-          <p>Digital Invite · 12–13 December. Bring your family and see the collection in person.</p>
+        <section className="se-band se-signature" id="collection" aria-labelledby="se-invite-collection">
+          <div className="se-wrap">
+            <Reveal className="se-section-head">
+              <h2 className="se-h2" id="se-invite-collection">Diamonds to see in person</h2>
+              <p>Try on the pieces and ask our team to walk you through the setting and grading report.</p>
+            </Reveal>
+            <ul className="grid se-signature__grid">
+              {signatureProducts.map((product, index) => <ProductCard key={product.sku} product={product} index={index} />)}
+            </ul>
+          </div>
         </section>
         <Visit />
       </>
@@ -126,9 +156,9 @@ export default function Spotlight({ hero }) {
     <>
       {hero}
       {offersVisible && openingOffers.length > 0 && (
-        <section id="offers" className="se-band se-offer-band" aria-labelledby="opening-offers-title">
+        <section id="offers" tabIndex={-1} className="se-band se-offer-band" aria-labelledby="opening-offers-title">
           <div className="se-wrap">
-            <h2 id="opening-offers-title" className="se-h2">Opening Offers</h2>
+            <Reveal className="se-section-head"><h2 id="opening-offers-title" className="se-h2">Grand opening offers</h2></Reveal>
             <div className="offers-grid">
               {openingOffers.map((offer, index) => {
                 const Offer = index === 0 ? HeroOffer : EditorialOffer;
@@ -141,11 +171,11 @@ export default function Spotlight({ hero }) {
       )}
       <section id="collection" className="se-band se-signature" aria-labelledby="se-signature-title">
         <div className="se-wrap">
-          <div className="se-section-head">
+          <Reveal className="se-section-head">
             <h2 id="se-signature-title" className="se-h2">
               {se.signatureTitle || 'Signature Diamond Preview'}
             </h2>
-          </div>
+          </Reveal>
           <ul className="grid se-signature__grid">
             {signatureProducts.map((product, i) => (
               <ProductCard key={product.sku} product={product} index={i} enquireLabel="Put an Enquiry" />
@@ -165,6 +195,7 @@ export default function Spotlight({ hero }) {
           </div>
         </div>
       </section>
+      <GiftFeature />
       <ProofSpread />
       <Visit />
     </>

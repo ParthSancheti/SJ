@@ -63,7 +63,7 @@ export function AnnouncementBar() {
 
 /** Simple sticky header. Measures height for sticky ModeDock offset and supports cross-mode anchors. */
 export default function Header() {
-  const { store, ui, offers, shortlist, offerLikes, openShortlist, navigateToSection, theme, stage } = useApp();
+  const { store, ui, offers, shortlist, offerLikes, openShortlist, navigateToSection, theme, stage, mode } = useApp();
   const { tenantMeta } = store;
   const location = useLocation();
   const headerRef = useRef(null);
@@ -73,7 +73,7 @@ export default function Header() {
 
   const isOfferRoute = location.pathname.includes('/offer/');
   const homePath = profileHomePath(location.pathname);
-  const isSpecialInvite = theme === 'grand-opening' && stage === 'invite';
+  const isSpecialInvite = theme === 'grand-opening' && mode === 'spotlight' && stage === 'invite';
   const navLinks = ui.nav.links.filter((link) => (
     isSpecialInvite ? link.target === 'visit' : link.target !== 'offers' || offers.length > 0
   ));

@@ -39,7 +39,7 @@ export function AppProvider({ children }) {
 
   const stageParam = new URLSearchParams(location.search).get('stage');
   const stage = resolveStage(store, ['opening', 'invite'].includes(stageParam) ? stageParam : null);
-  const isInviteStage = Boolean(store.modeConfig && stage === 'invite');
+  const isInviteStage = Boolean(store.modeConfig && mode === 'spotlight' && stage === 'invite');
   const allowOffersControl = store.modeConfig?.offersVisible !== false;
   const allowStagePreview = Boolean(store.modeConfig?.stakeholderPreview);
 
@@ -64,6 +64,7 @@ export function AppProvider({ children }) {
         { pathname: location.pathname, search, hash },
         { replace: Boolean(options.replace), state: options.state },
       );
+      if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
     },
     [location.pathname, location.search, navigate],
   );
@@ -73,6 +74,7 @@ export function AppProvider({ children }) {
     if (next !== 'invite' && next !== 'opening') return;
     const params = new URLSearchParams(location.search);
     params.set('stage', next);
+    params.set('mode', 'spotlight');
     navigate({ pathname: location.pathname, search: params.toString() });
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [location.pathname, location.search, navigate]);
@@ -83,8 +85,8 @@ export function AppProvider({ children }) {
   }, []);
 
   const offers = useMemo(
-    () => visibleOffers(store, stage, offersVisible),
-    [stage, offersVisible],
+    () => visibleOffers(store, stage, offersVisible, mode === 'details'),
+    [stage, offersVisible, mode],
   );
 
   const validOfferIds = useMemo(() => new Set(offers.map((o) => o.id)), [offers]);

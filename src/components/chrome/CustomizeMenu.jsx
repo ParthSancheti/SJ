@@ -62,20 +62,25 @@ export default function CustomizeMenu() {
       {open ? (
         <div id={menuId} className="customize-menu__pop" role="region" aria-label="Customize website options">
           <div className="customize-menu__group">
-            <p className="customize-menu__heading">Layout View</p>
-            <div className="customize-menu__seg" role="group" aria-label="Page layout">
-              <button
-                type="button"
-                className={`customize-menu__pill ${mode === 'spotlight' ? 'is-on' : ''}`}
-                aria-pressed={mode === 'spotlight'}
-                onClick={() => {
-                  haptic('light');
-                  setMode('spotlight');
-                  setOpen(false);
-                }}
-              >
-                Launch Spotlight
-              </button>
+            <p className="customize-menu__heading">Showroom view</p>
+            <div className="customize-menu__row" role="group" aria-label="Page layout">
+              {(allowStagePreview ? [['opening', 'Opening'], ['invite', 'Invite']] : [['spotlight', 'Spotlight']]).map(([value, label]) => {
+                const active = mode === 'spotlight' && (value === 'spotlight' || stage === value);
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    className={`customize-menu__pill ${active ? 'is-on' : ''}`}
+                    aria-pressed={active}
+                    onClick={() => {
+                      haptic('light');
+                      if (value === 'spotlight') setMode('spotlight');
+                      else setStage(value);
+                      setOpen(false);
+                    }}
+                  >{label}</button>
+                );
+              })}
               <button
                 type="button"
                 className={`customize-menu__pill ${mode === 'details' ? 'is-on' : ''}`}
@@ -86,7 +91,7 @@ export default function CustomizeMenu() {
                   setOpen(false);
                 }}
               >
-                Full Details
+                Normal Showroom
               </button>
             </div>
           </div>
@@ -118,32 +123,6 @@ export default function CustomizeMenu() {
             <div className="customize-menu__group">
               <p className="customize-menu__heading">Showroom Controls</p>
               <div className="customize-menu__row">
-                {allowStagePreview ? (
-                  <>
-                    <button
-                      type="button"
-                      className={`customize-menu__pill ${stage === 'invite' ? 'is-on' : ''}`}
-                      onClick={() => {
-                        haptic('light');
-                        setStage('invite');
-                        setOpen(false);
-                      }}
-                    >
-                      Invite
-                    </button>
-                    <button
-                      type="button"
-                      className={`customize-menu__pill ${stage === 'opening' ? 'is-on' : ''}`}
-                      onClick={() => {
-                        haptic('light');
-                        setStage('opening');
-                        setOpen(false);
-                      }}
-                    >
-                      Opening
-                    </button>
-                  </>
-                ) : null}
                 {allowOffersControl ? (
                   <button
                     type="button"

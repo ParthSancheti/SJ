@@ -19,7 +19,7 @@ import Bharosa from './sections/Bharosa.jsx';
 import LuckyDraw from './sections/LuckyDraw.jsx';
 import { Story, Visit } from './sections/StoryVisit.jsx';
 import SpecialHero from './sections/SpecialHero.jsx';
-import Spotlight from './sections/Spotlight.jsx';
+import Spotlight, { GiftFeature } from './sections/Spotlight.jsx';
 import OfferDetail from './sections/OfferDetail.jsx';
 import './styles/special-edition.css';
 import './styles/draw-theater.css';
@@ -99,21 +99,19 @@ function StoreProfile() {
     }
   }, [location.pathname, location.hash, mode, setMode, focusTargetRef]);
 
-  const heroNode = theme === 'grand-opening' ? <SpecialHero /> : <Hero />;
-
-  if (mode === 'spotlight' || (theme === 'grand-opening' && stage === 'invite')) {
-    return <Spotlight hero={heroNode} />;
+  if (mode === 'spotlight') {
+    return <Spotlight hero={theme === 'grand-opening' ? <SpecialHero key={stage} /> : <Hero />} />;
   }
 
   return (
     <>
-      {heroNode}
+      <Hero />
       <Offers />
       <Browse />
       <Collection />
       <Editorial />
       <Bharosa />
-      {theme !== 'grand-opening' && <LuckyDraw />}
+      {theme === 'grand-opening' ? <GiftFeature /> : <LuckyDraw />}
       <Story />
       <Visit />
     </>
