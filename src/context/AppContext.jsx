@@ -44,7 +44,6 @@ export function AppProvider({ children }) {
   const allowStagePreview = Boolean(store.modeConfig?.stakeholderPreview);
 
   const setDrawTemplate = useCallback((next) => {
-    if (!store.modeConfig?.stakeholderPreview) return;
     if (next === 'box' || next === 'wheel' || next === 'scratch') {
       setDrawTemplateState(next);
     }

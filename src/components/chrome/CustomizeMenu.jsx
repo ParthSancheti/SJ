@@ -154,16 +154,23 @@ export default function CustomizeMenu() {
             </div>
           ) : null}
 
-          {allowStagePreview && (
+          {store.drawTemplates ? (
             <label className="customize-menu__group customize-menu__draw">
               <span className="customize-menu__heading">Default gift game</span>
-              <select value={drawTemplate} onChange={(event) => setDrawTemplate(event.target.value)}>
+              <select
+                aria-label="Default gift game"
+                value={drawTemplate}
+                onChange={(event) => {
+                  haptic('light');
+                  setDrawTemplate(event.target.value);
+                }}
+              >
                 <option value="box">Lucky Box (3D)</option>
                 <option value="wheel">Spin Wheel</option>
                 <option value="scratch">Scratch Card</option>
               </select>
             </label>
-          )}
+          ) : null}
         </div>
       ) : null}
     </div>

@@ -12,22 +12,41 @@ import { hasBackend, postJson, track, visitorId } from './api.js';
 
 const KEY = (store) => `retobiz:opening-gift:${store?.tenantMeta?.storeCode ?? 'S002'}`;
 
-export function readSavedGift(store) {
+function readRawRecord(store) {
   try {
     const raw = localStorage.getItem(KEY(store));
     if (!raw) return null;
-    const g = JSON.parse(raw);
-    const reward = rewardById(store, g.rewardId);
-    return reward ? { ...g, reward } : null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    // Migrate legacy single-gift record smoothly
+    if (parsed.rewardId && !parsed.byGame) {
+      const legacyGame = parsed.game || 'box';
+      return { latest: parsed, byGame: { [legacyGame]: parsed } };
+    }
+    return parsed;
   } catch {
     return null;
   }
 }
 
+export function readSavedGift(store, game = null) {
+  const rec = readRawRecord(store);
+  if (!rec) return null;
+  const g = game ? rec.byGame?.[game] : rec.latest;
+  if (!g) return null;
+  const reward = rewardById(store, g.rewardId);
+  return reward ? { ...g, reward } : null;
+}
+
 function saveGift(store, gift) {
   try {
-    const { reward, ...rest } = gift;
-    localStorage.setItem(KEY(store), JSON.stringify(rest));
+    const { reward, ...clean } = gift;
+    const existing = readRawRecord(store) ?? { byGame: {} };
+    const next = {
+      latest: clean,
+      byGame: { ...(existing.byGame ?? {}), [clean.game || 'box']: clean },
+    };
+    localStorage.setItem(KEY(store), JSON.stringify(next));
   } catch {
     // storage blocked: the gift lives in memory for this visit
   }
@@ -77,9 +96,10 @@ function previewCode(prefix = 'SJ') {
  * Ask for this visitor's gift. Resolves to { reward, code, game, unlockedAt, source }.
  * Already unlocked on this device → returns the same gift (honest, one per visitor).
  */
-export async function requestGift(store, game) {
-  const saved = readSavedGift(store);
-  if (saved) return { ...saved, repeat: true };
+export async function requestGift(store, game, { fresh = false } = {}) {
+  const mode = game || 'box';
+  const savedForGame = !fresh ? readSavedGift(store, mode) : null;
+  if (savedForGame) return { ...savedForGame, game: mode, repeat: true };
 
   const pool = rewardPool(store);
   if (!pool.length) throw new Error('No opening rewards configured');

@@ -54,37 +54,51 @@ function SoundToggle() {
   );
 }
 
-/** The prize card shown after any game. Also used on the page once a gift is unlocked. */
-export function RewardCard({ gift, onDraw, onDirections, compact = false }) {
-  const { store } = useApp();
-  const cfg = store.openingRewards ?? {};
+function useCodeCopy(code) {
   const [copied, setCopied] = useState(false);
-  const r = gift.reward;
-  const copy = async () => {
+  const timerRef = useRef(null);
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+  const copy = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(gift.code);
+      await navigator.clipboard.writeText(code);
     } catch {
-      // ignore
+      // clipboard blocked
     }
     setCopied(true);
     buzz(8);
-    setTimeout(() => setCopied(false), 1600);
-  };
+    clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setCopied(false), 1600);
+  }, [code]);
+  return { copied, copy };
+}
+
+function RewardCodeTicket({ code, themeVariant = 'dark' }) {
+  const { copied, copy } = useCodeCopy(code);
   return (
-    <div className={`reward ${compact ? 'reward--compact' : ''}`}>
-      <div className="reward__head">
-        <PrizeGlyph icon={r.icon} />
-        <div>
-          <p className="reward__kicker">{gift.repeat ? 'Aapka opening gift' : 'Badhaai ho! Aapne jeeta'}</p>
-          <h3 className="reward__title">{r.title}</h3>
-        </div>
-      </div>
-      <p className="reward__detail">{r.detail}</p>
-      <button type="button" className="reward__code" onClick={copy} aria-label={`Gift code ${gift.code}. Copy karein`}>
-        <span className="reward__code-label">Gift code</span>
-        <span className="reward__code-value">{gift.code}</span>
-        <span className="reward__code-copy">{copied ? 'Copied ✓' : <><Icon name="copy" size={16} /> Copy</>}</span>
-      </button>
+    <button
+      type="button"
+      className={`reward__code reward__code--${themeVariant}`}
+      onClick={copy}
+      aria-label={`Gift code ${code}. Copy karein`}
+    >
+      <span className="reward__code-label">Gift code</span>
+      <span className="reward__code-value">{code}</span>
+      <span className="reward__code-copy">
+        {copied ? 'Copied ✓' : <><Icon name="copy" size={16} /> Copy</>}
+      </span>
+    </button>
+  );
+}
+
+function RewardActions({ gift, game, onDraw, onDirections, onSwitchGame, onReplay, buttonVariant = 'dark' }) {
+  const { store } = useApp();
+  const cfg = store.openingRewards ?? {};
+  const r = gift.reward;
+  const ghostClass = buttonVariant === 'foil' ? 'go-btn go-btn--outline' : 'go-btn go-btn--ghost';
+  const otherGames = GAMES.filter((g) => g.id !== game);
+
+  return (
+    <>
       <p className="reward__valid">{cfg.validity}</p>
       <div className="reward__actions">
         <a
@@ -92,31 +106,151 @@ export function RewardCard({ gift, onDraw, onDirections, compact = false }) {
           href={giftWhatsAppLink(store, gift)}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => track('reward_whatsapp', { rewardId: r.id })}
+          onClick={() => track('reward_whatsapp', { rewardId: r.id, game })}
         >
           <Icon name="whatsapp" size={20} /> WhatsApp par gift save karein
         </a>
         {r.id === 'lucky-draw' && onDraw ? (
-          <button type="button" className="go-btn go-btn--ghost" onClick={onDraw}>
+          <button type="button" className={ghostClass} onClick={onDraw}>
             <Icon name="gift" size={18} /> Bill se draw entry karein
           </button>
         ) : null}
         {onDirections ? (
-          <button type="button" className="go-btn go-btn--ghost" onClick={onDirections}>
+          <button type="button" className={ghostClass} onClick={onDirections}>
             <Icon name="pin" size={18} /> Showroom ka raasta
           </button>
         ) : null}
       </div>
+      {onSwitchGame ? (
+        <div className="reward__switcher" role="group" aria-label="Try another game mode">
+          <button type="button" className="reward__switch-btn" onClick={() => onReplay?.(game)}>
+            Dobara kheliye
+          </button>
+          {otherGames.map((g) => (
+            <button key={g.id} type="button" className="reward__switch-btn" onClick={() => onSwitchGame(g.id)}>
+              {g.label} try karein
+            </button>
+          ))}
+        </div>
+      ) : null}
       {gift.source === 'preview' ? <p className="reward__fine">Preview code. Launch par store ka system code bhejega.</p> : null}
       <p className="reward__fine">{cfg.terms}</p>
+    </>
+  );
+}
+
+/** Reveal #1 (Lucky Box): Oxblood Velvet Vault Keepsake Card */
+function BoxRewardView({ gift, onDraw, onDirections, onSwitchGame, onReplay }) {
+  const r = gift.reward;
+  return (
+    <div className="reward reward--box" data-reward-mode="box">
+      <div className="reward__ribbon" aria-hidden="true">
+        <span>VELVET VAULT UNLOCKED</span>
+      </div>
+      <div className="reward__head">
+        <span className="reward__seal reward__seal--box" aria-hidden="true">
+          <img src="/assets/opening/gift-box-200.webp" alt="" />
+        </span>
+        <div>
+          <p className="reward__kicker">Velvet Box Khul Gaya</p>
+          <h3 className="reward__title">{r.title}</h3>
+        </div>
+      </div>
+      <div className="reward__highlight reward__highlight--box">
+        <PrizeGlyph icon={r.icon} />
+        <div>
+          <strong>{r.big}</strong>
+          <span>{r.small}</span>
+        </div>
+      </div>
+      <p className="reward__detail">{r.detail}</p>
+      <RewardCodeTicket code={gift.code} themeVariant="dark" />
+      <RewardActions
+        gift={gift}
+        game="box"
+        onDraw={onDraw}
+        onDirections={onDirections}
+        onSwitchGame={onSwitchGame}
+        onReplay={onReplay}
+      />
     </div>
   );
+}
+
+/** Reveal #2 (Spin Wheel): Royal Fortune Winner Medallion Card */
+function WheelRewardView({ gift, onDraw, onDirections, onSwitchGame, onReplay }) {
+  const r = gift.reward;
+  return (
+    <div className="reward reward--wheel" data-reward-mode="wheel">
+      <div className="reward__chakra-crest" aria-hidden="true">
+        <span className="reward__chakra-pointer" />
+        <span className="reward__chakra-disc">
+          <PrizeGlyph icon={r.icon} />
+        </span>
+      </div>
+      <p className="reward__kicker reward__kicker--center">Spin Wheel Winner · Pakka Inaam</p>
+      <h3 className="reward__title reward__title--center">{r.title}</h3>
+      <p className="reward__detail reward__detail--center">{r.detail}</p>
+      <div className="reward__wheel-chip" aria-hidden="true">
+        <span>{r.big}</span>
+        <em>{r.small}</em>
+      </div>
+      <RewardCodeTicket code={gift.code} themeVariant="wheel" />
+      <RewardActions
+        gift={gift}
+        game="wheel"
+        onDraw={onDraw}
+        onDirections={onDirections}
+        onSwitchGame={onSwitchGame}
+        onReplay={onReplay}
+      />
+    </div>
+  );
+}
+
+/** Reveal #3 (Scratch Card): 24K Gold Foil Certificate Card */
+function ScratchRewardView({ gift, onDraw, onDirections, onSwitchGame, onReplay }) {
+  const r = gift.reward;
+  return (
+    <div className="reward reward--scratch" data-reward-mode="scratch">
+      <div className="reward__foil-stamp" aria-hidden="true">
+        <span>24K FOIL PASS</span>
+      </div>
+      <div className="reward__head">
+        <span className="reward__seal reward__seal--scratch" aria-hidden="true">
+          <PrizeGlyph icon={r.icon} />
+        </span>
+        <div>
+          <p className="reward__kicker">Sone Ki Parat Hat Gayi</p>
+          <h3 className="reward__title">{r.title}</h3>
+        </div>
+      </div>
+      <p className="reward__detail">{r.detail}</p>
+      <RewardCodeTicket code={gift.code} themeVariant="foil" />
+      <RewardActions
+        gift={gift}
+        game="scratch"
+        buttonVariant="foil"
+        onDraw={onDraw}
+        onDirections={onDirections}
+        onSwitchGame={onSwitchGame}
+        onReplay={onReplay}
+      />
+    </div>
+  );
+}
+
+export function RewardCard({ gift, game = gift?.game || 'box', ...rest }) {
+  if (game === 'wheel') return <WheelRewardView gift={gift} {...rest} />;
+  if (game === 'scratch') return <ScratchRewardView gift={gift} {...rest} />;
+  return <BoxRewardView gift={gift} {...rest} />;
 }
 
 function BoxGame({ onGift, reduced }) {
   const { store } = useApp();
   const [taps, setTaps] = useState(0);
   const giftP = useRef(null);
+  const boxRef = useRef(null);
   const need = 3;
   const left = need - taps;
   return (
@@ -124,6 +258,7 @@ function BoxGame({ onGift, reduced }) {
       <div className="gs-stage gs-stage--box">
         <Suspense fallback={<div className="lb3d lb3d--loading"><img src="/assets/opening/gift-box-400.webp" alt="" /></div>}>
         <LuckyBox3D
+          ref={boxRef}
           taps={need}
           reduced={reduced}
           onProgress={(n) => {
@@ -135,7 +270,7 @@ function BoxGame({ onGift, reduced }) {
           }}
           onOpen={async () => {
             const g = await (giftP.current ?? requestGift(store, 'box'));
-            onGift(g);
+            onGift(g, 'box');
           }}
         />
         </Suspense>
@@ -143,6 +278,15 @@ function BoxGame({ onGift, reduced }) {
           {Array.from({ length: need }).map((_, i) => <i key={i} className={i < taps ? 'is-on' : ''} />)}
         </div>
       </div>
+      <button
+        type="button"
+        className="gs-stage-action"
+        onClick={() => boxRef.current?.tap()}
+        disabled={left <= 0}
+      >
+        <Icon name="gift" size={16} />
+        {left > 0 ? `Box Tap Karein (${taps}/${need})` : 'Dhakkan khul raha hai…'}
+      </button>
       <p className="gs-hint" aria-live="polite">
         {taps === 0 ? <>Box ko <strong>3 baar tap</strong> kijiye. Ghuma bhi sakte hain.</> : left > 0 ? <>Aur <strong>{left}</strong> baar… kuch chamak raha hai!</> : <>Khul raha hai…</>}
       </p>
@@ -153,6 +297,7 @@ function BoxGame({ onGift, reduced }) {
 function WheelGame({ onGift, reduced }) {
   const { store } = useApp();
   const wheelRef = useRef(null);
+  const revealTimer = useRef(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const giftRef = useRef(null);
@@ -163,6 +308,8 @@ function WheelGame({ onGift, reduced }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [store],
   );
+
+  useEffect(() => () => clearTimeout(revealTimer.current), []);
 
   const spin = useCallback(async () => {
     if (busy || done) return;
@@ -187,13 +334,17 @@ function WheelGame({ onGift, reduced }) {
           onRequest={spin}
           onLand={() => {
             setDone(true);
-            setTimeout(() => onGift(giftRef.current), reduced ? 100 : 650);
+            clearTimeout(revealTimer.current);
+            revealTimer.current = window.setTimeout(() => onGift(giftRef.current, 'wheel'), reduced ? 100 : 650);
           }}
         />
         <button type="button" className="wheel__hub" onClick={spin} disabled={busy} aria-label="Wheel ghumaiye">
           {busy ? '' : 'SPIN'}
         </button>
       </div>
+      <button type="button" className="gs-stage-action" onClick={spin} disabled={busy || done}>
+        {done ? 'Ruk gaya!' : busy ? 'Wheel ghoom raha hai…' : 'Chakra Ghumaiye (Spin)'}
+      </button>
       <p className="gs-hint" aria-live="polite">
         {done ? 'Ruk gaya!' : busy ? 'Ghoom raha hai… suniye cut-cut' : <>Beech ka <strong>SPIN</strong> dabaiye ya wheel ko jhatka dijiye</>}
       </p>
@@ -204,11 +355,13 @@ function WheelGame({ onGift, reduced }) {
 function ScratchGame({ onGift }) {
   const { store } = useApp();
   const [gift, setGift] = useState(null);
+  const revealTimer = useRef(null);
   useEffect(() => {
     let alive = true;
     requestGift(store, 'scratch').then((g) => alive && setGift(g));
     return () => {
       alive = false;
+      clearTimeout(revealTimer.current);
     };
   }, [store]);
   return (
@@ -217,7 +370,10 @@ function ScratchGame({ onGift }) {
         <ScratchCard
           disabled={!gift}
           onStart={() => track('game_start', { game: 'scratch' })}
-          onReveal={() => setTimeout(() => gift && onGift(gift), 700)}
+          onReveal={() => {
+            clearTimeout(revealTimer.current);
+            revealTimer.current = window.setTimeout(() => gift && onGift(gift, 'scratch'), 700);
+          }}
         >
           {gift ? (
             <div className="scratch-prize">
@@ -234,27 +390,40 @@ function ScratchGame({ onGift }) {
 }
 
 export default function GiftStudio() {
-  const { store, overlay, close, drawTemplate, navigateToSection } = useApp();
+  const { store, overlay, close, drawTemplate, setDrawTemplate, navigateToSection } = useApp();
   const reduced = useReducedMotion();
   const open = overlay.name === 'drawTheater';
   const [game, setGame] = useState(drawTemplate || 'box');
   const [gift, setGift] = useState(null);
   const [view, setView] = useState('play'); // play | reward | draw
+  const [sessionId, setSessionId] = useState(0);
   const { refresh } = useGiftState();
   const panelRef = useRef(null);
   const closeRef = useRef(null);
-  const wasOpen = useRef(false);
+  const celebrateTimer = useRef(null);
 
   useEffect(() => {
-    if (open && !wasOpen.current) {
-      const saved = readSavedGift(store);
-      const wantsDraw = overlay.sku === 'draw';
-      setGame(GAMES.some((g) => g.id === overlay.sku) ? overlay.sku : drawTemplate || 'box');
-      setGift(saved ? { ...saved, repeat: true } : null);
-      setView(wantsDraw ? 'draw' : saved ? 'reward' : 'play');
-      track('gift_open', { from: overlay.sku ?? 'page', unlocked: Boolean(saved) });
+    if (!open) {
+      clearTimeout(celebrateTimer.current);
+      setGift(null);
+      setView('play');
+      return undefined;
     }
-    wasOpen.current = open;
+    const saved = readSavedGift(store);
+    const wantsDraw = overlay.sku === 'draw';
+    const wantsViewSaved = overlay.sku === 'view' && Boolean(saved);
+    const nextGame = GAMES.some((g) => g.id === overlay.sku)
+      ? overlay.sku
+      : wantsViewSaved
+        ? saved.game || drawTemplate || 'box'
+        : drawTemplate || 'box';
+
+    setSessionId((n) => n + 1);
+    setGame(nextGame);
+    setGift(wantsViewSaved ? { ...saved, repeat: true } : null);
+    setView(wantsDraw ? 'draw' : wantsViewSaved ? 'reward' : 'play');
+    track('gift_open', { from: overlay.sku ?? 'page', unlocked: Boolean(saved) });
+    return undefined;
   }, [open, overlay.sku, drawTemplate, store]);
 
   useEffect(() => {
@@ -281,19 +450,35 @@ export default function GiftStudio() {
     requestAnimationFrame(() => closeRef.current?.focus());
     return () => {
       document.body.style.overflow = prev;
+      document.documentElement.classList.remove('has-overlay');
       document.removeEventListener('keydown', onKey);
     };
   }, [open, close]);
 
-  const onGift = useCallback((g) => {
+  const onGift = useCallback((g, modeId) => {
     if (!g) return;
-    setGift(g);
+    const tagged = { ...g, game: modeId || g.game || 'box' };
+    setGift(tagged);
+    setGame(tagged.game);
     setView('reward');
     refresh();
     sfx.fanfare();
     buzz([20, 40, 20, 40, 60]);
-    requestAnimationFrame(() => celebrate(panelRef.current?.querySelector('.reward') ?? null));
+    clearTimeout(celebrateTimer.current);
+    celebrateTimer.current = window.setTimeout(() => {
+      celebrate(panelRef.current?.querySelector('.reward') ?? null);
+    }, 60);
   }, [refresh]);
+
+  const switchMode = useCallback((nextId) => {
+    sfx.unlock();
+    sfx.blip();
+    setGame(nextId);
+    setDrawTemplate?.(nextId);
+    setGift(null);
+    setView('play');
+    setSessionId((n) => n + 1);
+  }, [setDrawTemplate]);
 
   const title = view === 'draw'
     ? 'Grand Lucky Draw entry'
@@ -352,30 +537,27 @@ export default function GiftStudio() {
                       role="tab"
                       aria-selected={game === g.id}
                       className={`gs-tab ${game === g.id ? 'is-on' : ''}`}
-                      onClick={() => {
-                        sfx.unlock();
-                        sfx.blip();
-                        setGame(g.id);
-                      }}
+                      onClick={() => switchMode(g.id)}
                     >
                       <img src={g.thumb} alt="" aria-hidden="true" />
                       <span>{g.label}</span>
                     </button>
                   ))}
                 </div>
-                <div className="gs__body" key={game}>
+                <div className="gs__body" key={`${sessionId}-${game}`}>
                   {game === 'wheel' ? (
-                    <WheelGame onGift={onGift} reduced={reduced} />
+                    <WheelGame key={`wheel-${sessionId}`} onGift={onGift} reduced={reduced} />
                   ) : game === 'scratch' ? (
-                    <ScratchGame onGift={onGift} />
+                    <ScratchGame key={`scratch-${sessionId}`} onGift={onGift} />
                   ) : (
-                    <BoxGame onGift={onGift} reduced={reduced} />
+                    <BoxGame key={`box-${sessionId}`} onGift={onGift} reduced={reduced} />
                   )}
                 </div>
                 <p className="gs__foot">Ek phone par ek gift · Code showroom par lagta hai</p>
               </>
             ) : view === 'reward' && gift ? (
               <motion.div
+                key={`reward-${gift.game || game}-${sessionId}`}
                 className="gs__body gs__body--reward"
                 initial={reduced ? false : { y: 24, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -383,12 +565,15 @@ export default function GiftStudio() {
               >
                 <RewardCard
                   gift={gift}
+                  game={gift.game || game}
                   onDraw={() => setView('draw')}
                   onDirections={() => {
                     track('directions_click', { from: 'reward' });
                     close();
                     navigateToSection('visit');
                   }}
+                  onSwitchGame={switchMode}
+                  onReplay={switchMode}
                 />
               </motion.div>
             ) : (

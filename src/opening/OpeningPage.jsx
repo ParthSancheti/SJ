@@ -73,6 +73,14 @@ function OpeningHero({ invite }) {
             Shubham Jewellers ka naya diamond showroom, Shivaji Chowk par.{' '}
             {invite ? 'Parivaar ke saath pehli jhalak ke liye aaiye.' : 'Aur aapke liye ek opening gift taiyaar hai.'}
           </p>
+          <ul className="go-hero__dates" aria-label="Showroom launch dates">
+            {store.launchDates.map((d) => (
+              <li key={d.id}>
+                <span>{d.label}</span>
+                <strong>{d.displayDate}</strong>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="go-hero__dock" data-enter>
@@ -109,7 +117,7 @@ function OpeningHero({ invite }) {
                 <span className="go-ticket__go" aria-hidden="true"><Icon name="arrowRight" size={20} /></span>
               </button>
               <div className="go-hero__actions">
-                <button type="button" className="go-btn go-btn--primary go-btn--lg go-btn--shine" onClick={() => openGift(openDrawTheater, drawTemplate, 'hero-cta')}>
+                <button type="button" className="go-btn go-btn--primary go-btn--lg go-btn--shine" onClick={() => openGift(openDrawTheater, gift ? 'view' : drawTemplate, 'hero-cta')}>
                   <Icon name="gift" size={20} /> {gift ? 'Mera gift dekhiye' : 'Apna gift kholiye'}
                 </button>
                 <button type="button" className="go-btn go-btn--glass go-btn--lg" onClick={() => navigateToSection('visit')}>
@@ -188,7 +196,7 @@ function GiftBand() {
                 onClick={() => track('reward_whatsapp', { rewardId: gift.reward.id, from: 'band' })}>
                 <Icon name="whatsapp" size={18} /> WhatsApp par save karein
               </a>
-              <button type="button" className="go-btn go-btn--glass" onClick={() => openGift(openDrawTheater, gift.game ?? 'box', 'band-view')}>
+              <button type="button" className="go-btn go-btn--glass" onClick={() => openGift(openDrawTheater, 'view', 'band-view')}>
                 Gift dekhiye
               </button>
             </div>

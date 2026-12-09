@@ -75,11 +75,17 @@ export default function ScratchCard({ children, onStart, onReveal, threshold = 0
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const dustRef = useRef(null);
+  const dustTimers = useRef([]);
   const st = useRef({ drawing: false, last: null, moves: 0, started: false, done: revealed, dpr: 1, w: 0, h: 0, lastDust: 0 });
   const [cleared, setCleared] = useState(revealed);
   const [progress, setProgress] = useState(0);
   const cb = useRef({ onStart, onReveal });
   cb.current = { onStart, onReveal };
+
+  useEffect(() => () => {
+    dustTimers.current.forEach((id) => clearTimeout(id));
+    dustTimers.current = [];
+  }, []);
 
   const paint = useCallback(() => {
     const wrap = wrapRef.current;
@@ -144,7 +150,11 @@ export default function ScratchCard({ children, onStart, onReveal, threshold = 0
       d.style.setProperty('--dy', `${20 + Math.random() * 40}px`);
       d.style.setProperty('--s', `${0.5 + Math.random()}`);
       host.appendChild(d);
-      setTimeout(() => d.remove(), 700);
+      const id = window.setTimeout(() => {
+        dustTimers.current = dustTimers.current.filter((t) => t !== id);
+        d.remove();
+      }, 700);
+      dustTimers.current.push(id);
     }
   };
 
@@ -239,7 +249,7 @@ export default function ScratchCard({ children, onStart, onReveal, threshold = 0
           <span style={{ transform: `scaleX(${Math.min(1, progress / threshold)})` }} />
         </div>
         {!cleared ? (
-          <button type="button" className="go-link" onClick={revealAll} disabled={disabled}>
+          <button type="button" className="gs-scratch-btn" onClick={revealAll} disabled={disabled}>
             Ek tap mein kholiye
           </button>
         ) : null}

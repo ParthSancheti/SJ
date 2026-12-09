@@ -451,6 +451,30 @@
   line-height: 1.48;
 }
 
+.lucky:not(.lucky--tactile) .draw-exp__summary {
+  color: var(--dark-muted);
+}
+
+.lucky--tactile .draw-exp__summary {
+  color: var(--muted);
+}
+
+.lucky:not(.lucky--tactile) .btn--outline {
+  color: var(--dark-ink);
+  border-color: color-mix(in srgb, var(--dark-ink) 38%, transparent);
+  background: color-mix(in srgb, var(--dark-ink) 8%, transparent);
+}
+
+.lucky--tactile .btn--outline {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  background: color-mix(in srgb, var(--card) 55%, transparent);
+}
+
+.lucky--tactile .btn--outline:hover {
+  background: var(--card);
+}
+
 [data-theme='go-legacy'] .draw-exp__summary {
   color: #D5C4AE;
 }

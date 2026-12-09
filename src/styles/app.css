@@ -298,8 +298,9 @@ html.is-theming * {
     0 10px 22px -12px color-mix(in srgb, var(--gold) 48%, transparent);
 }
 .btn--dark {
-  background: #161212;
-  color: #ffffff;
+  background: var(--offer-cta-bg, #161212);
+  color: var(--offer-cta-ink, #ffffff);
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--gold) 35%, rgba(0, 0, 0, 0.35));
 }
 .btn--white {
   background: #ffffff;
@@ -1870,6 +1871,9 @@ html.is-theming * {
   font-size: 15px;
   color: var(--dark-muted);
   max-width: 42ch;
+}
+.lucky--tactile .lucky__sub {
+  color: var(--muted);
 }
 .lucky__steps {
   display: grid;

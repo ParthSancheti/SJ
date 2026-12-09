@@ -6,6 +6,8 @@
 :root,
 [data-theme='shaadi'] {
   color-scheme: light;
+  --offer-cta-bg: #161212;
+  --offer-cta-ink: #ffffff;
   --bg: #fff8ed;
   --surface: #ffffff;
   --card: #fdedcb;
@@ -45,6 +47,8 @@
 
 [data-theme='heera'] {
   color-scheme: dark;
+  --offer-cta-bg: var(--gold-grad);
+  --offer-cta-ink: var(--gold-ink);
   --bg: #080706;
   --surface: #14110d;
   --card: #1f1911;
@@ -86,6 +90,8 @@
    Light and celebratory by default; the gift band and modal go dark velvet. */
 [data-theme='grand-opening'] {
   color-scheme: light;
+  --offer-cta-bg: var(--accent-grad);
+  --offer-cta-ink: var(--accent-ink);
   --bg: #fbf6ee;
   --surface: #ffffff;
   --card: #f6ecdc;
@@ -125,6 +131,8 @@
 
 [data-theme='darbar'] {
   color-scheme: dark;
+  --offer-cta-bg: var(--gold-grad);
+  --offer-cta-ink: var(--gold-ink);
   --bg: #0e2f27;
   --surface: #123a30;
   --card: #164236;
@@ -164,6 +172,8 @@
 
 [data-theme='gulabi'] {
   color-scheme: light;
+  --offer-cta-bg: #2e1a22;
+  --offer-cta-ink: #ffffff;
   --bg: #fff5f5;
   --surface: #ffffff;
   --card: #fbe3e8;
@@ -203,6 +213,8 @@
 
 [data-theme='chandi'] {
   color-scheme: light;
+  --offer-cta-bg: #151c33;
+  --offer-cta-ink: #ffffff;
   --bg: #eef1f8;
   --surface: #ffffff;
   --card: #dfe5f2;
