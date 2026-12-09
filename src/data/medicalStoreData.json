@@ -1,0 +1,738 @@
+{
+  "$schema": "./medicalStoreData.schema.json",
+  "vertical": "medical",
+  "tenantMeta": {
+    "storeCode": "M001",
+    "brandName": "Aarogya Medical & Wellness",
+    "shortName": "Aarogya",
+    "tagline": "Sinnar ki apni pharmacy",
+    "since": "2014",
+    "whatsappNumber": "919999900000",
+    "phone": "+91 99999 00000",
+    "phoneHref": "tel:+919999900000",
+    "emergencyNote": "After 10:30 PM: for an emergency, call 108 (ambulance). For medicines, WhatsApp us and we reply at 8 AM.",
+    "address": {
+      "line": "Shop 4, Gajanan Complex, Near Sinnar Bus Stand, Shivaji Chowk",
+      "city": "Sinnar, Nashik",
+      "pin": "422103",
+      "landmark": "Bus stand ke saamne",
+      "mapsUrl": "https://maps.google.com/?q=Sinnar+Bus+Stand+Shivaji+Chowk"
+    },
+    "shareUrl": "https://retobiz.in/medical",
+    "socials": [
+      {
+        "id": "instagram",
+        "label": "Instagram",
+        "url": "https://instagram.com/"
+      },
+      {
+        "id": "google",
+        "label": "Google reviews",
+        "url": "https://maps.google.com/?q=Sinnar+Bus+Stand+Shivaji+Chowk"
+      }
+    ],
+    "poweredBy": "Media Partner & Powered by Retobiz"
+  },
+  "license": {
+    "retail": "MH-NSK-XXXXXX",
+    "forms": "Form 20 / Form 21 (retail drug licence)",
+    "gstin": "27XXXXXXXXXXXZX",
+    "pharmacistName": "Registered Pharmacist on duty",
+    "pharmacistReg": "MSPC Reg. No. XXXXX",
+    "note": "Prescription medicines are dispensed only against a valid prescription from a registered medical practitioner."
+  },
+  "hours": {
+    "timezone": "Asia/Kolkata",
+    "week": [
+      {
+        "day": "Mon",
+        "open": "08:00",
+        "close": "22:30"
+      },
+      {
+        "day": "Tue",
+        "open": "08:00",
+        "close": "22:30"
+      },
+      {
+        "day": "Wed",
+        "open": "08:00",
+        "close": "22:30"
+      },
+      {
+        "day": "Thu",
+        "open": "08:00",
+        "close": "22:30"
+      },
+      {
+        "day": "Fri",
+        "open": "08:00",
+        "close": "22:30"
+      },
+      {
+        "day": "Sat",
+        "open": "08:00",
+        "close": "22:30"
+      },
+      {
+        "day": "Sun",
+        "open": "08:00",
+        "close": "13:00",
+        "open2": "17:00",
+        "close2": "21:00"
+      }
+    ],
+    "summary": "Mon–Sat 8 AM – 10:30 PM · Sun 8–1 & 5–9"
+  },
+  "services": [
+    {
+      "id": "delivery",
+      "icon": "truck",
+      "title": "Free home delivery",
+      "body": "Within 3 km of Sinnar bus stand, usually 30–45 min."
+    },
+    {
+      "id": "payment",
+      "icon": "wallet",
+      "title": "UPI, card or cash on delivery",
+      "body": "Pay at the counter or when the bag reaches your door."
+    },
+    {
+      "id": "cold",
+      "icon": "snow",
+      "title": "Cold chain with power backup",
+      "body": "Insulin and vaccines stay in a monitored fridge with 24×7 inverter backup."
+    }
+  ],
+  "defaultTheme": "clinic",
+  "themes": [
+    {
+      "id": "clinic",
+      "name": "Clinic",
+      "tone": "light",
+      "swatch": [
+        "#F7F5F0",
+        "#0B4F4A"
+      ],
+      "note": "Paper white and apothecary green"
+    },
+    {
+      "id": "hospital",
+      "name": "Hospital Navy",
+      "tone": "light",
+      "swatch": [
+        "#F6F8FB",
+        "#0B2545"
+      ],
+      "note": "Crisp white and navy"
+    },
+    {
+      "id": "family",
+      "name": "Family Sage",
+      "tone": "light",
+      "swatch": [
+        "#F6F3EA",
+        "#3F6B4E"
+      ],
+      "note": "Warm cream and sage, for mother & baby"
+    },
+    {
+      "id": "sand",
+      "name": "Care Sand",
+      "tone": "light",
+      "swatch": [
+        "#FBF6EE",
+        "#9A4A24"
+      ],
+      "note": "Warm sand and terracotta"
+    },
+    {
+      "id": "night",
+      "name": "Evening High Contrast",
+      "tone": "dark",
+      "swatch": [
+        "#0C1514",
+        "#7FE3CF"
+      ],
+      "note": "Dark, 7:1 text contrast"
+    },
+    {
+      "id": "special",
+      "name": "Health Camp Special",
+      "tone": "light",
+      "swatch": [
+        "#FFFFFF",
+        "#064E4A"
+      ],
+      "note": "Launch edition with camp countdown"
+    }
+  ],
+  "modeConfig": {
+    "defaultMode": "spotlight",
+    "labels": {
+      "spotlight": "Opening week",
+      "store": "Full store"
+    },
+    "stakeholderPreview": true
+  },
+  "campaign": {
+    "id": "opening-camp",
+    "kicker": "Opening week · 15–21 December",
+    "title": "Free BP & sugar check, all week.",
+    "sub": "Naye Aarogya counter par aaiye. Check-up free hai, koi kharidi zaroori nahi.",
+    "startsAt": "2026-12-15T08:00:00+05:30",
+    "endsAt": "2026-12-21T21:00:00+05:30"
+  },
+  "hero": {
+    "kicker": "Sinnar · since 2014",
+    "title": "Your family's medicines, ready when you are.",
+    "sub": "Parchi ki photo WhatsApp kijiye. Registered pharmacist check karke dawa ready rakhenge, ya ghar bhej denge.",
+    "marathi": "प्रिस्क्रिप्शनचा फोटो पाठवा — १५ मिनिटांत तयार",
+    "image": {
+      "wide": "/assets/medical/hero-counter-1600.webp",
+      "tablet": "/assets/medical/hero-counter-1024.webp",
+      "mobile": "/assets/medical/hero-counter-mobile.webp",
+      "alt": "The Aarogya pharmacy counter in morning light, with paper medicine bags and a BP monitor"
+    }
+  },
+  "quickActions": [
+    {
+      "id": "parchi",
+      "icon": "rx",
+      "label": "Parchi bhejein",
+      "sub": "Prescription photo on WhatsApp",
+      "action": "whatsapp",
+      "template": "prescription",
+      "primary": true
+    },
+    {
+      "id": "stock",
+      "icon": "search",
+      "label": "Stock puchhein",
+      "sub": "Is it available today?",
+      "action": "whatsapp",
+      "template": "stock"
+    },
+    {
+      "id": "refill",
+      "icon": "repeat",
+      "label": "Monthly refill",
+      "sub": "Reminder + ready at counter",
+      "action": "whatsapp",
+      "template": "refill"
+    },
+    {
+      "id": "call",
+      "icon": "phone",
+      "label": "Call store",
+      "sub": "Talk to the pharmacist",
+      "action": "call"
+    }
+  ],
+  "offerDisclaimer": "Valid on OTC wellness, personal care, baby care and home health devices only. Not applicable on prescription (Schedule H, H1, X) medicines.",
+  "activeOffers": [
+    {
+      "id": "free-bp-sugar-camp",
+      "stage": "opening",
+      "badge": "FREE",
+      "badgeSub": "Check-up",
+      "title": "Free BP & sugar check-up camp",
+      "summary": "Opening week, 15–21 Dec. Walk in, 10 minutes, no purchase needed.",
+      "image": "/assets/medical/camp-1200.webp",
+      "imageAlt": "A BP cuff being fitted on an elderly man's arm at the pharmacy counter",
+      "primary": {
+        "label": "Slot book karein",
+        "action": "whatsapp",
+        "template": "camp"
+      },
+      "secondary": {
+        "label": "Details",
+        "action": "detail"
+      },
+      "detail": {
+        "lead": "A quick, free check at our counter during opening week: blood pressure on a calibrated upper-arm monitor and a finger-prick blood sugar reading. You get the numbers written on a small card to show your doctor.",
+        "points": [
+          "Daily 9 AM – 1 PM and 5 – 8 PM, 15 to 21 December",
+          "Takes about 10 minutes; senior citizens are seen first",
+          "Bring your last reading or doctor's file if you have one",
+          "We share readings only with you"
+        ],
+        "eligibility": [
+          "Everyone above 18",
+          "No purchase needed",
+          "One check per person per day"
+        ],
+        "terms": "This is a screening, not a diagnosis. Please consult your doctor about any reading. Fasting sugar needs 8 hours without food."
+      }
+    },
+    {
+      "id": "wellness-devices-10",
+      "stage": "both",
+      "badge": "10%",
+      "badgeSub": "Off",
+      "title": "Flat 10% off wellness, skin care & health devices",
+      "summary": "BP monitors, glucometers, thermometers, vitamins, sunscreen and more. OTC only.",
+      "image": "/assets/medical/devices-offer-1200.webp",
+      "imageAlt": "A BP monitor, glucometer, pulse oximeter and thermometer on a white table",
+      "primary": {
+        "label": "Enquire on WhatsApp",
+        "action": "whatsapp",
+        "template": "offer"
+      },
+      "secondary": {
+        "label": "Details",
+        "action": "detail"
+      },
+      "detail": {
+        "lead": "Through 31 December, 10% comes off the bill for over-the-counter wellness products, skin and baby care, and home health devices.",
+        "points": [
+          "Devices come with a free first-use demo at the counter",
+          "Ask us to check your old BP monitor against ours",
+          "Works with home delivery within 3 km"
+        ],
+        "eligibility": [
+          "Valid till 31 Dec 2026",
+          "OTC, personal care, baby care and devices only",
+          "Cannot be combined with other store offers"
+        ],
+        "terms": "Not applicable on prescription (Schedule H, H1, X) medicines. Store's decision on eligible items is final."
+      }
+    },
+    {
+      "id": "mother-baby-kit",
+      "stage": "both",
+      "badge": "KIT",
+      "badgeSub": "Ready",
+      "title": "New mother & baby starter kit",
+      "summary": "Diapers, wipes, gentle wash, nappy cream and a digital thermometer, packed by our team.",
+      "image": "/assets/medical/baby-1200.webp",
+      "imageAlt": "A mother holding her baby's tiny hand",
+      "primary": {
+        "label": "Kit ke baare mein puchhein",
+        "action": "whatsapp",
+        "template": "offer"
+      },
+      "secondary": {
+        "label": "Details",
+        "action": "detail"
+      },
+      "detail": {
+        "lead": "Coming home from the hospital? Tell us your baby's size and preferred brands, and we pack a starter kit you can pick up or have delivered.",
+        "points": [
+          "Choose from 3 sizes of kit",
+          "Swap any item for your preferred brand",
+          "Free delivery within 3 km"
+        ],
+        "eligibility": [
+          "Available every day",
+          "Brands as per stock"
+        ],
+        "terms": "Kit contents are OTC baby care items. For any medicine for your baby, please consult your paediatrician."
+      }
+    },
+    {
+      "id": "family-wellness-pack",
+      "stage": "store",
+      "badge": "₹199",
+      "badgeSub": "Pack",
+      "title": "Family first-aid box, refilled",
+      "summary": "Bring your old first-aid box. We check expiry, refill bandages, antiseptic and ORS.",
+      "image": "/assets/medical/family-1200.webp",
+      "imageAlt": "A grandmother and grandson smiling at home",
+      "primary": {
+        "label": "Refill book karein",
+        "action": "whatsapp",
+        "template": "offer"
+      },
+      "secondary": {
+        "label": "Details",
+        "action": "detail"
+      },
+      "detail": {
+        "lead": "Most home first-aid boxes are half expired. Drop yours off, and we return it checked, cleaned and topped up with the basics.",
+        "points": [
+          "Expiry check of everything inside",
+          "Refill of bandages, gauze, antiseptic, ORS, thermometer check",
+          "Ready in 30 minutes"
+        ],
+        "eligibility": [
+          "Fixed service charge of ₹199 plus items used",
+          "Any box, any brand"
+        ],
+        "terms": "Only OTC first-aid items are refilled. Prescription medicines found in the box are returned to you untouched."
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "bp-sugar",
+      "icon": "pulse",
+      "name": "BP & sugar monitors",
+      "sub": "Machines, strips, refill service",
+      "tone": "a",
+      "image": "/assets/medical/p-bp-monitor.webp"
+    },
+    {
+      "id": "wellness",
+      "icon": "leaf",
+      "name": "Vitamins & daily wellness",
+      "sub": "Multivitamins, ORS, protein",
+      "tone": "b",
+      "image": "/assets/medical/p-vitamins.webp"
+    },
+    {
+      "id": "baby",
+      "icon": "baby",
+      "name": "Mother & baby",
+      "sub": "Diapers, wipes, gentle care",
+      "tone": "c",
+      "image": "/assets/medical/p-babycare.webp"
+    },
+    {
+      "id": "skin",
+      "icon": "drop",
+      "name": "Skin & hair care",
+      "sub": "Sunscreen, moisturisers",
+      "tone": "d",
+      "image": "/assets/medical/p-sunscreen.webp"
+    },
+    {
+      "id": "devices",
+      "icon": "thermo",
+      "name": "Home health devices",
+      "sub": "Nebulisers, oximeters",
+      "tone": "a",
+      "image": "/assets/medical/p-nebuliser.webp"
+    },
+    {
+      "id": "firstaid",
+      "icon": "aid",
+      "name": "First aid",
+      "sub": "Kits, bandages, hot packs",
+      "tone": "b",
+      "image": "/assets/medical/p-firstaid.webp"
+    }
+  ],
+  "catalogue": [
+    {
+      "sku": "AM-BP-01",
+      "category": "bp-sugar",
+      "name": "Upper-arm digital BP monitor",
+      "spec": "Large display · 2-user memory · adult cuff",
+      "image": "/assets/medical/p-bp-monitor.webp",
+      "tag": "Free demo"
+    },
+    {
+      "sku": "AM-GL-01",
+      "category": "bp-sugar",
+      "name": "Glucometer starter kit",
+      "spec": "Meter, lancet pen, pouch · strips separately",
+      "image": "/assets/medical/p-glucometer.webp",
+      "tag": "Counter setup"
+    },
+    {
+      "sku": "AM-PO-01",
+      "category": "devices",
+      "name": "Fingertip pulse oximeter",
+      "spec": "SpO₂ and pulse · AAA batteries",
+      "image": "/assets/medical/p-oximeter.webp"
+    },
+    {
+      "sku": "AM-TH-01",
+      "category": "devices",
+      "name": "Digital thermometer",
+      "spec": "Flexible tip · 60 s reading",
+      "image": "/assets/medical/p-thermometer.webp"
+    },
+    {
+      "sku": "AM-PB-01",
+      "category": "bp-sugar",
+      "name": "Weekly pill organiser",
+      "spec": "7 days · easy-open lids",
+      "image": "/assets/medical/p-pillbox.webp",
+      "tag": "For parents"
+    },
+    {
+      "sku": "AM-FA-01",
+      "category": "firstaid",
+      "name": "Home first-aid kit",
+      "spec": "Bandages, gauze, antiseptic, tape",
+      "image": "/assets/medical/p-firstaid.webp"
+    },
+    {
+      "sku": "AM-NB-01",
+      "category": "devices",
+      "name": "Compact mesh nebuliser",
+      "spec": "Quiet · adult and child masks",
+      "image": "/assets/medical/p-nebuliser.webp",
+      "tag": "Ask pharmacist"
+    },
+    {
+      "sku": "AM-HW-01",
+      "category": "firstaid",
+      "name": "Hot water bag with cover",
+      "spec": "2 L · soft knitted cover",
+      "image": "/assets/medical/p-hotwater.webp"
+    },
+    {
+      "sku": "AM-RF-01",
+      "category": "bp-sugar",
+      "name": "Monthly refill service",
+      "spec": "Reminder 3 days before · packed and ready",
+      "icon": "repeat",
+      "tag": "Free service"
+    },
+    {
+      "sku": "AM-OR-01",
+      "category": "wellness",
+      "name": "ORS sachets (pack of 10)",
+      "spec": "WHO formula · for summer and travel",
+      "image": "/assets/medical/p-ors.webp",
+      "tag": "Summer"
+    },
+    {
+      "sku": "AM-VT-01",
+      "category": "wellness",
+      "name": "Daily multivitamin (adults)",
+      "spec": "Brands as per stock · ask for options",
+      "image": "/assets/medical/p-vitamins.webp"
+    },
+    {
+      "sku": "AM-SS-01",
+      "category": "skin",
+      "name": "Sunscreen SPF 50",
+      "spec": "Gel and cream options",
+      "image": "/assets/medical/p-sunscreen.webp"
+    },
+    {
+      "sku": "AM-BB-01",
+      "category": "baby",
+      "name": "Baby care essentials",
+      "spec": "Diapers, wipes, gentle wash",
+      "image": "/assets/medical/p-babycare.webp"
+    }
+  ],
+  "careTips": [
+    {
+      "id": "bp-time",
+      "icon": "pulse",
+      "title": "Check BP at the same time daily",
+      "body": "Sit for 5 minutes, feet flat, arm at heart level. Note both readings.",
+      "tone": "a"
+    },
+    {
+      "id": "insulin",
+      "icon": "snow",
+      "title": "Insulin in the fridge door, not the freezer",
+      "body": "Opened pens are usually fine at room temperature for a few weeks; check the leaflet.",
+      "tone": "b"
+    },
+    {
+      "id": "expiry",
+      "icon": "calendar",
+      "title": "Clean out your medicine box every 6 months",
+      "body": "Bring expired strips to us; we dispose of them safely.",
+      "tone": "c"
+    },
+    {
+      "id": "ors",
+      "icon": "drop",
+      "title": "Summer travel? Carry ORS",
+      "body": "Mix one sachet in exactly the water the pack says, not more, not less.",
+      "tone": "d"
+    }
+  ],
+  "trustPillars": [
+    {
+      "id": "licence",
+      "icon": "shield",
+      "title": "Licensed retail pharmacy",
+      "body": "Drug licence MH-NSK-XXXXXX, displayed at the counter."
+    },
+    {
+      "id": "pharmacist",
+      "icon": "user",
+      "title": "Registered pharmacist on duty",
+      "body": "Every prescription is checked before it is packed."
+    },
+    {
+      "id": "genuine",
+      "icon": "check",
+      "title": "Bills for every purchase",
+      "body": "Stock from authorised distributors only, batch and expiry on your bill."
+    },
+    {
+      "id": "privacy",
+      "icon": "lock",
+      "title": "Your parchi stays private",
+      "body": "Only our pharmacist sees your prescription. We never share it."
+    }
+  ],
+  "openingRewards": {
+    "title": "Opening week health benefits",
+    "sub": "100% free benefit. No medicine purchase required.",
+    "codePrefix": "AM",
+    "validity": "Use by 31 December at the Aarogya counter.",
+    "terms": "One benefit per phone. Not valid on prescription (Schedule H, H1, X) medicines. Show the code at the counter.",
+    "games": [
+      "box",
+      "wheel",
+      "scratch"
+    ],
+    "defaultGame": "box",
+    "prizes": [
+      {
+        "id": "free-check",
+        "weight": 35,
+        "big": "Free",
+        "small": "BP + sugar check",
+        "icon": "pulse",
+        "title": "Free BP & sugar check",
+        "detail": "Any day till 31 Dec, at the counter. No purchase needed."
+      },
+      {
+        "id": "free-delivery",
+        "weight": 25,
+        "big": "Free",
+        "small": "Delivery, 1 month",
+        "icon": "truck",
+        "title": "Free home delivery for a month",
+        "detail": "Any order within 3 km, till 15 January."
+      },
+      {
+        "id": "device-100",
+        "weight": 20,
+        "big": "₹100",
+        "small": "Off a device",
+        "icon": "thermo",
+        "title": "₹100 off a home health device",
+        "detail": "BP monitor, glucometer, oximeter, nebuliser or thermometer."
+      },
+      {
+        "id": "gluco-check",
+        "weight": 20,
+        "big": "Free",
+        "small": "Meter accuracy check",
+        "icon": "check",
+        "title": "Free glucometer accuracy check",
+        "detail": "Bring your meter; we compare it with a control solution reading."
+      }
+    ],
+    "wheel": [
+      "free-check",
+      "free-delivery",
+      "device-100",
+      "gluco-check",
+      "free-check",
+      "free-delivery",
+      "device-100",
+      "gluco-check"
+    ]
+  },
+  "story": {
+    "kicker": "Since 2014",
+    "title": "A counter Sinnar trusts with its parents' medicines.",
+    "body": [
+      "Aarogya started as a small counter near the bus stand. Twelve years later it is still the place families send a parchi photo at 7 AM and find the bag ready by 8.",
+      "The new store adds a health-check corner, a monitored cold-chain fridge and home delivery across Sinnar."
+    ]
+  },
+  "reviews": {
+    "rating": "4.8",
+    "count": "Google reviews",
+    "link": "https://maps.google.com/?q=Sinnar+Bus+Stand+Shivaji+Chowk",
+    "items": [
+      {
+        "id": "r1",
+        "name": "Sample review",
+        "text": "Replace with a real Google review: e.g. what a regular customer says about delivery or the pharmacist.",
+        "placeholder": true
+      },
+      {
+        "id": "r2",
+        "name": "Sample review",
+        "text": "Replace with a real Google review about the refill reminders or stock.",
+        "placeholder": true
+      },
+      {
+        "id": "r3",
+        "name": "Sample review",
+        "text": "Replace with a real Google review about timings or the health camp.",
+        "placeholder": true
+      }
+    ]
+  },
+  "visit": {
+    "image": "/assets/medical/storefront-1400.webp",
+    "imageAlt": "The Aarogya Medical & Wellness storefront in the evening"
+  },
+  "whatsappTemplates": {
+    "prescription": "Namaste {brandName}, main apni parchi (prescription) ki photo bhej raha/rahi hoon. Kripya check karke batayein ki dawa ready kab hogi. Pickup / delivery: ",
+    "stock": "Namaste {brandName}, kya yeh item abhi stock mein hai? Item ka naam / photo: ",
+    "refill": "Namaste {brandName}, mujhe monthly refill reminder chahiye. Har mahine ki date: ",
+    "camp": "Namaste {brandName}, mujhe free BP & sugar check-up camp ({dates}) mein slot chahiye. Naam: , Samay: ",
+    "offer": "Namaste {brandName}, mujhe \"{offerTitle}\" ke baare mein jaankari chahiye.",
+    "product": "Namaste {brandName}, mujhe \"{productName}\" ke baare mein jaankari chahiye. Stock aur options bataiye.",
+    "reward": "Namaste {brandName}, mujhe website par opening benefit mila hai: {rewardTitle}. Code: {code}.",
+    "general": "Namaste {brandName}, mujhe ek dawa / product ke baare mein puchhna hai."
+  },
+  "placeholderFields": [
+    "tenantMeta.whatsappNumber and phone (demo number)",
+    "license.retail, license.gstin, license.pharmacistReg",
+    "reviews.items (replace with real Google reviews)",
+    "hours (confirm Sunday timings with the store)",
+    "openingRewards.prizes (confirm each benefit with the store)"
+  ],
+  "announcement": {
+    "text": "Free BP & sugar check · 15–21 Dec · No purchase needed",
+    "link": "Slot book karein",
+    "target": "offers"
+  },
+  "editorial": {
+    "image": "/assets/medical/family-1200.webp",
+    "imageMobile": "/assets/medical/family-1200.webp",
+    "alt": "A grandmother and her grandson checking a first-aid box together",
+    "kicker": "Har 6 mahine",
+    "line": "Ghar ka first-aid box, ek baar check karwa lijiye.",
+    "sub": "Expired strips nikalo, zaroori cheezein bharo. ₹199 mein, 30 minute.",
+    "cta": "Refill book karein",
+    "offerId": "family-wellness-pack"
+  },
+  "reels": [
+    {
+      "id": "camp",
+      "image": "/assets/medical/camp-1200.webp",
+      "pos": "38% 50%",
+      "title": "Free BP check, 10 minute",
+      "tag": "Opening week"
+    },
+    {
+      "id": "counter",
+      "image": "/assets/medical/hero-counter-1600.webp",
+      "pos": "80% 50%",
+      "title": "Parchi bhejo, bag ready",
+      "tag": "WhatsApp"
+    },
+    {
+      "id": "baby",
+      "image": "/assets/medical/baby-1200.webp",
+      "pos": "70% 50%",
+      "title": "New mother kit, packed for you",
+      "tag": "Mother & baby"
+    },
+    {
+      "id": "store",
+      "image": "/assets/medical/storefront-1200.webp",
+      "pos": "55% 50%",
+      "title": "Open till 10:30 PM",
+      "tag": "Visit"
+    },
+    {
+      "id": "family",
+      "image": "/assets/medical/family-1200.webp",
+      "pos": "68% 50%",
+      "title": "First-aid box refill",
+      "tag": "Family"
+    }
+  ]
+}

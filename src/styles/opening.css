@@ -1020,3 +1020,30 @@
 .go-ticket__title, .gift-dock__title, .go-game__name, .go-unlocked__title { font-variation-settings: 'opsz' 28; font-weight: 600; }
 .lb3d--loading { display: grid; place-items: center; }
 .lb3d--loading img { width: min(60%, 260px); border-radius: 22px; opacity: 0.85; animation: go-twinkle 1.2s infinite alternate; }
+
+/* ---------- gold scratch skin (shared ScratchSurface engine) */
+.scr--gold {
+  --scr-radius: 24px;
+  --scr-prize-bg: radial-gradient(circle at 50% 30%, #fffaf0, #f4e3c4);
+  --scr-shadow: 0 0 0 1px rgba(243, 223, 169, 0.6), 0 30px 60px -24px rgba(0, 0, 0, 0.85);
+  --scr-glow: rgba(243, 201, 120, 0.85);
+  --scr-ring: #e2bb6f;
+  --scr-ring-bg: rgba(243, 223, 169, 0.18);
+  --scr-ink: #fff3dc;
+  --scr-muted: rgba(255, 243, 220, 0.85);
+  --scr-hint-bg: rgba(74, 10, 21, 0.78);
+  --scr-btn-line: rgba(243, 223, 169, 0.5);
+  --scr-btn-ink: #fbecc2;
+  font-family: var(--go-font-body);
+}
+.scr--gold .scr__prize { color: var(--go-ox-deep); }
+.gs-stage--scratch { width: min(100%, 440px); }
+
+/* Ultra-wide (2000px+): widen the frame so the Grand Opening hero and bands don't float in a narrow column */
+@media (min-width: 2000px) {
+  .go-wrap { width: min(100% - 160px, 1520px); }
+  .go-hero__title { font-size: 6.2rem; }
+  .go-hero__sub { font-size: 20px; }
+  .go-hero__dock { max-width: 600px; }
+  .go-ticket { max-width: 600px; }
+}

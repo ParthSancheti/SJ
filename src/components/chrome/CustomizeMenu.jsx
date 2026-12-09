@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext.jsx';
 import { haptic } from '../../lib/haptics.js';
 
@@ -24,6 +25,7 @@ export default function CustomizeMenu() {
     setDrawTemplate,
   } = useApp();
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
   const wrapRef = useRef(null);
   const menuId = useId();
 
@@ -61,6 +63,28 @@ export default function CustomizeMenu() {
 
       {open ? (
         <div id={menuId} className="customize-menu__pop" role="region" aria-label="Customize website options">
+          <div className="customize-menu__group">
+            <p className="customize-menu__heading">Business</p>
+            <div className="customize-menu__row" role="group" aria-label="Choose business">
+              <button type="button" className="customize-menu__pill is-on" aria-pressed="true">
+                Jewellery
+              </button>
+              <button
+                type="button"
+                className="customize-menu__pill"
+                aria-pressed="false"
+                onClick={() => {
+                  haptic('light');
+                  setOpen(false);
+                  navigate('/medical');
+                  window.scrollTo({ top: 0, behavior: 'instant' });
+                }}
+              >
+                Medical
+              </button>
+            </div>
+          </div>
+
           <div className="customize-menu__group">
             <p className="customize-menu__heading">Showroom view</p>
             <div className="customize-menu__row" role="group" aria-label="Page layout">

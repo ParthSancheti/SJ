@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "validate": "python scripts/validate_store.py",
+    "validate": "python scripts/validate_store.py && python scripts/validate_medical.py",
     "assets": "python scripts/build_assets.py"
   },
   "dependencies": {
@@ -30,7 +30,10 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.30.6",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "@fontsource/ibm-plex-sans": "^5.2.5",
+    "@fontsource/ibm-plex-sans-devanagari": "^5.2.5",
+    "@fontsource/ibm-plex-mono": "^5.2.5"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
