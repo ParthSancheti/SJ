@@ -8,16 +8,21 @@ export const GAMES = [
   { id: 'scratch', label: 'Scratch Card', line: 'Sone ki parat ghisiye', thumb: '/assets/opening/scratch-200.webp' },
 ];
 
+export function getGameMeta(id) {
+  return GAMES.find((g) => g.id === id) ?? GAMES[0];
+}
+
 const subs = new Set();
 export function notifyGift() {
   subs.forEach((fn) => fn());
 }
 
 /** Saved gift for this device, live-updated across the page when a game reveals it. */
-export function useGiftState() {
-  const [gift, setGift] = useState(() => readSavedGift(store));
+export function useGiftState(game = null) {
+  const [gift, setGift] = useState(() => readSavedGift(store, game));
   useEffect(() => {
-    const fn = () => setGift(readSavedGift(store));
+    const fn = () => setGift(readSavedGift(store, game));
+    fn();
     subs.add(fn);
     const onStorage = (e) => {
       if (e.key?.startsWith('retobiz:opening-gift')) fn();
@@ -27,7 +32,7 @@ export function useGiftState() {
       subs.delete(fn);
       window.removeEventListener('storage', onStorage);
     };
-  }, []);
+  }, [game]);
   const refresh = useCallback(() => notifyGift(), []);
   return { gift, refresh };
 }

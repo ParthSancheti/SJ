@@ -14,7 +14,7 @@ import { celebrate } from './celebrate.js';
 const LuckyBox3D = lazy(() => import('./LuckyBox3D.jsx'));
 import SpinWheel from './SpinWheel.jsx';
 import ScratchCard from './ScratchCard.jsx';
-import { GAMES, PrizeGlyph, useGiftState } from './giftState.jsx';
+import { GAMES, PrizeGlyph, getGameMeta, useGiftState } from './giftState.jsx';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -90,12 +90,11 @@ function RewardCodeTicket({ code, themeVariant = 'dark' }) {
   );
 }
 
-function RewardActions({ gift, game, onDraw, onDirections, onSwitchGame, onReplay, buttonVariant = 'dark' }) {
+function RewardActions({ gift, game, onDraw, onDirections, onReplay, buttonVariant = 'dark' }) {
   const { store } = useApp();
   const cfg = store.openingRewards ?? {};
   const r = gift.reward;
   const ghostClass = buttonVariant === 'foil' ? 'go-btn go-btn--outline' : 'go-btn go-btn--ghost';
-  const otherGames = GAMES.filter((g) => g.id !== game);
 
   return (
     <>
@@ -121,16 +120,11 @@ function RewardActions({ gift, game, onDraw, onDirections, onSwitchGame, onRepla
           </button>
         ) : null}
       </div>
-      {onSwitchGame ? (
-        <div className="reward__switcher" role="group" aria-label="Try another game mode">
-          <button type="button" className="reward__switch-btn" onClick={() => onReplay?.(game)}>
+      {onReplay ? (
+        <div className="reward__switcher" role="group" aria-label="Replay active gift game">
+          <button type="button" className="reward__switch-btn" onClick={() => onReplay(game)}>
             Dobara kheliye
           </button>
-          {otherGames.map((g) => (
-            <button key={g.id} type="button" className="reward__switch-btn" onClick={() => onSwitchGame(g.id)}>
-              {g.label} try karein
-            </button>
-          ))}
         </div>
       ) : null}
       {gift.source === 'preview' ? <p className="reward__fine">Preview code. Launch par store ka system code bhejega.</p> : null}
@@ -140,7 +134,7 @@ function RewardActions({ gift, game, onDraw, onDirections, onSwitchGame, onRepla
 }
 
 /** Reveal #1 (Lucky Box): Oxblood Velvet Vault Keepsake Card */
-function BoxRewardView({ gift, onDraw, onDirections, onSwitchGame, onReplay }) {
+function BoxRewardView({ gift, onDraw, onDirections, onReplay }) {
   const r = gift.reward;
   return (
     <div className="reward reward--box" data-reward-mode="box">
@@ -170,7 +164,6 @@ function BoxRewardView({ gift, onDraw, onDirections, onSwitchGame, onReplay }) {
         game="box"
         onDraw={onDraw}
         onDirections={onDirections}
-        onSwitchGame={onSwitchGame}
         onReplay={onReplay}
       />
     </div>
@@ -178,7 +171,7 @@ function BoxRewardView({ gift, onDraw, onDirections, onSwitchGame, onReplay }) {
 }
 
 /** Reveal #2 (Spin Wheel): Royal Fortune Winner Medallion Card */
-function WheelRewardView({ gift, onDraw, onDirections, onSwitchGame, onReplay }) {
+function WheelRewardView({ gift, onDraw, onDirections, onReplay }) {
   const r = gift.reward;
   return (
     <div className="reward reward--wheel" data-reward-mode="wheel">
@@ -201,7 +194,6 @@ function WheelRewardView({ gift, onDraw, onDirections, onSwitchGame, onReplay })
         game="wheel"
         onDraw={onDraw}
         onDirections={onDirections}
-        onSwitchGame={onSwitchGame}
         onReplay={onReplay}
       />
     </div>
@@ -209,7 +201,7 @@ function WheelRewardView({ gift, onDraw, onDirections, onSwitchGame, onReplay })
 }
 
 /** Reveal #3 (Scratch Card): 24K Gold Foil Certificate Card */
-function ScratchRewardView({ gift, onDraw, onDirections, onSwitchGame, onReplay }) {
+function ScratchRewardView({ gift, onDraw, onDirections, onReplay }) {
   const r = gift.reward;
   return (
     <div className="reward reward--scratch" data-reward-mode="scratch">
@@ -233,7 +225,6 @@ function ScratchRewardView({ gift, onDraw, onDirections, onSwitchGame, onReplay 
         buttonVariant="foil"
         onDraw={onDraw}
         onDirections={onDirections}
-        onSwitchGame={onSwitchGame}
         onReplay={onReplay}
       />
     </div>
@@ -390,14 +381,15 @@ function ScratchGame({ onGift }) {
 }
 
 export default function GiftStudio() {
-  const { store, overlay, close, drawTemplate, setDrawTemplate, navigateToSection } = useApp();
+  const { store, overlay, close, drawTemplate, navigateToSection } = useApp();
   const reduced = useReducedMotion();
   const open = overlay.name === 'drawTheater';
-  const [game, setGame] = useState(drawTemplate || 'box');
+  const activeId = GAMES.some((g) => g.id === drawTemplate) ? drawTemplate : 'box';
+  const [game, setGame] = useState(activeId);
   const [gift, setGift] = useState(null);
   const [view, setView] = useState('play'); // play | reward | draw
   const [sessionId, setSessionId] = useState(0);
-  const { refresh } = useGiftState();
+  const { refresh } = useGiftState(activeId);
   const panelRef = useRef(null);
   const closeRef = useRef(null);
   const celebrateTimer = useRef(null);
@@ -409,22 +401,17 @@ export default function GiftStudio() {
       setView('play');
       return undefined;
     }
-    const saved = readSavedGift(store);
+    const saved = readSavedGift(store, activeId);
     const wantsDraw = overlay.sku === 'draw';
     const wantsViewSaved = overlay.sku === 'view' && Boolean(saved);
-    const nextGame = GAMES.some((g) => g.id === overlay.sku)
-      ? overlay.sku
-      : wantsViewSaved
-        ? saved.game || drawTemplate || 'box'
-        : drawTemplate || 'box';
 
     setSessionId((n) => n + 1);
-    setGame(nextGame);
+    setGame(activeId);
     setGift(wantsViewSaved ? { ...saved, repeat: true } : null);
     setView(wantsDraw ? 'draw' : wantsViewSaved ? 'reward' : 'play');
-    track('gift_open', { from: overlay.sku ?? 'page', unlocked: Boolean(saved) });
+    track('gift_open', { from: overlay.sku ?? 'page', game: activeId, unlocked: Boolean(saved) });
     return undefined;
-  }, [open, overlay.sku, drawTemplate, store]);
+  }, [open, overlay.sku, activeId, store]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -470,15 +457,15 @@ export default function GiftStudio() {
     }, 60);
   }, [refresh]);
 
-  const switchMode = useCallback((nextId) => {
+  const replayActive = useCallback(() => {
     sfx.unlock();
     sfx.blip();
-    setGame(nextId);
-    setDrawTemplate?.(nextId);
     setGift(null);
     setView('play');
     setSessionId((n) => n + 1);
-  }, [setDrawTemplate]);
+  }, []);
+
+  const activeMeta = getGameMeta(game);
 
   const title = view === 'draw'
     ? 'Grand Lucky Draw entry'
@@ -529,20 +516,12 @@ export default function GiftStudio() {
 
             {view === 'play' ? (
               <>
-                <div className="gs-tabs" role="tablist" aria-label="Gift kholne ka tareeka chuniye">
-                  {GAMES.map((g) => (
-                    <button
-                      key={g.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={game === g.id}
-                      className={`gs-tab ${game === g.id ? 'is-on' : ''}`}
-                      onClick={() => switchMode(g.id)}
-                    >
-                      <img src={g.thumb} alt="" aria-hidden="true" />
-                      <span>{g.label}</span>
-                    </button>
-                  ))}
+                <div className="gs-active-mode" role="status" aria-label={`Active gift game: ${activeMeta.label}`}>
+                  <img src={activeMeta.thumb} alt="" aria-hidden="true" />
+                  <div>
+                    <strong>{activeMeta.label}</strong>
+                    <span>{activeMeta.line}</span>
+                  </div>
                 </div>
                 <div className="gs__body" key={`${sessionId}-${game}`}>
                   {game === 'wheel' ? (
@@ -572,8 +551,7 @@ export default function GiftStudio() {
                     close();
                     navigateToSection('visit');
                   }}
-                  onSwitchGame={switchMode}
-                  onReplay={switchMode}
+                  onReplay={replayActive}
                 />
               </motion.div>
             ) : (

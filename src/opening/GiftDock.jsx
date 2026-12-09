@@ -5,7 +5,7 @@ import { useApp } from '../context/AppContext.jsx';
 import { haptic } from '../lib/haptics.js';
 import { sfx } from '../lib/sfx.js';
 import { track } from '../lib/api.js';
-import { useGiftState } from './giftState.jsx';
+import { getGameMeta, useGiftState } from './giftState.jsx';
 
 /**
  * Sticky gift bar (Grand Opening theme). Appears once the hero has scrolled away,
@@ -13,7 +13,8 @@ import { useGiftState } from './giftState.jsx';
  */
 export default function GiftDock() {
   const { store, theme, overlay, openDrawTheater, drawTemplate } = useApp();
-  const { gift } = useGiftState();
+  const { gift } = useGiftState(drawTemplate);
+  const activeGame = getGameMeta(drawTemplate);
   const location = useLocation();
   const [show, setShow] = useState(false);
   const enabled = theme === 'grand-opening' && store.luckyBoxModule?.enabled && !location.pathname.includes('/offer/');
@@ -49,16 +50,16 @@ export default function GiftDock() {
         onClick={() => {
           haptic('medium');
           sfx.unlock();
-          track('gift_view', { from: 'dock' });
-          openDrawTheater(gift?.game ?? drawTemplate);
+          track('gift_view', { from: 'dock', game: drawTemplate });
+          openDrawTheater(gift ? 'view' : drawTemplate);
         }}
       >
         <span className="gift-dock__art" aria-hidden="true">
-          <img src="/assets/opening/gift-box-200.webp" alt="" />
+          <img src={activeGame.thumb} alt="" />
         </span>
         <span className="gift-dock__text">
-          <span className="gift-dock__kicker">{gift ? `Code ${gift.code}` : 'Opening gift ready hai'}</span>
-          <span className="gift-dock__title">{gift ? gift.reward.title : 'Tap karke kholiye'}</span>
+          <span className="gift-dock__kicker">{gift ? `Code ${gift.code}` : `Opening gift · ${activeGame.label}`}</span>
+          <span className="gift-dock__title">{gift ? gift.reward.title : `${activeGame.label} kheliye`}</span>
         </span>
         <span className="gift-dock__go">
           {gift ? 'Dekhiye' : 'Kholiye'} <Icon name="arrowRight" size={16} />

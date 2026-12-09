@@ -9,6 +9,7 @@ import { Visit } from './StoryVisit.jsx';
 import { useApp } from '../context/AppContext.jsx';
 import { haptic } from '../lib/haptics.js';
 import { offerDetailPath } from '../lib/offers.js';
+import { getGameMeta } from '../opening/giftState.jsx';
 
 function resolveAsset(val, fallback) {
   if (!val) return fallback;
@@ -18,19 +19,20 @@ function resolveAsset(val, fallback) {
 export function GiftFeature() {
   const { store, drawTemplate, openDrawTheater } = useApp();
   if (!store.luckyBoxModule?.enabled) return null;
+  const activeGame = getGameMeta(drawTemplate);
 
   return (
     <section id="lucky-draw" className="se-band se-gift" aria-labelledby="se-gift-title">
       <Reveal className="se-wrap se-gift__spread">
         <img src="/assets/special/opening-portrait.webp" alt="Woman in an emerald sari holding a wrapped gift" loading="lazy" />
         <div className="se-gift__copy">
-          <p className="se-kicker">Showroom lucky draw</p>
+          <p className="se-kicker">Showroom lucky draw · {activeGame.label}</p>
           <h2 className="se-h2" id="se-gift-title">A gift waiting to be unlocked.</h2>
-          <p>Shopping for diamond jewellery worth ₹25,000 or more? Open your gift and register your qualifying showroom invoice to enter the draw.</p>
+          <p>Shopping for diamond jewellery worth ₹25,000 or more? Play {activeGame.label} to unlock your gift and register your qualifying showroom invoice to enter the draw.</p>
           <button type="button" className="special-hero__primary" onClick={() => {
             haptic('medium');
             openDrawTheater(drawTemplate);
-          }}><Icon name="gift" size={20} /> Unlock Gift</button>
+          }}><Icon name="gift" size={20} /> Unlock with {activeGame.label}</button>
         </div>
       </Reveal>
     </section>

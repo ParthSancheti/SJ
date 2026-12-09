@@ -18,9 +18,10 @@ function formatInr(n) {
  * Rich launcher section rendered inside #lucky-draw and /offer/krishna-diamond-draw.
  * Tapping a card opens the Gift Studio (src/opening/GiftStudio.jsx).
  */
-export default function DrawExperience({ config, onClaim }) {
-  const { openDrawTheater } = useApp();
+export default function DrawExperience({ config, selected, onClaim }) {
+  const { drawTemplate, openDrawTheater } = useApp();
   const cfg = { ...DEFAULT_CONFIG, ...(config ?? {}) };
+  const activeId = selected || drawTemplate || cfg.selected || 'box';
   const giftLabel = useMemo(
     () => `₹${formatInr(cfg.giftMin)}–₹${formatInr(cfg.giftMax)} Grand Gift`,
     [cfg.giftMin, cfg.giftMax],
@@ -47,10 +48,13 @@ export default function DrawExperience({ config, onClaim }) {
     },
   ].filter((c) => cfg.options.includes(c.id));
 
+  const activeCard = cards.find((c) => c.id === activeId) ?? cards[0];
+  const visibleCards = activeCard ? [activeCard] : [];
+
   return (
     <div className="draw-exp">
-      <div className="draw-choices">
-        {cards.map((card) => (
+      <div className="draw-choices draw-choices--single">
+        {visibleCards.map((card) => (
           <button
             key={card.id}
             type="button"

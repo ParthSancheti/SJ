@@ -21,7 +21,15 @@ export function AppProvider({ children }) {
   const [overlay, setOverlay] = useState({ name: null, sku: null });
   const [filter, setFilterState] = useState({ category: 'all', type: 'all', occasion: 'all' });
   const [offersVisible, setOffersVisibleState] = useState(() => store.modeConfig?.offersVisible ?? true);
-  const [drawTemplate, setDrawTemplateState] = useState(() => store.drawTemplates?.selected ?? 'box');
+  const [drawTemplate, setDrawTemplateState] = useState(() => {
+    try {
+      const saved = window.sessionStorage.getItem(`retobiz:draw-game:${store.tenantMeta.storeCode}`);
+      if (saved === 'box' || saved === 'wheel' || saved === 'scratch') return saved;
+    } catch {
+      // sessionStorage unavailable
+    }
+    return store.drawTemplates?.selected ?? 'box';
+  });
   const [drawReceipt, setDrawReceipt] = useState(() => readSessionReceipt(store.tenantMeta.storeCode));
   const [activeOfferLayoutId, setActiveOfferLayoutId] = useState(null);
 
@@ -46,6 +54,11 @@ export function AppProvider({ children }) {
   const setDrawTemplate = useCallback((next) => {
     if (next === 'box' || next === 'wheel' || next === 'scratch') {
       setDrawTemplateState(next);
+      try {
+        window.sessionStorage.setItem(`retobiz:draw-game:${store.tenantMeta.storeCode}`, next);
+      } catch {
+        // sessionStorage unavailable
+      }
     }
   }, []);
 

@@ -303,9 +303,10 @@ html.is-theming * {
   box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--gold) 35%, rgba(0, 0, 0, 0.35));
 }
 .btn--white {
-  background: #ffffff;
-  color: #161212;
-  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.25);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--line));
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.22);
 }
 .btn--light {
   background: linear-gradient(135deg, #ffffff 0%, #fff4dc 100%);
@@ -360,8 +361,9 @@ html.is-theming * {
   border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
 }
 .pill--white {
-  background: #fff;
-  color: #1a1412;
+  background: color-mix(in srgb, var(--ink) 7%, var(--surface));
+  color: var(--ink);
+  border: 1px solid var(--line);
 }
 .pill--gold {
   background: var(--gold-grad, var(--gold));
@@ -1196,8 +1198,8 @@ html.is-theming * {
   max-width: 100%;
   padding: 7px 13px;
   border-radius: 999px;
-  background: #161212;
-  color: #fff8ed;
+  background: var(--offer-cta-bg, #161212);
+  color: var(--offer-cta-ink, #fff8ed);
   letter-spacing: 0.03em;
   opacity: 1;
 }

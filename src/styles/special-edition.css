@@ -760,6 +760,7 @@
   font-size: clamp(2rem, 4vw, 3.5rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .se-kicker {
@@ -1758,13 +1759,23 @@
 .customize-menu__draw select option { background: var(--surface); color: var(--ink); }
 .se-signature__grid { max-width: 1080px; margin-inline: auto; }
 .se-signature__grid .card__stage { background: var(--tint-diamond); }
-.se-signature .se-section-head p { color: var(--muted); max-width: 52ch; }
+.se-section-head p { color: var(--muted); max-width: 52ch; }
 .se-gift__spread {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: calc(100% - 32px);
+  max-width: 1216px;
+  border-radius: 28px;
+  overflow: hidden;
   background: var(--card);
-  border-block: 1px solid var(--line);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--line));
   padding: 0;
+}
+@media (min-width: 768px) {
+  .se-gift__spread {
+    width: calc(100% - 64px);
+  }
 }
 .se-gift__spread > img {
   display: block;

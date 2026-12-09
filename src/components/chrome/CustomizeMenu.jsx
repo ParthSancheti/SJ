@@ -156,9 +156,9 @@ export default function CustomizeMenu() {
 
           {store.drawTemplates ? (
             <label className="customize-menu__group customize-menu__draw">
-              <span className="customize-menu__heading">Default gift game</span>
+              <span className="customize-menu__heading">Active gift game (1 of 3)</span>
               <select
-                aria-label="Default gift game"
+                aria-label="Active gift game"
                 value={drawTemplate}
                 onChange={(event) => {
                   haptic('light');

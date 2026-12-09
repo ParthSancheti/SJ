@@ -12,7 +12,7 @@ import { buildWhatsAppUrl } from '../lib/whatsapp.js';
 import { rewardPool } from '../lib/rewards.js';
 import { track } from '../lib/api.js';
 import { sfx } from '../lib/sfx.js';
-import { GAMES, PrizeGlyph, useGiftState } from './giftState.jsx';
+import { PrizeGlyph, getGameMeta, useGiftState } from './giftState.jsx';
 import { giftWhatsAppLink } from './GiftStudio.jsx';
 
 /* ------------------------------------------------------------------ helpers */
@@ -45,7 +45,8 @@ function openGift(openDrawTheater, game, from) {
 
 function OpeningHero({ invite }) {
   const { store, themeData, openDrawTheater, drawTemplate, navigateToSection } = useApp();
-  const { gift } = useGiftState();
+  const { gift } = useGiftState(drawTemplate);
+  const activeGame = getGameMeta(drawTemplate);
   const cd = useCountdown(store.openingRewards?.opensAt);
   const img = themeData.hero.image;
   const prizes = rewardPool(store);
@@ -98,13 +99,13 @@ function OpeningHero({ invite }) {
               <button
                 type="button"
                 className={`go-ticket ${gift ? 'is-unlocked' : ''}`}
-                onClick={() => openGift(openDrawTheater, drawTemplate, 'hero-ticket')}
+                onClick={() => openGift(openDrawTheater, gift ? 'view' : drawTemplate, 'hero-ticket')}
               >
                 <span className="go-ticket__art" aria-hidden="true">
-                  <img src="/assets/opening/gift-box-200.webp" alt="" />
+                  <img src={activeGame.thumb} alt="" />
                 </span>
                 <span className="go-ticket__text">
-                  <span className="go-ticket__kicker">{gift ? 'Aapka gift khul chuka hai' : '1 opening gift aapke naam'}</span>
+                  <span className="go-ticket__kicker">{gift ? 'Aapka gift khul chuka hai' : `1 opening gift · ${activeGame.label}`}</span>
                   <span className="go-ticket__title">{gift ? gift.reward.title : 'Kholiye aur jeetiye'}</span>
                   {!gift ? (
                     <span className="go-ticket__prizes">
@@ -167,20 +168,21 @@ const ART = { box: MiniBox, wheel: MiniWheel, scratch: MiniScratch };
 
 function GiftBand() {
   const { store, openDrawTheater, drawTemplate } = useApp();
-  const { gift } = useGiftState();
+  const { gift } = useGiftState(drawTemplate);
   const prizes = rewardPool(store);
-  const ordered = [...GAMES].sort((a, b) => (a.id === drawTemplate ? -1 : b.id === drawTemplate ? 1 : 0));
+  const activeGame = getGameMeta(drawTemplate);
+  const Art = ART[activeGame.id];
 
   return (
     <section className="go-gifts" id="gifts" aria-labelledby="go-gifts-title">
       <div className="go-gifts__bg" aria-hidden="true" />
       <div className="go-wrap">
         <div className="go-head go-head--light">
-          <p className="go-kicker">Opening gift · har visitor ke liye</p>
+          <p className="go-kicker">Opening gift · {activeGame.label}</p>
           <h2 id="go-gifts-title" className="go-h2">
-            Teen tareeke. <em>Ek pakka gift.</em>
+            {activeGame.label}. <em>Ek pakka gift.</em>
           </h2>
-          <p className="go-lead">Jo khel pasand ho, chuniye. Gift code turant milega, aur showroom par bill mein lagega.</p>
+          <p className="go-lead">{activeGame.line}. Gift code turant milega, aur showroom par bill mein lagega.</p>
         </div>
 
         {gift ? (
@@ -203,22 +205,17 @@ function GiftBand() {
           </div>
         ) : null}
 
-        <ul className="go-games" role="list">
-          {ordered.map((g, i) => {
-            const Art = ART[g.id];
-            return (
-              <li key={g.id}>
-                <button type="button" className={`go-game ${i === 0 ? 'is-featured' : ''}`} onClick={() => openGift(openDrawTheater, g.id, 'band-card')}>
-                  <span className="go-game__art"><Art /></span>
-                  <span className="go-game__body">
-                    <span className="go-game__name">{g.label}</span>
-                    <span className="go-game__line">{g.line}</span>
-                  </span>
-                  <span className="go-game__cta">{gift ? 'Khelna hai' : 'Kholiye'} <Icon name="arrowRight" size={16} /></span>
-                </button>
-              </li>
-            );
-          })}
+        <ul className="go-games go-games--single" role="list">
+          <li key={activeGame.id}>
+            <button type="button" className="go-game is-featured" onClick={() => openGift(openDrawTheater, activeGame.id, 'band-card')}>
+              <span className="go-game__art"><Art /></span>
+              <span className="go-game__body">
+                <span className="go-game__name">{activeGame.label}</span>
+                <span className="go-game__line">{activeGame.line}</span>
+              </span>
+              <span className="go-game__cta">{gift ? 'Dobara kheliye' : 'Kholiye'} <Icon name="arrowRight" size={16} /></span>
+            </button>
+          </li>
         </ul>
 
         <div className="go-prizes" aria-label="Jeet sakte hain">
