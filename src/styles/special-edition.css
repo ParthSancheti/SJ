@@ -532,8 +532,8 @@
 }
 
 .special-hero__primary {
-  background: #FFE8A8;
-  color: #100E10;
+  background: var(--gold-grad, #FFE8A8);
+  color: var(--gold-ink, #100E10);
 }
 
 .special-hero__secondary {
@@ -766,11 +766,11 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .04em;
-  color: var(--gold, var(--accent));
+  color: var(--accent);
 }
 
 .se-kicker--paper {
-  color: #D6AF67;
+  color: var(--accent);
 }
 
 /* Spotlight Hero Offer Band */
@@ -856,7 +856,8 @@
   border-radius: 24px;
   overflow: hidden;
   aspect-ratio: 3 / 2;
-  background: #211B20;
+  background: var(--card);
+  border: 1px solid var(--line);
 }
 
 .se-proof__bench img {
@@ -902,8 +903,8 @@
   border-radius: 20px;
   overflow: hidden;
   aspect-ratio: 1 / 1;
-  background: #211B20;
-  border: 1px solid rgba(255, 232, 168, .24);
+  background: var(--card);
+  border: 1px solid var(--line);
 }
 
 .se-proof__profile img {
@@ -930,9 +931,9 @@
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: rgba(255, 232, 168, .12);
-  border: 1px solid rgba(255, 232, 168, .25);
-  color: #FFE8A8;
+  background: var(--gold-grad-soft, var(--card));
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line));
+  color: var(--accent);
 }
 
 .se-proof__pillar h3 {
@@ -940,13 +941,13 @@
   font-size: 15px;
   font-weight: 700;
   line-height: 1.25;
-  color: #FAF3E7;
+  color: var(--ink);
 }
 
 .se-proof__pillar p {
   font-size: 14px;
   line-height: 1.45;
-  color: #D5C4AE;
+  color: var(--muted);
   margin-top: 2px;
 }
 
