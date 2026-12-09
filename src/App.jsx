@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect } from 'react';
 import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'framer-motion';
 import { AppProvider, useApp } from './context/AppContext.jsx';
@@ -153,7 +153,26 @@ function Shell() {
   );
 }
 
+// Medical vertical lives in its own lazy chunk: no jewellery code or CSS changes for it.
+const MedicalApp = lazy(() => import('./medical/MedicalApp.jsx'));
+
 export default function App() {
+  const location = useLocation();
+  const isMedical = location.pathname === '/medical' || location.pathname.startsWith('/medical/');
+  useEffect(() => {
+    if (!isMedical) document.documentElement.dataset.vertical = 'jewellery';
+  }, [isMedical]);
+  if (isMedical) {
+    return (
+      <Suspense fallback={<div className="vertical-loading" aria-busy="true" />}>
+        <MedicalApp />
+      </Suspense>
+    );
+  }
+  return <JewelleryApp />;
+}
+
+function JewelleryApp() {
   return (
     <MotionConfig reducedMotion="user">
       <AppProvider>
