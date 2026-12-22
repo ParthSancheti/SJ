@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import Icon from './icons.jsx';
 import { useKit } from './context.jsx';
-import { Contact } from './ui.jsx';
+import { copyText } from './ui.jsx';
+import Dock from '../dock/Dock.jsx';
+import { track } from '../../lib/api.js';
 
 /** Which section is on screen, for highlighting navigation. */
 export function useActiveSection(ids) {
@@ -60,19 +62,24 @@ export function FloatNav({ links = [], cta = null, extra = null }) {
   );
 }
 
-/** Thumb-reach tab bar for phones; the middle action is raised. Each vertical supplies items and skin. */
+/** Phone navigation on the shared dock. Items name a section or a contact template; the one marked `main` becomes the action button. */
 export function TabBar({ items }) {
-  const { goToSection, open, overlay } = useKit();
+  const { store, goToSection, open, overlay, message, wa, say } = useKit();
   const active = useActiveSection(items.filter((i) => i.section).map((i) => i.section));
+  const onWa = Boolean(store.tenantMeta.whatsappNumber);
+  const act = (i) => () => (i.onClick ? i.onClick() : i.overlay ? open(i.overlay) : goToSection(i.section));
+  const main = items.find((i) => i.main);
   return (
-    <nav className="k-tabs" aria-label="Main" data-hidden={Boolean(overlay.name)}>
-      {items.map((i) => {
-        const inner = <><span className="k-tab__icon"><Icon name={i.icon} size={i.main ? 26 : 23} />{i.count ? <b>{i.count}</b> : null}</span><span className="k-tab__label">{i.label}</span></>;
-        if (i.contact) return <Contact key={i.label} className="k-tab" icon={false} from="tabs" template={i.contact}>{inner}</Contact>;
-        const on = i.section && i.section === active;
-        return <button key={i.label} type="button" className={`k-tab ${i.main ? 'k-tab--main' : ''} ${on ? 'is-on' : ''}`} aria-current={on ? 'true' : undefined} onClick={() => (i.onClick ? i.onClick() : i.overlay ? open(i.overlay) : goToSection(i.section))}>{inner}</button>;
-      })}
-    </nav>
+    <Dock
+      hidden={Boolean(overlay.name)}
+      items={items.filter((i) => !i.main).map((i) => ({
+        key: i.label, label: i.label, icon: <Icon name={i.icon} size={23} />, on: Boolean(i.section) && i.section === active,
+        ...(i.contact
+          ? { href: onWa ? wa(i.contact) : store.tenantMeta.dmUrl, onClick: () => { track(`${store.vertical}_contact`, { from: 'tabs', template: i.contact }); if (!onWa) copyText(message(i.contact)).then((ok) => ok && say('Message copied. Paste it in the DM.')); } }
+          : { onClick: act(i) }),
+      }))}
+      main={main ? { label: main.label, icon: <Icon name={main.icon} size={25} />, count: main.count, onClick: act(main) } : null}
+    />
   );
 }
 

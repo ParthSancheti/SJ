@@ -8,7 +8,7 @@ import { VERTICALS } from '../verticals.js';
 import { prefetchVertical, useSwitchVertical } from '../useSwitchVertical.js';
 import { track } from '../../lib/api.js';
 
-async function copyText(text) {
+export async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
     return true;

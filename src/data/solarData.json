@@ -496,15 +496,18 @@
     "dip": "June to September makes much less. Net metering lets good months help the cloudy ones."
   },
   "openingRewards": {
-    "title": "Panel saaf karo, gift pao",
-    "sub": "Wipe the dust off. One gift per phone, no purchase needed.",
+    "title": "Dhoop ka tohfa",
+    "sub": "Ek phone par ek gift. Kuch kharidna zaroori nahi.",
     "codePrefix": "OS",
     "validity": "Use by 31 January 2027.",
     "terms": "One gift per phone. Not exchangeable for cash.",
     "games": [
+      "box",
+      "wheel",
+      "slot",
       "scratch"
     ],
-    "defaultGame": "scratch",
+    "defaultGame": "slot",
     "prizes": [
       {
         "id": "bill-review",
@@ -513,7 +516,9 @@
         "small": "bill check-up",
         "icon": "meter",
         "title": "Free light-bill check-up",
-        "detail": "Send 3 bills, get a plain-language reading."
+        "detail": "Send 3 bills, get a plain-language reading.",
+        "art": "/assets/games/p/bill.webp",
+        "sign": "BILL CHECK"
       },
       {
         "id": "panel-wash",
@@ -522,7 +527,9 @@
         "small": "panel wash",
         "icon": "drop",
         "title": "One free panel wash",
-        "detail": "For any home system up to 5 kW near Sinnar."
+        "detail": "For any home system up to 5 kW near Sinnar.",
+        "art": "/assets/games/p/wash.webp",
+        "sign": "PANEL WASH"
       },
       {
         "id": "shade-map",
@@ -531,7 +538,9 @@
         "small": "shade map",
         "icon": "sun",
         "title": "Free shade map of your terrace",
-        "detail": "With your rooftop survey."
+        "detail": "With your rooftop survey.",
+        "art": "/assets/games/p/sun.webp",
+        "sign": "SHADE MAP"
       }
     ]
   },

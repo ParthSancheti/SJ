@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import QRCode from 'qrcode';
+import Dock from '../shared/dock/Dock.jsx';
 import MIcon, { Mark } from './icons.jsx';
 import { useMed } from './MedContext.jsx';
 import { medWa, openStatus, productWa, shareUrlFor } from './lib.js';
@@ -418,11 +419,15 @@ export function Tabs() {
     return () => window.removeEventListener('scroll', on);
   }, []);
   if (location.pathname.includes('/offer/')) return null;
-  const items = [['top', 'Home', 'store'], ['categories', 'Items', 'pulse'], ['parchi', 'Parchi', 'rx'], ['offers', 'Offers', 'gift']];
+  const go = (id, label, icon) => ({ key: id, label, icon: <MIcon name={icon} size={23} />, on: active === id || (id === 'categories' && active === 'catalogue'), onClick: () => goToSection(id) });
   return (
-    <nav className="m-dockbar" aria-label="Main" data-hidden={Boolean(overlay.name)}>
-      {items.map(([id, label, icon]) => <button key={id} type="button" className={`${id === 'parchi' ? 'm-dockbar__main' : ''} ${active === id || (id === 'categories' && active === 'catalogue') ? 'is-on' : ''}`} onClick={() => goToSection(id)}><MIcon name={icon} size={id === 'parchi' ? 26 : 23} /><span>{label}</span></button>)}
-      <a href={store.tenantMeta.phoneHref} onClick={() => track('med_call', { from: 'tabs' })}><MIcon name="phone" size={23} /><span>Call</span></a>
-    </nav>
+    <Dock
+      hidden={Boolean(overlay.name)}
+      items={[
+        go('top', 'Home', 'store'), go('categories', 'Items', 'pulse'), go('offers', 'Offers', 'gift'),
+        { key: 'call', label: 'Call', icon: <MIcon name="phone" size={23} />, href: store.tenantMeta.phoneHref, onClick: () => track('med_call', { from: 'tabs' }) },
+      ]}
+      main={{ label: 'Parchi', icon: <MIcon name="rx" size={26} />, onClick: () => goToSection('parchi') }}
+    />
   );
 }

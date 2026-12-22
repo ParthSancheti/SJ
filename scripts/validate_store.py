@@ -45,7 +45,7 @@ for t in DATA['themes']:
             errors.append(f'themes.{t["id"]}.hero.floating: unknown piece {f}')
 
 seen_offer_ids = set()
-accepted_draw_types = {'box', 'wheel', 'scratch'}
+accepted_draw_types = {'box', 'wheel', 'slot', 'scratch'}
 for o in DATA['activeOffers']:
     oid = o.get('id', '')
     if not oid:

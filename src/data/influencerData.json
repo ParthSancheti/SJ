@@ -555,12 +555,75 @@
     "offer": "Hi Ashish, \"{offerTitle}\" ke baare mein details chahiye.\nShop / brand: \nArea: \nOffer aur last date: ",
     "opening": "Hi Ashish, hamari grand opening hai.\nShop: \nArea: \nOpening date: ",
     "food": "Hi Ashish, food / outing reel karwani hai.\nPlace: \nArea: \nMenu ya package: ",
-    "saved": "Hi Ashish, mujhe yeh pasand aaya:\n{list}\n\nMeri shop ke liye aisa kuch karna hai."
+    "saved": "Hi Ashish, mujhe yeh pasand aaya:\n{list}\n\nMeri shop ke liye aisa kuch karna hai.",
+    "reward": "Hi Ashish, mujhe website par gift mila: {rewardTitle}. Code: {code}.\nShop / brand: \nArea: "
   },
   "placeholderFields": [
     "tenantMeta.whatsappNumber (empty: every button opens the Instagram DM; add a number and they switch to WhatsApp)",
     "facts and catalogue views (read from Instagram on 22 Dec 2026, refresh before launch)",
     "activeOffers and process (written from his public reels, Ashish to confirm what he offers)",
-    "permission from the shops shown in the two clips and stills"
-  ]
+    "permission from the shops shown in the two clips and stills",
+    "openingRewards (sample gifts, Ashish to confirm each one before launch)"
+  ],
+  "openingRewards": {
+    "title": "Pehle reel par gift",
+    "sub": "Dukan ke liye reel sochi hai? Ek gift khol lo, phir DM karo.",
+    "codePrefix": "AL",
+    "validity": "31 January 2027 tak, pehli booking par.",
+    "terms": "Ek phone par ek gift. DM mein code bhejo. Cash nahi milega.",
+    "games": [
+      "box",
+      "wheel",
+      "slot",
+      "scratch"
+    ],
+    "defaultGame": "slot",
+    "placeholder": true,
+    "prizes": [
+      {
+        "id": "free-hook",
+        "weight": 40,
+        "big": "Free",
+        "small": "hook line",
+        "icon": "spark",
+        "art": "/assets/games/p/bubble.webp",
+        "sign": "FREE HOOK",
+        "title": "Ek hook line free",
+        "detail": "Tumhari dukan ke offer ki pehli line Ashish likhega."
+      },
+      {
+        "id": "story-mention",
+        "weight": 30,
+        "big": "+1",
+        "small": "story free",
+        "icon": "heart",
+        "art": "/assets/games/p/like.webp",
+        "sign": "STORY",
+        "title": "Reel ke saath ek story free",
+        "detail": "Booking wali reel ek baar story par bhi jayegi."
+      },
+      {
+        "id": "fast-slot",
+        "weight": 20,
+        "big": "Pehla",
+        "small": "shoot slot",
+        "icon": "calendar",
+        "art": "/assets/games/p/cal.webp",
+        "sign": "FAST SLOT",
+        "title": "Shoot date mein pehla number",
+        "detail": "Jo date chahiye, pehle tumhe milegi."
+      },
+      {
+        "id": "first-10",
+        "weight": 10,
+        "big": "10%",
+        "small": "off, pehli reel",
+        "icon": "tag",
+        "art": "/assets/games/p/tag.webp",
+        "sign": "10% OFF",
+        "title": "Pehli reel par 10% off",
+        "detail": "Sirf pehli booking ke liye."
+      }
+    ]
+  }
 }

@@ -37,9 +37,11 @@ import drawCss from '../styles/draw-theater.css?inline';
 import openingCss from '../styles/opening.css?inline';
 import mobileCss from '../styles/mobile.css?inline';
 import jewelCss from '../styles/jewel.css?inline';
+import gamesCss from '../shared/games/games.css?inline';
+import dockCss from '../shared/dock/dock.css?inline';
 import '@fontsource/tenor-sans/400.css';
 
-const SHEETS = [themesCss, appCss, scratchCss, offerDetailCss, specialCss, drawCss, openingCss, mobileCss, jewelCss];
+const SHEETS = [themesCss, appCss, scratchCss, offerDetailCss, specialCss, drawCss, openingCss, mobileCss, jewelCss, gamesCss, dockCss];
 
 const PAGE_EASE = [0.22, 1, 0.36, 1];
 
@@ -130,7 +132,8 @@ function StoreProfile() {
       <Collection />
       <Editorial />
       <Bharosa />
-      {theme === 'grand-opening' ? <GiftBand /> : <LuckyDraw />}
+      <GiftBand />
+      {theme === 'grand-opening' ? null : <LuckyDraw />}
       <Story />
       <Visit />
     </>

@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext.jsx';
 import Icon from '../ui/Icon.jsx';
+import { GAMES } from '../../opening/giftState.jsx';
+import { art } from '../../shared/games/meta.js';
 import { haptic } from '../../lib/haptics.js';
 import { VERTICALS } from '../../shared/verticals.js';
 import { prefetchVertical, useSwitchVertical } from '../../shared/useSwitchVertical.js';
@@ -184,21 +186,16 @@ export default function CustomizeMenu() {
           ) : null}
 
           {store.drawTemplates ? (
-            <label className="customize-menu__group customize-menu__draw">
-              <span className="customize-menu__heading">Active gift game (1 of 3)</span>
-              <select
-                aria-label="Active gift game"
-                value={drawTemplate}
-                onChange={(event) => {
-                  haptic('light');
-                  setDrawTemplate(event.target.value);
-                }}
-              >
-                <option value="box">Lucky Box (3D)</option>
-                <option value="wheel">Spin Wheel</option>
-                <option value="scratch">Scratch Card</option>
-              </select>
-            </label>
+            <div className="customize-menu__group customize-menu__draw">
+              <p className="customize-menu__heading">Gift game</p>
+              <div className="customize-menu__games" role="radiogroup" aria-label="Gift game">
+                {GAMES.filter((g) => store.drawTemplates.options.includes(g.id)).map((g) => (
+                  <button key={g.id} type="button" role="radio" aria-checked={drawTemplate === g.id} className={drawTemplate === g.id ? 'is-on' : ''} onClick={() => { haptic('light'); setDrawTemplate(g.id); }}>
+                    <img src={art(theme, `t-${g.id}`)} alt="" width="56" height="56" /><span>{g.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           ) : null}
         </div>
       ) : null}

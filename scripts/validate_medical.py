@@ -99,7 +99,7 @@ for x in r['prizes']:
     if RX_WORDS.search(f'{x["title"]} {x["detail"]}'):
         errors.append(f'openingRewards.{x["id"]}: reward involves prescription drugs')
 for g in r['games']:
-    if g not in ('box', 'wheel', 'scratch'):
+    if g not in ('box', 'wheel', 'slot', 'scratch'):
         errors.append(f'openingRewards.games: invalid game {g}')
 if 'Schedule H' not in r['terms']:
     errors.append('openingRewards.terms: must say not valid on Schedule H/H1/X medicines')

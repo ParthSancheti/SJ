@@ -1,0 +1,18 @@
+/* Phone navigation. One solid bar, no glass, no tint: the page's colour stays the page's. */
+.dk.dk { --dk-bg: #fff; --dk-ink: #14171c; --dk-muted: #5f6670; --dk-on: var(--dk-ink); --dk-main: #14171c; --dk-main-ink: #fff; --dk-shadow: 0 1px 2px rgba(10, 12, 20, 0.12), 0 14px 34px -10px rgba(10, 12, 20, 0.34);
+  position: fixed; z-index: 58; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; gap: 8px; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.dk.dk[data-hidden='true'] { transform: translateY(160%); }
+.dk.dk .dk__bar { position: relative; flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); height: 64px; padding: 0 8px; border-radius: 24px; background: var(--dk-bg); box-shadow: var(--dk-shadow); }
+.dk.dk .dk__item { display: grid; justify-items: center; align-content: center; gap: 5px; min-width: 0; padding: 3px 0 0; border: 0; border-radius: 20px; background: none; color: var(--dk-muted); font: 600 12.5px/1 inherit; font-family: inherit; font-size: 12.5px; font-weight: 600; line-height: 1; letter-spacing: 0; text-decoration: none; cursor: pointer; transition: color 0.2s; -webkit-tap-highlight-color: transparent; }
+.dk.dk .dk__item svg { width: 23px; height: 23px; transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1); } .dk.dk .dk__item:active svg { transform: scale(0.86); }
+.dk.dk .dk__item.is-on { color: var(--dk-on); } .dk.dk .dk__item.is-on svg { fill: color-mix(in srgb, currentColor 24%, transparent); stroke-width: 2.1; } .dk.dk .dk__item.is-on span { font-weight: 700; }
+.dk.dk .dk__main { position: relative; flex: none; display: grid; justify-items: center; align-content: center; gap: 4px; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 24px; color: var(--dk-main-ink); background: var(--dk-main); box-shadow: var(--dk-shadow); font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1; cursor: pointer; transition: transform 0.18s; -webkit-tap-highlight-color: transparent; } .dk.dk .dk__main svg { width: 25px; height: 25px; } .dk.dk .dk__main:active { transform: scale(0.94); }
+.dk.dk .dk__main b { position: absolute; top: -5px; right: -3px; min-width: 23px; padding: 0 6px; border-radius: 12px; color: var(--dk-bg); background: var(--dk-ink); font-size: 13px; line-height: 23px; box-shadow: 0 0 0 2.500px var(--dk-main); }
+.dk.dk :focus-visible { outline: 3px solid var(--dk-on); outline-offset: 2px; }
+@media (min-width: 900px) { .dk.dk { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dk.dk, .dk.dk * { transition: none !important; } }
+
+/* colours per shop, following each shop's own theme tokens */
+html[data-vertical='jewellery'] .dk.dk { --dk-bg: var(--surface); --dk-ink: var(--ink); --dk-muted: var(--muted); --dk-on: var(--accent); --dk-main: var(--gold-grad, var(--gold)); --dk-main-ink: var(--gold-ink, var(--ink)); }
+html[data-vertical='medical'] .dk.dk { --dk-bg: var(--m-surface); --dk-ink: var(--m-ink); --dk-muted: var(--m-muted); --dk-on: var(--m-ink); --dk-main: var(--m-accent); --dk-main-ink: var(--m-accent-ink); }
+.k-app .dk.dk { --dk-bg: var(--surface); --dk-ink: var(--ink); --dk-muted: var(--muted); --dk-on: var(--ink); --dk-main: var(--accent); --dk-main-ink: var(--accent-ink); }

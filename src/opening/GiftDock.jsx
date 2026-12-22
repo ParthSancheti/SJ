@@ -14,10 +14,10 @@ import { getGameMeta, useGiftState } from './giftState.jsx';
 export default function GiftDock() {
   const { store, theme, overlay, openDrawTheater, drawTemplate } = useApp();
   const { gift } = useGiftState(drawTemplate);
-  const activeGame = getGameMeta(drawTemplate);
+  const activeGame = getGameMeta(drawTemplate, theme);
   const location = useLocation();
   const [show, setShow] = useState(false);
-  const enabled = theme === 'grand-opening' && store.luckyBoxModule?.enabled && !location.pathname.includes('/offer/');
+  const enabled = store.luckyBoxModule?.enabled && !location.pathname.includes('/offer/');
 
   useEffect(() => {
     if (!enabled) return undefined;
