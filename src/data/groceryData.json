@@ -817,14 +817,17 @@
   ],
   "openingRewards": {
     "title": "Counter ke neeche kuch hai",
-    "sub": "One scratch per phone. No purchase needed.",
+    "sub": "Ek phone par ek gift. Kuch kharidna zaroori nahi.",
     "codePrefix": "DG",
     "validity": "Show the code at the counter by 15 January 2027.",
     "terms": "One gift per phone. Not exchangeable for cash.",
     "games": [
+      "box",
+      "wheel",
+      "slot",
       "scratch"
     ],
-    "defaultGame": "scratch",
+    "defaultGame": "wheel",
     "prizes": [
       {
         "id": "tilgul-100",
@@ -833,7 +836,9 @@
         "small": "tilgul free",
         "icon": "gift",
         "title": "100 g tilgul",
-        "detail": "With any visit, until Sankranti."
+        "detail": "With any visit, until Sankranti.",
+        "art": "/assets/grocery/cut/tilgul.webp",
+        "sign": "TILGUL"
       },
       {
         "id": "free-delivery",
@@ -842,7 +847,9 @@
         "small": "delivery, 1 month",
         "icon": "truck",
         "title": "Free delivery for a month",
-        "detail": "Within 3 km of the shop."
+        "detail": "Within 3 km of the shop.",
+        "art": "/assets/grocery/bag.webp",
+        "sign": "DELIVERY"
       },
       {
         "id": "masala-refill",
@@ -851,7 +858,9 @@
         "small": "masala refill",
         "icon": "spark",
         "title": "One free masala refill",
-        "detail": "Haldi, mirchi or dhane, in your own dabba."
+        "detail": "Haldi, mirchi or dhane, in your own dabba.",
+        "art": "/assets/grocery/cut/masala.webp",
+        "sign": "MASALA"
       }
     ]
   },

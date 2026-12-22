@@ -32,7 +32,8 @@ function readRawRecord(store) {
 export function readSavedGift(store, game = null) {
   const rec = readRawRecord(store);
   if (!rec) return null;
-  const g = game ? rec.byGame?.[game] : rec.latest;
+  // one gift per phone: whichever game is opened next shows the same one
+  const g = (game && rec.byGame?.[game]) || rec.latest;
   if (!g) return null;
   const reward = rewardById(store, g.rewardId);
   return reward ? { ...g, reward } : null;

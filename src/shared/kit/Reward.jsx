@@ -1,65 +1,56 @@
-import { useEffect, useState } from 'react';
-import ScratchSurface from '../../components/ui/ScratchSurface.jsx';
-import { readSavedGift, requestGift, rewardPool } from '../../lib/rewards.js';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import GiftTheater from '../games/GiftTheater.jsx';
+import GameTiles from '../games/GameTiles.jsx';
+import { clearSavedGift, readSavedGift, requestGift, rewardPool } from '../../lib/rewards.js';
+import { track } from '../../lib/api.js';
 import Icon from './icons.jsx';
 import { useKit } from './context.jsx';
-import { Contact, Dialog } from './ui.jsx';
+import { Contact } from './ui.jsx';
 
-/** One scratch reward per phone, on the same engine and rules as Jewellery and Medical. */
-export function RewardDialog({ paintFoil, coin, flakes, hint }) {
-  const { store, overlay, close } = useKit();
+/** The gift room for this shop: four games, one gift per phone, on the same rules as Jewellery and Medical. */
+export function RewardDialog({ paintFoil, coin, flakes, hint, labels }) {
+  const { store, overlay, close, goToSection } = useKit();
   const isOpen = overlay.name === 'reward';
-  const [gift, setGift] = useState(null);
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    let alive = true;
-    const mine = readSavedGift(store);
-    setShown(Boolean(mine));
-    if (mine) setGift(mine);
-    else requestGift(store, 'scratch').then((g) => alive && setGift(g));
-    return () => { alive = false; };
-  }, [isOpen, store]);
   const cfg = store.openingRewards;
+  const asked = overlay.data?.game;
+  const [game, setGame] = useState(cfg.defaultGame);
+  const [saved, setSaved] = useState(() => readSavedGift(store));
+  const prizes = useMemo(() => rewardPool(store), [store]);
+  useEffect(() => {
+    if (!isOpen) return;
+    setSaved(readSavedGift(store)); if (cfg.games.includes(asked)) setGame(asked);
+    track(`${store.vertical}_gift_open`, { game: asked });
+  }, [asked, cfg, isOpen, store]);
+  const getGift = useCallback((g) => requestGift(store, g), [store]);
+  const scratch = useMemo(() => ({ paintFoil, coin, flakes, hint }), [paintFoil, coin, flakes, hint]);
+  const visit = document.getElementById('visit') ? 'visit' : 'contact';
   return (
-    <Dialog open={isOpen} onClose={close} title={shown ? 'Your gift' : cfg.title}>
-      <div className="k-reward">
-        {shown && gift ? (
-          <div className="k-reward__won" role="status">
-            <Icon name={gift.reward.icon} size={34} />
-            <h3>{gift.reward.title}</h3>
-            <p>{gift.reward.detail}</p>
-            <p className="k-reward__code">{gift.code}</p>
-            <Contact className="k-btn k-btn--main k-btn--block" from="reward" template="reward" vars={{ rewardTitle: gift.reward.title, code: gift.code }}>Save the code on WhatsApp</Contact>
-            <p className="k-note">{cfg.validity} {cfg.terms}{gift.source === 'preview' ? ' Preview code: the shop system issues the final one at launch.' : ''}</p>
-          </div>
-        ) : (
-          <>
-            <ScratchSurface paintFoil={paintFoil} aspect={1.5} threshold={0.45} coin={coin} hint={hint} revealLabel="Show without scratching" flakeColors={flakes} disabled={!gift} onReveal={() => setTimeout(() => setShown(true), 700)}>
-              {gift ? <div className="k-reward__prize"><strong>{gift.reward.big}</strong><span>{gift.reward.small}</span></div> : null}
-            </ScratchSurface>
-            <p className="k-note">{cfg.sub}</p>
-          </>
-        )}
-      </div>
-    </Dialog>
+    <GiftTheater
+      open={isOpen} onClose={close} look={store.vertical} games={cfg.games} game={game} onGame={setGame} labels={labels}
+      prizes={prizes} order={cfg.wheel} getGift={getGift} saved={saved} startWon={overlay.data?.view === true && Boolean(saved)} onReveal={setSaved}
+      scratch={scratch} detail={cfg.validity} fine={cfg.terms}
+      onFresh={!saved || saved.source === 'preview' ? () => { clearSavedGift(store); setSaved(null); } : undefined}
+      renderActions={(gift) => (
+        <>
+          <Contact className="gt-btn" from="reward" template="reward" vars={{ rewardTitle: gift.reward.title, code: gift.code }}>{store.tenantMeta.whatsappNumber ? 'WhatsApp par save karo' : 'DM mein code bhejo'}</Contact>
+          <button type="button" className="gt-btn gt-btn--quiet" onClick={() => { close(); goToSection(visit); }}><Icon name="pin" size={19} />{visit === 'visit' ? 'Raasta aur timing' : 'Milne ka tareeka'}</button>
+        </>
+      )}
+    />
   );
 }
 
-export function RewardBand({ art, cta }) {
-  const { store, open } = useKit();
+export function RewardBand({ labels }) {
+  const { store, open, overlay } = useKit();
   const cfg = store.openingRewards;
-  const mine = readSavedGift(store);
+  const mine = useMemo(() => readSavedGift(store), [store, overlay.name]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <section className="k-section k-section--tight" id="gift" tabIndex={-1} aria-labelledby="gift-title">
       <div className="k-wrap">
         <div className="k-gift">
-          {art}
-          <div>
-            <h2 id="gift-title" className="k-h2">{cfg.title}</h2>
-            <p>{mine ? `Yours: ${mine.reward.title}, code ${mine.code}.` : `${cfg.sub} You could get ${rewardPool(store).map((p) => p.title.toLowerCase()).join(', ')}.`}</p>
-            <button type="button" className="k-btn k-btn--brand" onClick={() => open('reward')}>{mine ? 'Open my gift' : cta}</button>
-          </div>
+          <header><h2 id="gift-title" className="k-h2">{cfg.title}</h2><p>{cfg.sub}</p></header>
+          <GameTiles look={store.vertical} games={cfg.games} labels={labels} onPick={(g) => open('reward', { game: g })} />
+          {mine ? <button type="button" className="k-gift__mine" onClick={() => open('reward', { view: true })}><img src={mine.reward.art} alt="" width="56" height="56" /><span><strong>{mine.reward.title}</strong>Code {mine.code}</span></button> : null}
         </div>
       </div>
     </section>

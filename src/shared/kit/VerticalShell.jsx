@@ -6,6 +6,8 @@ import { KitProvider, useKit } from './context.jsx';
 import { MenuSheet, ShareModal, Toast } from './ui.jsx';
 import scratchCss from '../../styles/scratch.css?inline';
 import kitCss from './kit.css?inline';
+import gamesCss from '../games/games.css?inline';
+import dockCss from '../dock/dock.css?inline';
 
 function Page({ children }) {
   const { mode, scrollMemo } = useKit();
@@ -49,7 +51,7 @@ function Frame({ top, spotlight, full, offer, bottom }) {
 
 /** Same page skeleton as Jewellery and Medical; the vertical supplies sections, skin and data. */
 export default function VerticalShell({ store, basePath, Mark, css, wrap: Wrap = ({ children }) => children, ...slots }) {
-  useScopedStyles(store.vertical, [scratchCss, kitCss, css]);
+  useScopedStyles(store.vertical, [scratchCss, kitCss, gamesCss, dockCss, css]);
   usePageTitle(store.tenantMeta.pageTitle, store.tenantMeta.brandName, store.activeOffers);
   return (
     <KitProvider store={store} basePath={basePath} Mark={Mark}>

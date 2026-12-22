@@ -61,11 +61,14 @@ function paintKraft(g, w, h) {
 }
 const Coin = () => <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="#c9b27a" stroke="#7d6a35" strokeWidth="2" /><circle cx="28" cy="28" r="19" fill="none" stroke="#7d6a35" /><text x="28" y="37" textAnchor="middle" fontSize="25" fontWeight="700" fill="#5c4c20">₹</text></svg>;
 
+const FLAKES = ['#c39a67', '#e2c79d', '#8d6838'];
+const COIN = <Coin />;
+
 const savedItems = [
   ...store.catalogue.map((p) => ({ id: p.sku, title: p.name, sub: p.spec })),
   ...store.activeOffers.map((o) => ({ id: o.id, title: o.title, sub: o.summary })),
 ];
-const gift = <RewardBand cta="Khol ke dekho" art={<span className="g-packet" aria-hidden="true"><i /><b /></span>} />;
+const gift = <RewardBand />;
 
 export default function GroceryApp() {
   return (
@@ -86,7 +89,7 @@ export default function GroceryApp() {
           <SavedDrawer items={savedItems} empty="Tap the heart on anything you buy often. It stays here for next time." />
           <BasketSheet />
           <SearchSheet />
-          <RewardDialog paintFoil={paintKraft} coin={<Coin />} flakes={['#c39a67', '#e2c79d', '#8d6838']} hint="Kagaz ghiso" />
+          <RewardDialog paintFoil={paintKraft} coin={COIN} flakes={FLAKES} hint="Kagaz ghiso" />
         </>
       )}
     />

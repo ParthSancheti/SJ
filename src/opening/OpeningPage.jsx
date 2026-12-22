@@ -12,7 +12,8 @@ import { buildWhatsAppUrl } from '../lib/whatsapp.js';
 import { rewardPool } from '../lib/rewards.js';
 import { track } from '../lib/api.js';
 import { sfx } from '../lib/sfx.js';
-import { PrizeGlyph, getGameMeta, useGiftState } from './giftState.jsx';
+import GameTiles from '../shared/games/GameTiles.jsx';
+import { GAMES, getGameMeta, useGiftState } from './giftState.jsx';
 import { giftWhatsAppLink } from './GiftStudio.jsx';
 
 /* ------------------------------------------------------------------ helpers */
@@ -46,15 +47,13 @@ function openGift(openDrawTheater, game, from) {
 function OpeningHero({ invite }) {
   const { store, themeData, openDrawTheater, drawTemplate, navigateToSection } = useApp();
   const { gift } = useGiftState(drawTemplate);
-  const activeGame = getGameMeta(drawTemplate);
   const cd = useCountdown(store.openingRewards?.opensAt);
   const img = themeData.hero.image;
-  const prizes = rewardPool(store);
 
   return (
     <section className="jh" id="top" aria-labelledby="go-hero-title">
       <picture className="jh__photo">
-        <source media="(max-width: 767px)" srcSet={`/assets/opening/opening-portrait-720.webp 720w, ${img.mobile} 1024w`} sizes="100vw" />
+        <source media="(max-width: 767px)" srcSet="/assets/opening/opening-close-900.webp" />
         <img src={img.desktop} srcSet={`${img.tablet} 1024w, ${img.desktop} 1480w`} sizes="100vw" alt={img.alt} fetchpriority="high" decoding="async" />
       </picture>
       <div className="jh__in">
@@ -62,7 +61,7 @@ function OpeningHero({ invite }) {
           <h1 id="go-hero-title">Sinnar, heere dekhne aaiye.</h1>
           <p>
             Shubham Jewellers ka naya diamond showroom, Shivaji Chowk par.{' '}
-            {invite ? 'Parivaar ke saath pehli jhalak ke liye aaiye.' : 'Aur aapke liye ek opening gift taiyaar hai.'}
+            {invite ? 'Parivaar ke saath pehli jhalak ke liye aaiye.' : <span className="jh__wide">Aur aapke liye ek opening gift taiyaar hai.</span>}
           </p>
           <div className="jh__actions">
             {invite ? (
@@ -75,19 +74,13 @@ function OpeningHero({ invite }) {
         </div>
         <div className="jh__dock">
           <div className="jh__count">
-            <p>{cd?.open ? 'Showroom ab khula hai' : 'Showroom khulega'}</p>
+            <p>{cd?.open ? 'Showroom ab khula hai' : 'Showroom khulega'}<span className="jh__on">{cd?.open ? '' : ` ${store.launchDates.at(-1).displayDate}`}</span></p>
             {cd && !cd.open ? <div role="timer" aria-label={`${cd.d} din ${cd.h} ghante ${cd.m} minute baaki`}>{[[cd.d, 'din'], [cd.h, 'ghante'], [cd.m, 'min']].map(([n, l]) => <span key={l}><b>{n}</b>{l}</span>)}</div> : null}
           </div>
           <ul className="jh__dates" aria-label="Showroom launch dates">
             {store.launchDates.map((d) => <li key={d.id}><span>{d.label}</span><strong>{d.displayDate}</strong></li>)}
           </ul>
-          {invite ? null : (
-            <button type="button" className={`jh__gift ${gift ? 'is-unlocked' : ''}`} onClick={() => openGift(openDrawTheater, gift ? 'view' : drawTemplate, 'hero-ticket')}>
-              <img src={activeGame.thumb} alt="" width="96" height="96" />
-              <span><strong>{gift ? gift.reward.title : `${activeGame.label} kholo`}</strong><small>{gift ? `Code ${gift.code}` : prizes.map((p) => `${p.big} ${p.small}`).slice(0, 3).join(', ')}</small></span>
-              <i aria-hidden="true"><Icon name="arrowRight" size={22} /></i>
-            </button>
-          )}
+          {invite ? null : <GiftTicket />}
         </div>
       </div>
     </section>
@@ -96,61 +89,39 @@ function OpeningHero({ invite }) {
 
 /* ------------------------------------------------------------------ gift chooser */
 
-function MiniWheel() {
+/** One line that opens the gift, used on every theme's hero. Shows the code once there is one. */
+export function GiftTicket({ from = 'hero-ticket' }) {
+  const { store, theme, openDrawTheater, drawTemplate } = useApp();
+  const { gift } = useGiftState();
+  if (!store.luckyBoxModule?.enabled) return null;
+  const game = getGameMeta(drawTemplate, theme);
   return (
-    <span className="mini-wheel" aria-hidden="true">
-      <span className="mini-wheel__face" />
-      <span className="mini-wheel__hub" />
-      <span className="mini-wheel__pin" />
-    </span>
+    <button type="button" className={`jh__gift ${gift ? 'is-unlocked' : ''}`} onClick={() => openGift(openDrawTheater, gift ? 'view' : drawTemplate, from)}>
+      <img src={gift ? gift.reward.art : game.thumb} alt="" width="96" height="96" />
+      <span><strong>{gift ? gift.reward.title : 'Apna gift kholiye'}</strong><small>{gift ? `Code ${gift.code}` : 'Box, wheel, jackpot ya scratch card'}</small></span>
+      <i aria-hidden="true"><Icon name="arrowRight" size={22} /></i>
+    </button>
   );
 }
-
-function MiniScratch() {
-  return (
-    <span className="mini-scratch" aria-hidden="true">
-      <span className="mini-scratch__prize">20%</span>
-      <span className="mini-scratch__foil" />
-      <span className="mini-scratch__coin" />
-    </span>
-  );
-}
-
-function MiniBox() {
-  return (
-    <span className="mini-box" aria-hidden="true">
-      <img src="/assets/opening/gift-box-400.webp" alt="" loading="lazy" />
-      <span className="mini-box__glow" />
-    </span>
-  );
-}
-
-const ART = { box: MiniBox, wheel: MiniWheel, scratch: MiniScratch };
 
 function GiftBand() {
-  const { store, openDrawTheater, drawTemplate } = useApp();
-  const { gift } = useGiftState(drawTemplate);
+  const { store, theme, openDrawTheater } = useApp();
+  const { gift } = useGiftState();
   const prizes = rewardPool(store);
-  const activeGame = getGameMeta(drawTemplate);
-  const Art = ART[activeGame.id];
+  if (!store.luckyBoxModule?.enabled) return null;
 
   return (
     <section className="go-gifts" id="gifts" aria-labelledby="go-gifts-title">
-      <div className="go-gifts__bg" aria-hidden="true" />
       <div className="go-wrap">
         <div className="go-head go-head--light">
-          <p className="go-kicker">Opening gift · {activeGame.label}</p>
-          <h2 id="go-gifts-title" className="go-h2">
-            {activeGame.label}. <em>Ek pakka gift.</em>
-          </h2>
-          <p className="go-lead">{activeGame.line}. Gift code turant milega, aur showroom par bill mein lagega.</p>
+          <h2 id="go-gifts-title" className="go-h2">Char tareeke, ek pakka gift</h2>
+          <p className="go-lead">Jo game pasand aaye, wahi kheliye. Code turant milega, showroom par bill mein lagega.</p>
         </div>
 
         {gift ? (
           <div className="go-unlocked">
-            <PrizeGlyph icon={gift.reward.icon} />
+            <img className="go-unlocked__art" src={gift.reward.art} alt="" width="96" height="96" />
             <div className="go-unlocked__text">
-              <p className="go-unlocked__kicker">Aapka gift khul chuka hai</p>
               <p className="go-unlocked__title">{gift.reward.title}</p>
               <p className="go-unlocked__code">Code <strong>{gift.code}</strong></p>
             </div>
@@ -166,25 +137,13 @@ function GiftBand() {
           </div>
         ) : null}
 
-        <ul className="go-games go-games--single" role="list">
-          <li key={activeGame.id}>
-            <button type="button" className="go-game is-featured" onClick={() => openGift(openDrawTheater, activeGame.id, 'band-card')}>
-              <span className="go-game__art"><Art /></span>
-              <span className="go-game__body">
-                <span className="go-game__name">{activeGame.label}</span>
-                <span className="go-game__line">{activeGame.line}</span>
-              </span>
-              <span className="go-game__cta">{gift ? 'Dobara kheliye' : 'Kholiye'} <Icon name="arrowRight" size={16} /></span>
-            </button>
-          </li>
-        </ul>
+        <GameTiles look={theme} games={store.drawTemplates?.options} labels={Object.fromEntries(GAMES.map((g) => [g.id, g]))} onPick={(g) => openGift(openDrawTheater, g, 'band-tile')} />
 
-        <div className="go-prizes" aria-label="Jeet sakte hain">
-          <p className="go-prizes__label">Gift mein mil sakta hai</p>
+        <div className="go-prizes" aria-label="Gift mein mil sakta hai">
           <ul role="list">
             {prizes.map((p) => (
               <li key={p.id}>
-                <PrizeGlyph icon={p.icon} />
+                <img src={p.art} alt="" width="56" height="56" loading="lazy" />
                 <span><strong>{p.big}</strong> {p.small}</span>
               </li>
             ))}

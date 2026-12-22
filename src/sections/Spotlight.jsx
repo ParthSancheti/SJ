@@ -9,6 +9,7 @@ import { useApp } from '../context/AppContext.jsx';
 import { haptic } from '../lib/haptics.js';
 import { offerDetailPath } from '../lib/offers.js';
 import { getGameMeta } from '../opening/giftState.jsx';
+import { GiftBand } from '../opening/OpeningPage.jsx';
 
 function resolveAsset(val, fallback) {
   if (!val) return fallback;
@@ -137,6 +138,7 @@ export default function Spotlight({ hero }) {
         </section>
       )}
       <Vitrine title={se.signatureTitle || 'Signature Diamond Preview'} />
+      <GiftBand />
       <GiftFeature />
       <ProofSpread />
       <Visit />

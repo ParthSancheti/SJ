@@ -108,6 +108,29 @@ for p in med['catalogue'] + med['categories']:
     if p.get('image') and not (ROOT / 'public' / p['image'].lstrip('/').replace('/medical/p-', '/medical/cut/p-')).exists():
         errors.append(f'medical: {p.get("sku", p.get("id"))} has no cut-out')
 
+# ---- gift games: every shop offers all four, each prize has a picture and a word that fits the Jackpot sign
+GAMES = {'box', 'wheel', 'slot', 'scratch'}
+PARTS = ['box-back', 'box-front', 'box-lid', 'slot', 'lever', 'rim', 'hub', 'pointer', 't-box', 't-wheel', 't-slot', 't-scratch']
+jewel = load('storeData.json')
+looks = json.loads((ROOT / 'src/shared/games/looks.json').read_text(encoding='utf-8'))
+for name, d, games in [('jewellery', jewel, jewel['drawTemplates']['options']), ('medical', med, med['openingRewards']['games']), *((n, x, x['openingRewards']['games']) for n, x in STORES.items())]:
+    r = d['openingRewards']
+    ids = {p['id'] for p in r['prizes']}
+    if set(games) != GAMES:
+        errors.append(f'{name}: gift games are {games}, expected all four')
+    for w in r.get('wheel', []):
+        if w not in ids:
+            errors.append(f'{name}: wheel names unknown prize {w}')
+    for p in r['prizes']:
+        if not p.get('art') or not (ROOT / 'public' / p['art'].lstrip('/')).exists():
+            errors.append(f'{name}: prize {p["id"]} has no picture')
+        if not 0 < len(p.get('sign', '')) <= 11:
+            errors.append(f'{name}: prize {p["id"]} needs a sign word of 1 to 11 characters')
+    for look in ([t['id'] for t in d['themes']] if name == 'jewellery' else [name]):
+        if look not in looks:
+            errors.append(f'{name}: no game colours for {look}')
+        errors.extend(f'{name}: missing public/assets/games/{look}/{x}.webp' for x in PARTS if not (ROOT / f'public/assets/games/{look}/{x}.webp').exists())
+
 # ---- separation: a business may use its own folder, the shared kit and neutral helpers only
 OWN = {'influencer', 'grocery', 'solar', 'medical', 'home'}
 DATA = {'influencerData': 'influencer', 'groceryData': 'grocery', 'solarData': 'solar', 'medicalStoreData': 'medical', 'storeData': 'jewellery'}

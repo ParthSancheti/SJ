@@ -37,13 +37,22 @@ npm run validate   # checks all five data files and that no shop uses another's 
 **Adding a sixth shop.** Add it to `src/shared/verticals.js`, give it a data file and a folder using `VerticalShell`, then add its page to `scripts/pages.mjs`.
 
 ## Themes and views
-Every shop has six themes and two views in its menu. To link to a theme, add `?theme=`:
+Every shop has six themes and two views in its menu. On phones, each shop's main sections sit in one bar, with its main action as the button beside it (`src/shared/dock`). To link to a theme, add `?theme=`:
 - Medical: `clinic`, `hospital`, `family`, `sand`, `night`, `special`
 - Influencer: `tunnel`, `label`, `bike`, `diwali`, `kurta`, `monsoon`
 - Grocery: `methi`, `haldi`, `mirchi`, `vangi`, `raddi`, `ratri`
 - Solar: `subah`, `dupar`, `sandhya`, `raat`, `pavsala`, `gacchi` (each opens the house at that hour)
 
+## Gift games
+Four ways to open one gift, in every shop and every Jewellery theme: **Lucky Box** (hold or tap), **Spin Wheel** (flick it), **Jackpot** (pull the lever) and **Scratch Card**.
+- Code: `src/shared/games`. Colours per shop: `looks.json`. Pictures: `public/assets/games/<look>`.
+- Prizes, odds and wording: `openingRewards` in each data file. `art` is the prize picture, `sign` is the word the Jackpot letters settle on (11 characters at most).
+- One gift per phone: whichever game is played, the same gift and code come up. The three matching pictures on the Jackpot always show the real prize.
+- The prize is picked in the browser until `VITE_REWARD_ENDPOINT` is set. While codes are previews, the reveal shows a "Demo: naya gift" link that clears the saved gift. It disappears once the server issues codes.
+- The first game a visitor sees: `drawTemplates.selected` for Jewellery, `openingRewards.defaultGame` for the others.
+
 ## Before launch
+- **Gifts:** each shop must confirm its prizes and odds. Ashish's four gifts are samples written for this template.
 - **All shops:** real WhatsApp and phone numbers, hours, licence numbers and share URLs. The validators list what is still a placeholder.
 - **Influencer:** the follower and view counts were read on 22 Dec 2026. Update them in `influencerData.json`. Get Ashish's OK on the booking steps and the shops shown.
 - **Solar:** `subsidy.status` is `paused` because new PM Surya Ghar applications were on hold when this was written. Change it when they reopen. Tariff slabs are MSEDCL 2026-27.

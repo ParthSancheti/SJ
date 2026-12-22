@@ -577,6 +577,7 @@
     "games": [
       "box",
       "wheel",
+      "slot",
       "scratch"
     ],
     "defaultGame": "box",
@@ -588,7 +589,9 @@
         "small": "BP + sugar check",
         "icon": "pulse",
         "title": "Free BP & sugar check",
-        "detail": "Any day till 31 Dec, at the counter. No purchase needed."
+        "detail": "Any day till 31 Dec, at the counter. No purchase needed.",
+        "art": "/assets/medical/cut/p-bp-monitor.webp",
+        "sign": "FREE CHECK"
       },
       {
         "id": "free-delivery",
@@ -597,7 +600,9 @@
         "small": "Delivery, 1 month",
         "icon": "truck",
         "title": "Free home delivery for a month",
-        "detail": "Any order within 3 km, till 15 January."
+        "detail": "Any order within 3 km, till 15 January.",
+        "art": "/assets/games/p/parcel.webp",
+        "sign": "DELIVERY"
       },
       {
         "id": "device-100",
@@ -606,7 +611,9 @@
         "small": "Off a device",
         "icon": "thermo",
         "title": "₹100 off a home health device",
-        "detail": "BP monitor, glucometer, oximeter, nebuliser or thermometer."
+        "detail": "BP monitor, glucometer, oximeter, nebuliser or thermometer.",
+        "art": "/assets/medical/cut/p-oximeter.webp",
+        "sign": "₹100 OFF"
       },
       {
         "id": "gluco-check",
@@ -615,7 +622,9 @@
         "small": "Meter accuracy check",
         "icon": "check",
         "title": "Free glucometer accuracy check",
-        "detail": "Bring your meter; we compare it with a control solution reading."
+        "detail": "Bring your meter; we compare it with a control solution reading.",
+        "art": "/assets/medical/cut/p-glucometer.webp",
+        "sign": "METER CHECK"
       }
     ],
     "wheel": [

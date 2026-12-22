@@ -9,6 +9,8 @@ import baseCss from './base.css?inline';
 import medicalCss from './medical.css?inline';
 import mobileCss from './mobile.css?inline';
 import modernCss from './modern.css?inline';
+import gamesCss from '../shared/games/games.css?inline';
+import dockCss from '../shared/dock/dock.css?inline';
 import '@fontsource-variable/figtree';
 import { MedProvider, useMed } from './MedContext.jsx';
 import { Footer, Header, MenuSheet, QuickView, SavedDrawer, ShareModal, Tabs } from './chrome.jsx';
@@ -98,7 +100,7 @@ function Shell() {
   );
 }
 
-const SHEETS = [baseCss, scratchCss, medicalCss, mobileCss, modernCss];
+const SHEETS = [baseCss, scratchCss, medicalCss, mobileCss, modernCss, gamesCss, dockCss];
 
 export default function MedicalApp() {
   useScopedStyles('medical', SHEETS);

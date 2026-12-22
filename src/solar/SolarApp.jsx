@@ -38,11 +38,15 @@ function paintDust(g, w, h) {
 }
 const Cloth = () => <svg viewBox="0 0 56 56"><path d="M8 14c8-6 14 4 20-1s14-5 20 2c4 8-2 12 0 20-4 9-13 4-20 8-8 3-14 1-19-5 3-9-3-15-1-24z" fill="#ffb01f" stroke="#a86a00" strokeWidth="1.500" /><path d="M16 20c6 3 10-2 16 1M18 32c6-2 12 3 19-1" fill="none" stroke="#a86a00" strokeWidth="1.500" /></svg>;
 
+const FLAKES = ['#e2cca6', '#b99c6c', '#d8c39a'];
+const CLOTH = <Cloth />;
+
 const savedItems = [
   ...store.activeOffers.map((o) => ({ id: o.id, title: o.title, sub: o.summary })),
   ...store.catalogue.map((p) => ({ id: p.sku, title: p.name, sub: p.spec })),
 ];
-const gift = <RewardBand cta="Panel saaf karo" art={<img className="s-dusty" src="/assets/solar/wash-768.webp" alt="" width="768" height="512" loading="lazy" />} />;
+const GAME_LABELS = { scratch: { label: 'Panel saaf karo', line: 'Dhool pocho, gift dekho' } };
+const gift = <RewardBand labels={GAME_LABELS} />;
 
 const LINKS = [['calculator', 'Planner'], ['subsidy', 'Subsidy'], ['offers', 'Services'], ['catalogue', 'Parts'], ['year', 'Saal bhar'], ['visit', 'Milo']];
 const TABS = [
@@ -69,7 +73,7 @@ export default function SolarApp() {
           <Footer links={[['calculator', 'Bill planner'], ['subsidy', 'Subsidy status'], ['offers', 'Services'], ['catalogue', 'Parts'], ['faqs', 'Questions'], ['visit', 'Visit']]} ledger={[['MNRE', store.license.empanel], ['Licence', store.license.electrical], ['GSTIN', store.license.gstin]]} note="Sample company for the Retobiz solar template. Savings are estimates." />
           <TabBar items={TABS} />
           <SavedDrawer items={savedItems} empty="Tap the heart on a service or part to keep it here, then ask us about all of them at once." />
-          <RewardDialog paintFoil={paintDust} coin={<Cloth />} flakes={['#e2cca6', '#b99c6c', '#d8c39a']} hint="Dhool pocho" />
+          <RewardDialog paintFoil={paintDust} coin={CLOTH} labels={GAME_LABELS} flakes={FLAKES} hint="Dhool pocho" />
         </>
       )}
     />

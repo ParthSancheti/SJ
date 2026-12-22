@@ -29,7 +29,7 @@
 .s-hero { --h-ink: #07251c; --h-soft: #17402f; position: relative; isolation: isolate; overflow: clip; color: var(--h-ink); background: linear-gradient(var(--sky-a), var(--sky-b) 78%); }
 .s-hero.is-night { --h-ink: #ffffff; --h-soft: #eef1ff; }
 .s-hero h1, .s-hero p { transition: color 0.4s; }
-.k-app:has(.s-hero.is-night.is-seen) :is(.k-float__bar, .k-tabs) { --glass: rgba(18, 26, 66, 0.62); --glass-edge: rgba(255, 255, 255, 0.16); --ink: #fff; --muted: #c6d0fb; color: #fff; }
+.k-app:has(.s-hero.is-night.is-seen) .k-float__bar { --glass: rgba(18, 26, 66, 0.62); --glass-edge: rgba(255, 255, 255, 0.16); --ink: #fff; --muted: #c6d0fb; color: #fff; }
 .s-orb { position: absolute; z-index: -1; left: var(--sx); top: var(--sy); width: clamp(84px, 12vw, 170px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fffbe6, #ffd55e 58%, #ffb21f); box-shadow: 0 0 60px 24px rgba(255, 224, 140, 0.55), 0 0 200px 90px rgba(255, 226, 160, 0.4); opacity: calc(1 - var(--night)); }
 .s-stars { position: absolute; inset: 0; z-index: -1; width: 100%; height: 62%; opacity: var(--night); fill: #fff; }
 .s-hero__in { width: min(100% - 32px, 1320px); margin-inline: auto; padding: calc(80px + env(safe-area-inset-top)) 0 24px; display: grid; }
@@ -209,8 +209,7 @@
 @media (min-width: 900px) { .s-path { grid-template-columns: repeat(6, 1fr); gap: 20px; } .s-path li { grid-template-columns: 1fr; padding: 0; align-content: start; } .s-path li:not(:last-child)::before { left: 56px; right: -20px; top: 26px; bottom: auto; width: auto; height: 4px; } .s-path div { align-self: start; } }
 .s-faq { display: grid; gap: 22px; } .s-faq > div { display: grid; gap: 8px; } .s-faq details { border-radius: 26px; background: var(--surface); padding: 6px 20px; } .s-faq details[open] { background: var(--sky); color: var(--sky-ink); } .s-faq summary { min-height: 58px; font: 600 18px/1.25 var(--disp); } .s-faq details p { padding: 0 0 18px; }
 @media (min-width: 900px) { .s-faq { grid-template-columns: 0.7fr 1fr; gap: 64px; } .s-faq details { padding: 10px 28px; border-radius: 30px; } .s-faq summary { font-size: 21px; } }
-.v-solar .k-gift { padding: 12px 12px 26px; border-radius: 40px; background: var(--peach); color: var(--peach-ink); } .v-solar .k-gift .k-h2 { color: inherit; } .v-solar .k-gift > div { padding: 0 12px; } .s-dusty { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 0 50%; border-radius: 30px; }
-@media (min-width: 768px) { .v-solar .k-gift { grid-template-columns: 1fr 1fr; padding: 16px; border-radius: 48px; } .s-dusty { height: 100%; aspect-ratio: 16 / 10; } }
+.v-solar { --gift-bg: #8fcbfb; --gift-ink: #0c2140; --gift-tile: rgba(255, 255, 255, 0.5); --gift-tile-ink: #0c2140; } .v-solar:is([data-theme-id='raat'], [data-theme-id='gacchi']) { --gift-bg: #22397e; --gift-ink: #fff; --gift-tile: rgba(255, 255, 255, 0.13); --gift-tile-ink: #fff; }
 .v-solar .k-band { min-height: 92px; border-radius: 30px; background: var(--surface); color: var(--ink); }
 
 /* ------------------------------------------------------------------ visit, after dark */

@@ -96,10 +96,7 @@
 /* ------------------------------------------------------------------ trust · gift · visit */
 .g-trust { display: grid; gap: 10px; } .g-trust li { padding: 22px; border-radius: 32px; background: var(--c-dairy); color: var(--tile-ink); } .g-trust li:nth-child(2) { background: var(--c-grains); } .g-trust li:nth-child(3) { background: var(--c-fresh); } .g-trust li:nth-child(4) { background: var(--c-masala); } .g-trust h3 { margin: 22px 0 6px; font: 800 25px/1.02 var(--disp); letter-spacing: -0.03em; }
 @media (min-width: 900px) { .g-trust { grid-template-columns: repeat(4, 1fr); gap: 16px; } .g-trust li { padding: 28px; border-radius: 40px; min-height: 300px; display: flex; flex-direction: column; } .g-trust h3 { margin-top: auto; font-size: 30px; } }
-.v-grocery .k-gift { padding: 0 20px 26px; border-radius: 40px; background: var(--accent); color: var(--accent-ink); } .v-grocery .k-gift .k-h2 { color: inherit; } .v-grocery .k-gift .k-btn { background: var(--accent-ink); color: var(--accent); }
-.g-packet { position: relative; display: block; width: 210px; height: 190px; margin: 26px auto 4px; border-radius: 22px; background: linear-gradient(115deg, #e0ba85, #c79a62 60%, #b38550); box-shadow: 0 30px 40px -24px rgba(60, 10, 0, 0.8); rotate: -7deg; } .g-packet::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(#fff7e6, #fff7e6) 50% 0 / 9px 100% no-repeat, linear-gradient(#fff7e6, #fff7e6) 0 50% / 100% 9px no-repeat; } .g-packet i, .g-packet b { position: absolute; left: 50%; top: 50%; width: 52px; height: 32px; border: 8px solid #fff7e6; border-radius: 50%; } .g-packet i { translate: -100% -84%; rotate: 22deg; } .g-packet b { translate: 0 -84%; rotate: -22deg; }
-@media (min-width: 768px) { .v-grocery .k-gift { padding: 44px 56px; border-radius: 56px; } .g-packet { width: 260px; height: 230px; margin: 0; } }
-.v-grocery .k-band { min-height: 92px; border-radius: 30px; background: var(--surface); color: var(--ink); }
+.v-grocery { --gift-bg: var(--hero); --gift-ink: var(--hero-ink, var(--ink)); --gift-tile: rgba(255, 255, 255, 0.5); --gift-tile-ink: var(--hero-ink, var(--ink)); } .v-grocery[data-theme-id='ratri'] { --gift-tile: rgba(255, 255, 255, 0.12); }
 .g-visit { position: relative; } .g-visit > img { width: 100%; height: auto; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 40px; } .g-visit__card { position: relative; display: grid; gap: 14px; margin: -56px 10px 0; padding: 24px 20px; border-radius: 34px; background: var(--surface); } .g-visit .k-h2 { font-size: clamp(33px, 8.6vw, 54px); }
 @media (min-width: 900px) { .g-visit > img { aspect-ratio: auto; height: 700px; border-radius: 56px; } .g-visit__card { position: absolute; right: 24px; bottom: 24px; width: 500px; margin: 0; padding: 36px; border-radius: 40px; } }
 
@@ -113,4 +110,3 @@
 .v-grocery .k-detail { padding-top: 82px; } .v-grocery .k-detail__media img { border-radius: 40px; } @media (min-width: 900px) { .v-grocery .k-detail { padding-top: 104px; } }
 
 .v-grocery :is(.g-find, .g-note) input:focus-visible { outline: none; }
-.v-grocery .k-tab--main .k-tab__icon b { background: var(--ink); color: var(--bg); }
