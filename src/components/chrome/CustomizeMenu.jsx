@@ -1,7 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext.jsx';
+import Icon from '../ui/Icon.jsx';
+import { GAMES } from '../../opening/giftState.jsx';
+import { art } from '../../shared/games/meta.js';
 import { haptic } from '../../lib/haptics.js';
+import { VERTICALS } from '../../shared/verticals.js';
+import { prefetchVertical, useSwitchVertical } from '../../shared/useSwitchVertical.js';
 
 /**
  * Compact 3-dot customize drawer in the top header holding layout mode,
@@ -25,7 +29,7 @@ export default function CustomizeMenu() {
     setDrawTemplate,
   } = useApp();
   const [open, setOpen] = useState(false);
-  const navigate = useNavigate();
+  const switchTo = useSwitchVertical();
   const wrapRef = useRef(null);
   const menuId = useId();
 
@@ -65,22 +69,25 @@ export default function CustomizeMenu() {
         <div id={menuId} className="customize-menu__pop" role="region" aria-label="Customize website options">
           <div className="customize-menu__group">
             <p className="customize-menu__heading">Business</p>
-            <div className="customize-menu__row" role="group" aria-label="Choose business">
-              <button type="button" className="customize-menu__pill is-on" aria-pressed="true">
-                Jewellery
-              </button>
-              <button
-                type="button"
-                className="customize-menu__pill"
-                aria-pressed="false"
-                onClick={() => {
-                  haptic('light');
-                  setOpen(false);
-                  navigate('/medical');
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                }}
-              >
-                Medical
+            <div className="customize-menu__biz" role="group" aria-label="Choose business">
+              {VERTICALS.map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  className={v.id === 'jewellery' ? 'is-on' : ''}
+                  aria-pressed={v.id === 'jewellery'}
+                  onPointerEnter={() => prefetchVertical(v.id)}
+                  onClick={() => {
+                    haptic('light');
+                    setOpen(false);
+                    if (v.id !== 'jewellery') switchTo(v.id);
+                  }}
+                >
+                  <img src={v.thumb} alt="" width="72" height="62" loading="lazy" />{v.name}
+                </button>
+              ))}
+              <button type="button" onClick={() => { haptic('light'); setOpen(false); switchTo(null); }}>
+                <span className="customize-menu__home"><Icon name="store" size={26} /></span>Home
               </button>
             </div>
           </div>
@@ -179,21 +186,16 @@ export default function CustomizeMenu() {
           ) : null}
 
           {store.drawTemplates ? (
-            <label className="customize-menu__group customize-menu__draw">
-              <span className="customize-menu__heading">Active gift game (1 of 3)</span>
-              <select
-                aria-label="Active gift game"
-                value={drawTemplate}
-                onChange={(event) => {
-                  haptic('light');
-                  setDrawTemplate(event.target.value);
-                }}
-              >
-                <option value="box">Lucky Box (3D)</option>
-                <option value="wheel">Spin Wheel</option>
-                <option value="scratch">Scratch Card</option>
-              </select>
-            </label>
+            <div className="customize-menu__group customize-menu__draw">
+              <p className="customize-menu__heading">Gift game</p>
+              <div className="customize-menu__games" role="radiogroup" aria-label="Gift game">
+                {GAMES.filter((g) => store.drawTemplates.options.includes(g.id)).map((g) => (
+                  <button key={g.id} type="button" role="radio" aria-checked={drawTemplate === g.id} className={drawTemplate === g.id ? 'is-on' : ''} onClick={() => { haptic('light'); setDrawTemplate(g.id); }}>
+                    <img src={art(theme, `t-${g.id}`)} alt="" width="56" height="56" /><span>{g.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           ) : null}
         </div>
       ) : null}

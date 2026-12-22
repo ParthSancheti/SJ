@@ -1,21 +1,20 @@
-import ScratchSurface from '../components/ui/ScratchSurface.jsx';
-import { sfx, buzz } from '../lib/sfx.js';
-import '../styles/scratch.css';
-
 /**
  * Jewellery 24K-foil scratch card on the shared ScratchSurface engine.
  * Brushed gold foil with SJ monogram, gold-coin cursor, gold flakes, foil "singing" while scratching,
  * dissolve-from-finger reveal. Sounds come from the jewellery sound kit (mutable in the studio).
  */
 
-function paintGoldFoil(g, w, h) {
+/** Metal of each theme's foil, dark to light and back. */
+const METAL = {
+  gold: ['#A9772F', '#F3DFA9', '#D4A85A', '#F8E7BC', '#B98A3E', '#E9CB86'],
+  gulabi: ['#A9635C', '#F6D3CB', '#D79A90', '#FBE3DD', '#B8756C', '#E9BBB2'],
+  chandi: ['#7F8AA3', '#EEF2FA', '#B4BED3', '#FFFFFF', '#8E99B3', '#D5DCEA'],
+};
+
+export function paintGoldFoil(g, w, h, theme) {
   const lg = g.createLinearGradient(0, 0, w, h);
-  lg.addColorStop(0, '#A9772F');
-  lg.addColorStop(0.22, '#F3DFA9');
-  lg.addColorStop(0.42, '#D4A85A');
-  lg.addColorStop(0.62, '#F8E7BC');
-  lg.addColorStop(0.82, '#B98A3E');
-  lg.addColorStop(1, '#E9CB86');
+  const m = METAL[theme] ?? METAL.gold;
+  [0, 0.22, 0.42, 0.62, 0.82, 1].forEach((at, i) => lg.addColorStop(at, m[i]));
   g.fillStyle = lg;
   g.fillRect(0, 0, w, h);
   // brushed lines
@@ -65,46 +64,19 @@ function paintGoldFoil(g, w, h) {
   g.strokeRect(1, 1, w - 2, h - 2);
 }
 
-export function GoldCoin() {
+export function GoldCoin({ silver = false }) {
   return (
     <svg viewBox="0 0 56 56">
       <defs>
         <radialGradient id="gc" cx="35%" cy="30%" r="75%">
           <stop offset="0" stopColor="#FFF6D6" />
-          <stop offset="0.45" stopColor="#E7C27C" />
-          <stop offset="1" stopColor="#8A5A1F" />
+          <stop offset="0.45" stopColor={silver ? '#C9D2E4' : '#E7C27C'} />
+          <stop offset="1" stopColor={silver ? '#6C7893' : '#8A5A1F'} />
         </radialGradient>
       </defs>
-      <circle cx="28" cy="28" r="25" fill="url(#gc)" stroke="#7A4A16" strokeWidth="1.5" />
+      <circle cx="28" cy="28" r="25" fill="url(#gc)" stroke={silver ? '#56617B' : '#7A4A16'} strokeWidth="1.5" />
       <circle cx="28" cy="28" r="19" fill="none" stroke="#FFF3CF" strokeOpacity="0.7" strokeWidth="1.2" strokeDasharray="2 3" />
       <text x="28" y="33" textAnchor="middle" fontSize="15" fontWeight="700" fill="#5A3510" fontFamily="Georgia, serif">SJ</text>
     </svg>
-  );
-}
-
-export default function ScratchCard({ children, onStart, onReveal, threshold = 0.48, disabled = false }) {
-  return (
-    <ScratchSurface
-      className="scr--gold"
-      paintFoil={paintGoldFoil}
-      threshold={threshold}
-      coin={<GoldCoin />}
-      hint="Sikke se ghisiye"
-      revealLabel="Ek tap mein kholiye"
-      flakeColors={['#F3DFA9', '#D4A85A', '#FFF6DC', '#B98A3E', '#E9CB86']}
-      disabled={disabled}
-      onStart={() => {
-        sfx.unlock();
-        onStart?.();
-      }}
-      onStroke={(speed) => sfx.scratch(speed)}
-      onReveal={() => {
-        sfx.shimmer(1);
-        buzz([14, 30, 18]);
-        onReveal?.();
-      }}
-    >
-      {children}
-    </ScratchSurface>
   );
 }

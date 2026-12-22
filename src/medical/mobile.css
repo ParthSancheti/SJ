@@ -1,0 +1,65 @@
+/* =====================================================================
+   MEDICAL · phone polish. Loaded last, max-width: 767px only.
+   (medical.css no longer zeroes text margins on phones, see its "base" block, so the
+   spacing written for each element finally applies.)
+   ===================================================================== */
+@media (max-width: 767px) {
+  /* announcement: one compact row instead of three lines */
+  .m-announce p { flex-wrap: nowrap; justify-content: space-between; min-height: 48px; padding: 5px 0; text-align: left; font-size: 14px; line-height: 1.3; }
+  .m-announce p > span { min-width: 0; text-wrap: pretty; }
+  .m-announce button { flex: none; min-height: 38px; font-size: 14px; }
+
+  .m-header__row { min-height: 60px; }
+  .m-brand__sub { font-size: 13px; }
+  .m-dock__btn, .m-dock__switch { min-height: 44px; font-size: 14.5px; }
+  .m-dock__btn { padding: 0 14px; }
+  .m-dock__switch { padding-right: 10px; }
+
+  /* hero */
+  .m-hero__eyebrow { margin-bottom: 12px; }
+  .m-hero__sub { font-size: 17px; line-height: 1.45; margin-top: 10px; }
+  .m-hero__cta { margin-top: 18px; }
+  .m-hero__mr { font-size: 16px; line-height: 1.4; margin-top: 16px; color: var(--m-ink); }
+  .m-hero--special .m-hero__mr { color: #fff; }
+  .m-hero__privacy { font-size: 14px; align-items: flex-start; margin-top: 6px; }
+  .m-hero__privacy .m-icon { flex: none; margin-top: 3px; }
+  .m-hero__side { margin-top: 18px; }
+  .m-hero__float { overflow: hidden; }
+  .m-hero__float img { min-width: 0; min-height: 0; }
+  .m-hero__float--b { width: 84px; height: 64px; border-radius: 20px; padding: 8px; }
+  .m-slip__map { min-height: 44px; }
+  .m-slip__facts div { font-size: 15px; }
+
+  /* quick actions read as words, not captions */
+  .m-qa__txt strong { font-size: 14px; }
+  .m-section { padding: 38px 0; }
+  .m-section--tight { padding: 20px 0; }
+  .m-kicker { font-size: 13px; letter-spacing: 0.05em; margin-bottom: 6px; }
+
+  /* offers: save and share move onto the photo, so the buttons keep one tidy row */
+  .m-offer__icons { position: absolute; top: 16px; right: 16px; gap: 6px; }
+  .m-offer__icons .m-iconbtn { width: 44px; height: 44px; background: rgba(255, 255, 255, 0.94); color: #10201e; border-color: transparent; box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.35); }
+  .m-offer__icons .m-iconbtn.is-liked { color: #b0441c; }
+  .m-offer__actions .m-btn--ghost { padding-inline: 10px; }
+  .m-offer__sum { font-size: 16px; line-height: 1.45; }
+  .m-badge small { font-size: 12px; letter-spacing: 0.03em; }
+  .m-disclaimer { font-size: 14px; line-height: 1.45; margin-top: 16px; }
+
+  /* swipe rows start on the page margin and show the next card */
+  .m-app .m-reels[role='list'], .m-app .m-tips[role='list'] { padding-inline: 14px; scroll-padding-inline: 14px; }
+  .m-chips { margin-inline: -14px; padding-inline: 14px; scroll-padding-inline: 14px; }
+  .m-chip-btn { min-height: 44px; font-size: 15px; }
+  .m-reel__tag, .m-tag { font-size: 12.5px; }
+  .m-heart { width: 44px; height: 44px; }
+  .m-product__spec { font-size: 14px; }
+  .m-dome__name { font-size: 14.5px; }
+
+  .m-ledger { font-size: 15px; }
+  .m-emergency { margin-top: 14px; }
+  .m-socials { margin-top: 14px; }
+
+  /* the page ends on the footer, with room for the sticky bar inside it */
+  .m-app { padding-bottom: 0; }
+  .m-footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .m-footer__links { display: grid; grid-template-columns: 1fr 1fr; }
+}

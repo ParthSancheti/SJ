@@ -1677,6 +1677,7 @@
     "options": [
       "box",
       "wheel",
+      "slot",
       "scratch"
     ],
     "partner": "Krishna Diamond",
@@ -1706,7 +1707,9 @@
         "small": "Making off",
         "icon": "diamond",
         "title": "Diamond making charges par 20% off",
-        "detail": "Showroom ki kisi bhi diamond jewellery ki making charges par. 12–31 December."
+        "detail": "Showroom ki kisi bhi diamond jewellery ki making charges par. 12–31 December.",
+        "art": "/assets/cutouts/loose-diamond-400.webp",
+        "sign": "20% OFF"
       },
       {
         "id": "silver-coin",
@@ -1716,7 +1719,9 @@
         "icon": "coin",
         "placeholder": true,
         "title": "Chandi ka sikka, opening gift",
-        "detail": "₹25,000 ya usse zyada ki kharidi par ek chandi ka sikka, hamari taraf se."
+        "detail": "₹25,000 ya usse zyada ki kharidi par ek chandi ka sikka, hamari taraf se.",
+        "art": "/assets/games/p/coin.webp",
+        "sign": "CHANDI"
       },
       {
         "id": "gold-check",
@@ -1725,7 +1730,9 @@
         "small": "Purity check",
         "icon": "scale",
         "title": "Purane sone ki free karatmeter jaanch",
-        "detail": "Aapke saamne purity test. Exchange value saaf-saaf, bina kisi charge ke."
+        "detail": "Aapke saamne purity test. Exchange value saaf-saaf, bina kisi charge ke.",
+        "art": "/assets/games/p/bars.webp",
+        "sign": "FREE JAANCH"
       },
       {
         "id": "lucky-draw",
@@ -1734,7 +1741,9 @@
         "small": "Grand draw",
         "icon": "gift",
         "title": "Krishna Diamond Grand Lucky Draw",
-        "detail": "₹25,000+ diamond kharidi par lucky coupon. Grand gift ₹90,000–1,00,000 ka."
+        "detail": "₹25,000+ diamond kharidi par lucky coupon. Grand gift ₹90,000–1,00,000 ka.",
+        "art": "/assets/cutouts/SJ-GLD-002-400.webp",
+        "sign": "1 LAKH DRAW"
       }
     ],
     "wheel": [

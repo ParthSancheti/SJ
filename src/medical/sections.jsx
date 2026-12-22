@@ -1,69 +1,99 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import MIcon from './icons.jsx';
 import { useMed } from './MedContext.jsx';
 import { StatusPill } from './chrome.jsx';
 import { daysUntil, fmtTime, medWa, offerPath, offerWa, productWa, todayKey } from './lib.js';
 import { track } from '../lib/api.js';
+import { waLink } from '../lib/whatsapp.js';
+import { fill } from '../lib/format.js';
+
+/** Product shots have clean cut-outs next to the originals. */
+export const cutout = (src) => src?.replace('/medical/p-', '/medical/cut/p-');
 
 /* ------------------------------------------------------------ hero */
 
 export function Hero() {
-  const { store, mode, theme } = useMed();
+  const { store, mode, theme, goToSection } = useMed();
   const h = store.hero;
   const c = store.campaign;
   const t = store.tenantMeta;
-  const camp = mode === 'spotlight';
   const d = daysUntil(c.startsAt);
-  const dEnd = daysUntil(c.endsAt);
-  const campChip = d > 0 ? `Starts in ${d} day${d === 1 ? '' : 's'}` : dEnd >= 0 ? 'On now' : null;
+  const over = new Date(c.endsAt).getTime() < Date.now();
+  // the campaign headline runs until its last day, then the store's own line returns by itself
+  const camp = mode === 'spotlight' && !over;
+  const chip = d > 0 ? `${d} din mein shuru` : 'Abhi chal raha hai';
 
   return (
-    <section className={`m-hero ${camp ? 'm-hero--camp' : ''} ${theme === 'special' ? 'm-hero--special' : ''}`} id="top" aria-labelledby="m-hero-title">
-      <div className="m-wrap m-hero__grid">
-        <div className="m-hero__copy">
-          <p className="m-hero__eyebrow">
-            <span className="m-pill m-pill--soft">{camp ? c.kicker : h.kicker}</span>
-            {camp && campChip ? <span className="m-pill m-pill--accent">{campChip}</span> : null}
-          </p>
-          <h1 id="m-hero-title" className="m-hero__title">{camp ? c.title : h.title}</h1>
-          <p className="m-hero__sub">{camp ? c.sub : h.sub}</p>
-
-          <div className="m-hero__cta">
-            <a className="m-btn m-btn--wa m-btn--lg" href={medWa(store, 'prescription')} target="_blank" rel="noopener noreferrer" onClick={() => track('med_wa', { from: 'hero', kind: 'prescription' })}>
-              <MIcon name="whatsapp" size={22} /> WhatsApp par parchi bhejein
-            </a>
-            <a className="m-btn m-btn--soft m-btn--lg" href={t.phoneHref} onClick={() => track('med_call', { from: 'hero' })}>
-              <MIcon name="phone" size={20} /> Call store
-            </a>
-          </div>
-          <p className="m-hero__mr" lang="mr">{h.marathi}</p>
-          <p className="m-hero__privacy"><MIcon name="lock" size={15} /> Only our registered pharmacist sees your prescription.</p>
+    <section className={`mh ${theme === 'special' ? 'mh--special' : ''}`} id="top" tabIndex={-1} aria-labelledby="m-hero-title">
+      <div className="mh__in">
+        <div className="mh__copy">
+          {camp ? <button type="button" className="mh__chip" onClick={() => goToSection('offers')}><i aria-hidden="true" />{c.kicker}, {chip}</button> : null}
+          <h1 id="m-hero-title">{camp ? c.title : 'Parchi bhejo. Dawa ready.'}</h1>
+          <p>{camp ? c.sub : h.sub}</p>
+          <p className="mh__mr" lang="mr">{h.marathi}</p>
         </div>
-
-        <div className="m-hero__side">
-          <figure className="m-hero__media">
-            <picture>
-              <source media="(max-width: 767px)" srcSet={h.image.mobile} />
-              <img src={h.image.wide} srcSet={`${h.image.tablet} 1024w, ${h.image.wide} 1600w`} sizes="(min-width: 900px) 50vw, 100vw" alt={h.image.alt} fetchpriority="high" decoding="async" />
-            </picture>
-            <span className="m-hero__float m-hero__float--a" aria-hidden="true"><img src="/assets/medical/p-bp-monitor.webp" alt="" /></span>
-            <span className="m-hero__float m-hero__float--b" aria-hidden="true"><img src="/assets/medical/p-pillbox.webp" alt="" /></span>
-            <span className="m-hero__badge" aria-hidden="true"><MIcon name="truck" size={18} /> Free delivery · 3 km</span>
-          </figure>
-          <div className="m-slip" aria-label="Store status">
-            <div className="m-slip__head">
-              <StatusPill />
-              <a className="m-slip__map" href={t.address.mapsUrl} target="_blank" rel="noopener noreferrer"><MIcon name="map" size={16} /> Directions</a>
-            </div>
-            <dl className="m-slip__facts">
-              <div><dt><MIcon name="clock" size={16} /></dt><dd>{store.hours.summary}</dd></div>
-              <div><dt><MIcon name="pin" size={16} /></dt><dd>{t.address.landmark}, {t.address.city.split(',')[0]}</dd></div>
-            </dl>
-          </div>
+        <div className="mh__store">
+          <img src="/assets/home/medical.webp" srcSet="/assets/home/medical-560.webp 560w, /assets/home/medical.webp 1024w" sizes="(min-width: 900px) 640px, 92vw" width="1024" height="865" alt="3D model of the Aarogya store with its glass front, counter, ramp and delivery scooter" fetchpriority="high" />
+          <p className="mh__tag mh__tag--open"><StatusPill /></p>
+          <a className="mh__tag mh__tag--map" href={t.address.mapsUrl} target="_blank" rel="noopener noreferrer"><MIcon name="pin" size={20} />{t.address.landmark}</a>
+          <p className="mh__tag mh__tag--del"><MIcon name="truck" size={20} />3 km tak free delivery</p>
         </div>
+        <ParchiBuilder />
       </div>
     </section>
+  );
+}
+
+const HOW = [['pickup', 'Dukan se lunga', 'store'], ['delivery', 'Ghar bhejo', 'truck']];
+const WHEN = ['Jaldi se jaldi', 'Aaj shaam', 'Kal subah'];
+const COURSE = ['Poora course', '7 din', '15 din', '1 mahina'];
+
+const Pills = ({ label, value, onPick, items }) => (
+  <fieldset className="pb__set"><legend>{label}</legend><div>{items.map((x) => { const [id, n, icon] = Array.isArray(x) ? x : [x, x]; return <button key={id} type="button" className={value === id ? 'is-on' : ''} aria-pressed={value === id} onClick={() => onPick(id)}>{icon ? <MIcon name={icon} size={19} /> : null}{n}</button>; })}</div></fieldset>
+);
+
+/**
+ * Photo, a few taps, then WhatsApp. Where the phone can share files the photo goes along with the
+ * message; elsewhere WhatsApp opens with the text and the photo is attached there. Nothing is uploaded here.
+ */
+export function ParchiBuilder() {
+  const { store } = useMed();
+  const [photo, setPhoto] = useState(null);
+  const [how, setHow] = useState('pickup');
+  const [when, setWhen] = useState(WHEN[0]);
+  const [course, setCourse] = useState(COURSE[0]);
+  const [hint, setHint] = useState('');
+  const file = useRef(null);
+  useEffect(() => () => photo && URL.revokeObjectURL(photo.url), [photo]);
+  const pick = (f) => { if (f?.type.startsWith('image/')) { setPhoto({ file: f, url: URL.createObjectURL(f) }); setHint(''); } };
+  const text = `${fill(store.whatsappTemplates.prescription, { brandName: store.tenantMeta.brandName })}${HOW.find((x) => x[0] === how)[1]}\nKab tak: ${when}\nKitni dawa: ${course}`;
+  const href = waLink(store.tenantMeta.whatsappNumber, text);
+  const send = (e) => {
+    track('med_wa', { from: 'parchi-builder', kind: 'prescription', photo: Boolean(photo), how });
+    if (!photo) return;
+    const data = { files: [photo.file], text };
+    if (navigator.canShare?.(data)) {
+      e.preventDefault();
+      navigator.share(data).catch(() => {});
+    } else setHint('WhatsApp mein photo laga dena. Message taiyaar hai.');
+  };
+  return (
+    <div className="pb" id="parchi">
+      <button type="button" className={`pb__drop ${photo ? 'has-photo' : ''}`} onClick={() => file.current.click()} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); pick(e.dataTransfer.files?.[0]); }}>
+        {photo ? <img src={photo.url} alt="Aapki parchi" /> : <span className="pb__cam"><MIcon name="camera" size={34} stroke={1.9} /></span>}
+        <span><strong>{photo ? 'Photo lag gayi' : 'Parchi ki photo lo'}</strong><small>{photo ? 'Badalni ho toh tap karo' : 'Camera ya gallery se'}</small></span>
+      </button>
+      <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ''; }} />
+      <Pills label="Kaise chahiye" value={how} onPick={setHow} items={HOW} />
+      <Pills label="Kab tak" value={when} onPick={setWhen} items={WHEN} />
+      <Pills label="Kitni dawa" value={course} onPick={setCourse} items={COURSE} />
+      <div className="pb__go">
+        <a className="m-btn m-btn--wa m-btn--lg" href={href} target="_blank" rel="noopener noreferrer" onClick={send}><MIcon name="whatsapp" size={22} /> WhatsApp par bhejo</a>
+        <a className="m-btn m-btn--soft m-btn--lg pb__call" href={store.tenantMeta.phoneHref} onClick={() => track('med_call', { from: 'hero' })} aria-label="Call store"><MIcon name="phone" size={22} /></a>
+      </div>
+      <p className="pb__note" role="status">{hint || 'Photo seedha WhatsApp par jaati hai, website par nahi rukti. Sirf registered pharmacist dekhte hain.'}</p>
+    </div>
   );
 }
 
@@ -187,7 +217,7 @@ export function Categories() {
                   requestAnimationFrame(() => document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
                 }}
               >
-                <span className="m-dome__art">{c.image ? <img src={c.image} alt="" loading="lazy" /> : <MIcon name={c.icon} size={34} />}</span>
+                <span className="m-dome__art">{c.image ? <img src={cutout(c.image)} alt="" loading="lazy" /> : <MIcon name={c.icon} size={34} />}</span>
                 <span className="m-dome__name">{c.name}</span>
                 <span className="m-dome__sub">{c.sub}</span>
               </button>
@@ -223,9 +253,9 @@ export function Catalogue({ limit }) {
           {list.map((p, i) => {
             const liked = saved.has(p.sku);
             return (
-              <li key={p.sku} className="m-product" style={{ '--i': i }}>
+              <li key={p.sku} className={`m-product m-tone-${store.categories.find((c) => c.id === p.category)?.tone ?? 'a'}`} style={{ '--i': i }}>
                 <button type="button" className={`m-product__media ${p.image ? '' : 'is-icon'}`} onClick={() => open('quick', { sku: p.sku })} aria-label={`View ${p.name}`}>
-                  {p.image ? <img src={p.image} alt="" loading="lazy" decoding="async" /> : <MIcon name={p.icon} size={44} stroke={1.5} />}
+                  {p.image ? <img src={cutout(p.image)} alt="" loading="lazy" decoding="async" /> : <MIcon name={p.icon} size={44} stroke={1.5} />}
                   {p.tag ? <span className="m-tag">{p.tag}</span> : null}
                 </button>
                 <button type="button" className={`m-heart ${liked ? 'is-liked' : ''}`} aria-pressed={liked} aria-label={liked ? `Remove ${p.name} from saved` : `Save ${p.name}`} onClick={() => toggleSaved(p.sku)}>

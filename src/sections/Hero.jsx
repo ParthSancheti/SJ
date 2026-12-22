@@ -7,6 +7,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { haptic } from '../lib/haptics.js';
 import { resolveCta } from '../lib/cta.js';
 import { buildWhatsAppUrl } from '../lib/whatsapp.js';
+import { GiftTicket } from '../opening/OpeningPage.jsx';
 
 function getSaveData() {
   try {
@@ -159,6 +160,7 @@ export default function Hero() {
             <Cta cta={store.heroCtas.primary} variant="gold" suppressOffers={suppressOffers} />
             <Cta cta={store.heroCtas.secondary} variant="light" suppressOffers={suppressOffers} />
           </div>
+          {isInviteStage ? null : <GiftTicket from="hero" />}
           {((h.video && !videoFailed && (videoReady || saveData) && !reduced) || soundSrc) ? (
             <div className="hero__media-controls">
               {h.video && !videoFailed && (videoReady || saveData) && !reduced ? (

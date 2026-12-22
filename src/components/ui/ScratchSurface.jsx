@@ -371,7 +371,7 @@ export default function ScratchSurface({
           <span>{Math.round(pct * 100)}%</span>
         </span>
         <span className="scr__status" aria-live="polite">
-          {phase === 'revealed' ? 'Revealed!' : phase === 'clearing' ? 'Almost there…' : phase === 'scratching' ? (pct > 0.6 ? 'Thoda aur…' : 'Keep going') : 'Scratch to reveal'}
+          {phase === 'revealed' ? 'Mil gaya!' : phase === 'clearing' ? 'Bas ho gaya…' : phase === 'scratching' ? (pct > 0.6 ? 'Thoda aur…' : 'Ghiste raho') : 'Ungli se ghiso'}
         </span>
         {phase === 'idle' || phase === 'scratching' ? (
           <button type="button" className="scr__reveal" onClick={revealAll} disabled={disabled}>{revealLabel}</button>

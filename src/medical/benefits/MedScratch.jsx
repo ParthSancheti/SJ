@@ -1,8 +1,5 @@
-import ScratchSurface from '../../components/ui/ScratchSurface.jsx';
-import '../../styles/scratch.css';
-
 /** Medical privilege card: matte silver foil with a soft plus pattern, on the shared scratch engine. */
-function paintSilverFoil(g, w, h) {
+export function paintSilverFoil(g, w, h) {
   const lg = g.createLinearGradient(0, 0, w, h);
   lg.addColorStop(0, '#C3CACE');
   lg.addColorStop(0.35, '#E9EDEF');
@@ -32,7 +29,7 @@ function paintSilverFoil(g, w, h) {
   g.textBaseline = 'middle';
   g.fillStyle = '#26343A';
   g.font = `800 ${Math.round(Math.min(w * 0.058, 20))}px ${font}`;
-  g.fillText('Scratch for your benefit', w / 2, py + ph / 2);
+  g.fillText('Ghiso, benefit dekho', w / 2, py + ph / 2);
 }
 
 export function CareCoin() {
@@ -48,26 +45,5 @@ export function CareCoin() {
       <circle cx="28" cy="28" r="25" fill="url(#cc)" stroke="#5D6A70" strokeWidth="1.5" />
       <path d="M24 17h8v7h7v8h-7v7h-8v-7h-7v-8h7z" fill="#1A8A4D" />
     </svg>
-  );
-}
-
-export default function MedScratch({ children, onStart, onReveal, onScratch, threshold = 0.45, disabled }) {
-  return (
-    <ScratchSurface
-      className="scr--med"
-      paintFoil={paintSilverFoil}
-      threshold={threshold}
-      aspect={1.6}
-      coin={<CareCoin />}
-      hint="Coin se scratch kijiye"
-      revealLabel="Show without scratching"
-      flakeColors={['#DDE3E6', '#B7BFC4', '#FFFFFF', '#9AA6AB']}
-      disabled={disabled}
-      onStart={onStart}
-      onStroke={() => onScratch?.()}
-      onReveal={onReveal}
-    >
-      {children}
-    </ScratchSurface>
   );
 }

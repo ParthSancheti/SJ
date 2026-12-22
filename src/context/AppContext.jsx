@@ -24,7 +24,7 @@ export function AppProvider({ children }) {
   const [drawTemplate, setDrawTemplateState] = useState(() => {
     try {
       const saved = window.sessionStorage.getItem(`retobiz:draw-game:${store.tenantMeta.storeCode}`);
-      if (saved === 'box' || saved === 'wheel' || saved === 'scratch') return saved;
+      if ((store.drawTemplates?.options ?? []).includes(saved)) return saved;
     } catch {
       // sessionStorage unavailable
     }
@@ -52,7 +52,7 @@ export function AppProvider({ children }) {
   const allowStagePreview = Boolean(store.modeConfig?.stakeholderPreview);
 
   const setDrawTemplate = useCallback((next) => {
-    if (next === 'box' || next === 'wheel' || next === 'scratch') {
+    if ((store.drawTemplates?.options ?? []).includes(next)) {
       setDrawTemplateState(next);
       try {
         window.sessionStorage.setItem(`retobiz:draw-game:${store.tenantMeta.storeCode}`, next);

@@ -1,9 +1,19 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import './fonts.js';
-import './medical.css';
+import store from '../data/medicalStoreData.json';
+import { useScopedStyles } from '../shared/useScopedStyles.js';
+import { usePageTitle } from '../shared/usePageTitle.js';
+import scratchCss from '../styles/scratch.css?inline';
+import baseCss from './base.css?inline';
+import medicalCss from './medical.css?inline';
+import mobileCss from './mobile.css?inline';
+import modernCss from './modern.css?inline';
+import gamesCss from '../shared/games/games.css?inline';
+import dockCss from '../shared/dock/dock.css?inline';
+import '@fontsource-variable/figtree';
 import { MedProvider, useMed } from './MedContext.jsx';
-import { AnnouncementBar, Footer, Header, MenuSheet, ModeDock, QuickView, SavedDrawer, ShareModal, StickyBar } from './chrome.jsx';
+import { Footer, Header, MenuSheet, QuickView, SavedDrawer, ShareModal, Tabs } from './chrome.jsx';
 import { Catalogue, Categories, CareTips, Editorial, FullStoreBand, Hero, Offers, QuickActions, Reels, Story, Trust, Visit } from './sections.jsx';
 import { BenefitStudio, BenefitsSection } from './benefits/Benefits.jsx';
 import OfferPage from './OfferPage.jsx';
@@ -72,9 +82,7 @@ function Shell() {
   return (
     <div className="m-app" data-med-theme={theme}>
       <a href="#m-main" className="m-skip">Skip to content</a>
-      <AnnouncementBar />
       <Header />
-      <ModeDock />
       <main id="m-main" tabIndex={-1}>
         <Routes>
           <Route path="/medical/offer/:id" element={<OfferPage />} />
@@ -82,7 +90,7 @@ function Shell() {
         </Routes>
       </main>
       <Footer />
-      <StickyBar />
+      <Tabs />
       <MenuSheet />
       <SavedDrawer />
       <ShareModal />
@@ -92,20 +100,19 @@ function Shell() {
   );
 }
 
+const SHEETS = [baseCss, scratchCss, medicalCss, mobileCss, modernCss, gamesCss, dockCss];
+
 export default function MedicalApp() {
+  useScopedStyles('medical', SHEETS);
+  usePageTitle('Aarogya Medical & Wellness, Sinnar: send your parchi on WhatsApp', store.tenantMeta.brandName, store.activeOffers);
   useEffect(() => {
     const html = document.documentElement;
-    const prevTitle = document.title;
     const prevTheme = html.dataset.theme;
-    html.dataset.vertical = 'medical';
     // jewellery theme rules key off html[data-theme]; park it while on /medical
     delete html.dataset.theme;
-    document.title = 'Aarogya Medical & Wellness, Sinnar · Parchi on WhatsApp';
     return () => {
-      html.dataset.vertical = 'jewellery';
       delete html.dataset.medTheme;
       if (prevTheme) html.dataset.theme = prevTheme;
-      document.title = prevTitle;
     };
   }, []);
   return (

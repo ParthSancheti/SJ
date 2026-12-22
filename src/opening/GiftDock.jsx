@@ -14,10 +14,10 @@ import { getGameMeta, useGiftState } from './giftState.jsx';
 export default function GiftDock() {
   const { store, theme, overlay, openDrawTheater, drawTemplate } = useApp();
   const { gift } = useGiftState(drawTemplate);
-  const activeGame = getGameMeta(drawTemplate);
+  const activeGame = getGameMeta(drawTemplate, theme);
   const location = useLocation();
   const [show, setShow] = useState(false);
-  const enabled = theme === 'grand-opening' && store.luckyBoxModule?.enabled && !location.pathname.includes('/offer/');
+  const enabled = store.luckyBoxModule?.enabled && !location.pathname.includes('/offer/');
 
   useEffect(() => {
     if (!enabled) return undefined;
@@ -25,7 +25,10 @@ export default function GiftDock() {
     const check = () => {
       raf = 0;
       const nearEnd = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 220;
-      setShow(window.scrollY > window.innerHeight * 0.65 && !nearEnd);
+      // the vitrine keeps its own controls along the bottom edge
+      const vt = document.querySelector('.vt')?.getBoundingClientRect();
+      const overVitrine = vt && vt.top < window.innerHeight - 90 && vt.bottom > window.innerHeight - 90;
+      setShow(window.scrollY > window.innerHeight * 0.65 && !nearEnd && !overVitrine);
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(check);

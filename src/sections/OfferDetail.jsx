@@ -8,7 +8,6 @@ import { useApp } from '../context/AppContext.jsx';
 import { haptic } from '../lib/haptics.js';
 import { profileHomePath, shareOfferLink } from '../lib/offers.js';
 import { buildWhatsAppUrl } from '../lib/whatsapp.js';
-import './offer-detail.css';
 
 export default function OfferDetail() {
   const { id } = useParams();
@@ -102,7 +101,9 @@ export default function OfferDetail() {
       .map((img) => ({ src: img.src, alt: img.alt || `${offer.title} — ${store.tenantMeta.brandName}` }));
   })();
 
-  const paragraphs = detail.paragraphs?.length ? detail.paragraphs : [offer.description].filter(Boolean);
+  // The hook line already says the description, so it is not printed a second time below it.
+  const hook = detail.hook || offer.description;
+  const paragraphs = (detail.paragraphs?.length ? detail.paragraphs : [offer.description]).filter((p) => p && p !== hook);
   const eligibility = detail.eligibility ?? [];
   const terms = detail.terms ?? [];
   const waHref = buildWhatsAppUrl(store, { kind: 'offer', offer });
@@ -176,7 +177,7 @@ export default function OfferDetail() {
               {offer.title}
             </h1>
 
-            <p className="offer-detail__hook">{detail.hook || offer.description}</p>
+            <p className="offer-detail__hook">{hook}</p>
 
             {detail.validity ? <p className="offer-detail__validity">{detail.validity}</p> : null}
 

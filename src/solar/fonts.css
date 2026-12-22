@@ -1,0 +1,2 @@
+/* Devanagari companion with corrected line metrics (the font's own descent lifts text off centre). */
+@font-face { font-family: 'Oon Anek'; font-style: normal; font-display: swap; font-weight: 100 800; font-stretch: 75% 125%; ascent-override: 95%; descent-override: 31%; line-gap-override: 0%; src: url(../../node_modules/@fontsource-variable/anek-devanagari/files/anek-devanagari-devanagari-standard-normal.woff2) format('woff2'); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF; }

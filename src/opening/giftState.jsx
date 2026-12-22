@@ -1,15 +1,19 @@
 import { useCallback, useEffect, useState } from 'react';
 import store from '../data/storeData.json';
 import { readSavedGift } from '../lib/rewards.js';
+import { art } from '../shared/games/meta.js';
 
 export const GAMES = [
-  { id: 'box', label: 'Lucky Box', line: '3 tap, aur dhakkan khulega', thumb: '/assets/opening/gift-box-200.webp' },
-  { id: 'wheel', label: 'Spin Wheel', line: 'Ghumaiye, cut-cut sunte rahiye', thumb: '/assets/opening/wheel-200.webp' },
-  { id: 'scratch', label: 'Scratch Card', line: 'Sone ki parat ghisiye', thumb: '/assets/opening/scratch-200.webp' },
+  { id: 'box', label: 'Lucky Box', line: 'Dabaye rakhiye, dhakkan khulega' },
+  { id: 'wheel', label: 'Spin Wheel', line: 'Ungli se ghumaiye' },
+  { id: 'slot', label: 'Jackpot', line: 'Lever kheenchiye, letters rukne dijiye' },
+  { id: 'scratch', label: 'Scratch Card', line: 'Sone ki parat ghisiye' },
 ];
 
-export function getGameMeta(id) {
-  return GAMES.find((g) => g.id === id) ?? GAMES[0];
+/** The game and its picture in the colours of the theme on screen. */
+export function getGameMeta(id, theme = 'grand-opening') {
+  const g = GAMES.find((x) => x.id === id) ?? GAMES[0];
+  return { ...g, thumb: art(theme, `t-${g.id}`) };
 }
 
 const subs = new Set();
