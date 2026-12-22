@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Icon from '../components/ui/Icon.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
-import { ProductCard } from '../sections/Collection.jsx';
+import Vitrine from '../sections/Vitrine.jsx';
 import { EditorialOffer, HeroOffer } from '../sections/Offers.jsx';
 import { Visit } from '../sections/StoryVisit.jsx';
 import { useApp } from '../context/AppContext.jsx';
@@ -52,80 +52,41 @@ function OpeningHero({ invite }) {
   const prizes = rewardPool(store);
 
   return (
-    <section className="go-hero" id="top" aria-labelledby="go-hero-title">
-      <picture className="go-hero__media">
+    <section className="jh" id="top" aria-labelledby="go-hero-title">
+      <picture className="jh__photo">
         <source media="(max-width: 767px)" srcSet={`/assets/opening/opening-portrait-720.webp 720w, ${img.mobile} 1024w`} sizes="100vw" />
         <img src={img.desktop} srcSet={`${img.tablet} 1024w, ${img.desktop} 1480w`} sizes="100vw" alt={img.alt} fetchpriority="high" decoding="async" />
       </picture>
-      <div className="go-hero__veil" aria-hidden="true" />
-
-      <div className="go-wrap go-hero__inner">
-        <div className="go-hero__copy" data-enter>
-          <p className="go-hero__eyebrow">
-            <span className="go-dot" aria-hidden="true" />
-            {invite ? 'Nimantran · 12–13 December' : 'Grand Opening · 30 December'}
-            {cd && !cd.open ? <span className="go-hero__count">{cd.d} din {cd.h} ghante baaki</span> : null}
-            {cd?.open ? <span className="go-hero__count">Ab khula hai</span> : null}
-          </p>
-          <h1 id="go-hero-title" className="go-hero__title">
-            Sinnar, <em>heere</em> dekhne aaiye.
-          </h1>
-          <p className="go-hero__sub">
+      <div className="jh__in">
+        <div className="jh__copy">
+          <h1 id="go-hero-title">Sinnar, heere dekhne aaiye.</h1>
+          <p>
             Shubham Jewellers ka naya diamond showroom, Shivaji Chowk par.{' '}
             {invite ? 'Parivaar ke saath pehli jhalak ke liye aaiye.' : 'Aur aapke liye ek opening gift taiyaar hai.'}
           </p>
-          <ul className="go-hero__dates" aria-label="Showroom launch dates">
-            {store.launchDates.map((d) => (
-              <li key={d.id}>
-                <span>{d.label}</span>
-                <strong>{d.displayDate}</strong>
-              </li>
-            ))}
-          </ul>
+          <div className="jh__actions">
+            {invite ? (
+              <a className="btn btn--gold btn--lg" href={buildWhatsAppUrl(store, { kind: 'launch' })} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={20} /><span className="btn__label">WhatsApp par RSVP</span></a>
+            ) : (
+              <button type="button" className="btn btn--gold btn--lg" onClick={() => openGift(openDrawTheater, gift ? 'view' : drawTemplate, 'hero-cta')}><Icon name="gift" size={20} /><span className="btn__label">{gift ? 'Mera gift dekhiye' : 'Apna gift kholiye'}</span></button>
+            )}
+            <button type="button" className="btn btn--glass btn--lg" onClick={() => navigateToSection('visit')}><Icon name="pin" size={18} /><span className="btn__label">Raasta</span></button>
+          </div>
         </div>
-
-        <div className="go-hero__dock" data-enter>
-          {invite ? (
-            <div className="go-hero__actions">
-              <a className="go-btn go-btn--primary go-btn--lg" href={buildWhatsAppUrl(store, { kind: 'launch' })} target="_blank" rel="noopener noreferrer">
-                <Icon name="whatsapp" size={20} /> WhatsApp par RSVP
-              </a>
-              <button type="button" className="go-btn go-btn--glass go-btn--lg" onClick={() => navigateToSection('visit')}>
-                <Icon name="pin" size={18} /> Raasta
-              </button>
-            </div>
-          ) : (
-            <>
-              <button
-                type="button"
-                className={`go-ticket ${gift ? 'is-unlocked' : ''}`}
-                onClick={() => openGift(openDrawTheater, gift ? 'view' : drawTemplate, 'hero-ticket')}
-              >
-                <span className="go-ticket__art" aria-hidden="true">
-                  <img src={activeGame.thumb} alt="" />
-                </span>
-                <span className="go-ticket__text">
-                  <span className="go-ticket__kicker">{gift ? 'Aapka gift khul chuka hai' : `1 opening gift · ${activeGame.label}`}</span>
-                  <span className="go-ticket__title">{gift ? gift.reward.title : 'Kholiye aur jeetiye'}</span>
-                  {!gift ? (
-                    <span className="go-ticket__prizes">
-                      {prizes.map((p) => <span key={p.id}>{p.big}</span>)}
-                    </span>
-                  ) : (
-                    <span className="go-ticket__code">Code {gift.code}</span>
-                  )}
-                </span>
-                <span className="go-ticket__go" aria-hidden="true"><Icon name="arrowRight" size={20} /></span>
-              </button>
-              <div className="go-hero__actions">
-                <button type="button" className="go-btn go-btn--primary go-btn--lg go-btn--shine" onClick={() => openGift(openDrawTheater, gift ? 'view' : drawTemplate, 'hero-cta')}>
-                  <Icon name="gift" size={20} /> {gift ? 'Mera gift dekhiye' : 'Apna gift kholiye'}
-                </button>
-                <button type="button" className="go-btn go-btn--glass go-btn--lg" onClick={() => navigateToSection('visit')}>
-                  <Icon name="pin" size={18} /> Raasta
-                </button>
-              </div>
-            </>
+        <div className="jh__dock">
+          <div className="jh__count">
+            <p>{cd?.open ? 'Showroom ab khula hai' : 'Showroom khulega'}</p>
+            {cd && !cd.open ? <div role="timer" aria-label={`${cd.d} din ${cd.h} ghante ${cd.m} minute baaki`}>{[[cd.d, 'din'], [cd.h, 'ghante'], [cd.m, 'min']].map(([n, l]) => <span key={l}><b>{n}</b>{l}</span>)}</div> : null}
+          </div>
+          <ul className="jh__dates" aria-label="Showroom launch dates">
+            {store.launchDates.map((d) => <li key={d.id}><span>{d.label}</span><strong>{d.displayDate}</strong></li>)}
+          </ul>
+          {invite ? null : (
+            <button type="button" className={`jh__gift ${gift ? 'is-unlocked' : ''}`} onClick={() => openGift(openDrawTheater, gift ? 'view' : drawTemplate, 'hero-ticket')}>
+              <img src={activeGame.thumb} alt="" width="96" height="96" />
+              <span><strong>{gift ? gift.reward.title : `${activeGame.label} kholo`}</strong><small>{gift ? `Code ${gift.code}` : prizes.map((p) => `${p.big} ${p.small}`).slice(0, 3).join(', ')}</small></span>
+              <i aria-hidden="true"><Icon name="arrowRight" size={22} /></i>
+            </button>
           )}
         </div>
       </div>
@@ -307,44 +268,6 @@ function OpeningOffers() {
   );
 }
 
-function SignaturePieces({ title = 'Pehli jhalak: signature diamonds' }) {
-  const { store, goToFullCollection } = useApp();
-  const se = store.specialEdition ?? {};
-  const products = useMemo(() => {
-    const bySku = new Map(store.catalogue.map((p) => [p.sku, p]));
-    const picked = (se.signatureSkus ?? []).map((s) => bySku.get(s)).filter(Boolean);
-    for (const p of store.catalogue) {
-      if (picked.length >= 4) break;
-      if (p.category === 'diamond' && !picked.includes(p)) picked.push(p);
-    }
-    return picked.slice(0, 4);
-  }, [store.catalogue, se.signatureSkus]);
-
-  return (
-    <section id="collection" tabIndex={-1} className="go-section go-pieces" aria-labelledby="go-pieces-title">
-      <div className="go-wrap">
-        <div className="go-head go-head--row">
-          <div>
-            <p className="go-kicker go-kicker--dark">IGI certified · BIS hallmark</p>
-            <h2 id="go-pieces-title" className="go-h2 go-h2--dark">{title}</h2>
-          </div>
-          <button type="button" className="go-btn go-btn--outline go-hide-sm" onClick={goToFullCollection}>
-            Poora collection <Icon name="arrowRight" size={16} />
-          </button>
-        </div>
-        <ul className="grid go-pieces__grid">
-          {products.map((product, i) => (
-            <ProductCard key={product.sku} product={product} index={i} enquireLabel="Enquiry" />
-          ))}
-        </ul>
-        <button type="button" className="go-btn go-btn--outline go-btn--block go-show-sm" onClick={goToFullCollection}>
-          Poora collection dekhiye <Icon name="arrowRight" size={16} />
-        </button>
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ proof + showroom */
 
 function Proof() {
@@ -413,9 +336,9 @@ export default function OpeningPage() {
   return (
     <div className="go-page">
       <OpeningHero invite={invite} />
-      {invite ? null : <GiftBand />}
+      <Vitrine headingId="go-pieces-title" title={invite ? 'Showroom mein dekhiye ye heere' : 'Pehli jhalak'} />
       {invite ? null : <OpeningOffers />}
-      <SignaturePieces title={invite ? 'Showroom mein dekhiye ye heere' : undefined} />
+      {invite ? null : <GiftBand />}
       {invite ? null : <GrandPrize />}
       <Proof />
       <ShowroomBand />

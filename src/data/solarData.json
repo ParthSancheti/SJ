@@ -1,0 +1,575 @@
+{
+  "vertical": "solar",
+  "tenantMeta": {
+    "storeCode": "L001",
+    "brandName": "Oon Rooftop Solar",
+    "shortName": "Oon Solar",
+    "tagline": "ऊन म्हणजे वीज · Sinnar",
+    "pageTitle": "Oon Rooftop Solar, Sinnar: from light bill to roof plan",
+    "whatsappNumber": "919999900000",
+    "phone": "+91 99999 00000",
+    "phoneHref": "tel:+919999900000",
+    "shareUrl": "https://retobiz.in/solar",
+    "address": {
+      "line": "Sinnar–Shirdi Road, near MIDC, Sinnar, Nashik 422103",
+      "city": "Sinnar",
+      "landmark": "MIDC ke paas",
+      "mapsUrl": "https://maps.google.com/?q=Sinnar+MIDC"
+    },
+    "poweredBy": "Media Partner & Powered by Retobiz"
+  },
+  "license": {
+    "empanel": "MNRE vendor ID XXXXXXX",
+    "electrical": "Electrical contractor licence XXXXX",
+    "gstin": "27XXXXXXXXXXXZX"
+  },
+  "hours": {
+    "timezone": "Asia/Kolkata",
+    "week": [
+      {
+        "day": "Mon",
+        "open": "09:30",
+        "close": "19:00"
+      },
+      {
+        "day": "Tue",
+        "open": "09:30",
+        "close": "19:00"
+      },
+      {
+        "day": "Wed",
+        "open": "09:30",
+        "close": "19:00"
+      },
+      {
+        "day": "Thu",
+        "open": "09:30",
+        "close": "19:00"
+      },
+      {
+        "day": "Fri",
+        "open": "09:30",
+        "close": "19:00"
+      },
+      {
+        "day": "Sat",
+        "open": "09:30",
+        "close": "19:00"
+      }
+    ]
+  },
+  "defaultTheme": "subah",
+  "themes": [
+    {
+      "id": "subah",
+      "name": "Subah",
+      "hour": 8,
+      "tone": "light",
+      "chrome": "#f4f7f1",
+      "swatch": [
+        "#f4f7f1",
+        "#0c4a36",
+        "#ffc233"
+      ],
+      "note": "Leaf green and morning gold"
+    },
+    {
+      "id": "dupar",
+      "name": "Dupar",
+      "hour": 13,
+      "tone": "light",
+      "chrome": "#f1f6fb",
+      "swatch": [
+        "#f1f6fb",
+        "#0b4fd6",
+        "#ffc233"
+      ],
+      "note": "Clear noon blue"
+    },
+    {
+      "id": "sandhya",
+      "name": "Sandhya",
+      "hour": 18.25,
+      "tone": "light",
+      "chrome": "#fdf4ef",
+      "swatch": [
+        "#fdf4ef",
+        "#b23a1e",
+        "#ff9f45"
+      ],
+      "note": "Evening coral"
+    },
+    {
+      "id": "raat",
+      "name": "Raat",
+      "hour": 21,
+      "tone": "dark",
+      "chrome": "#0b1230",
+      "swatch": [
+        "#0b1230",
+        "#8fb0ff",
+        "#ffc94d"
+      ],
+      "note": "Night mode, moonlight blue"
+    },
+    {
+      "id": "pavsala",
+      "name": "Pavsala",
+      "hour": 15.5,
+      "tone": "light",
+      "chrome": "#eef4f4",
+      "swatch": [
+        "#eef4f4",
+        "#0f5c66",
+        "#ffb52e"
+      ],
+      "note": "Monsoon teal"
+    },
+    {
+      "id": "gacchi",
+      "name": "Gacchi",
+      "hour": 19.5,
+      "tone": "dark",
+      "chrome": "#0a1f18",
+      "swatch": [
+        "#0a1f18",
+        "#7fe0a8",
+        "#ffc94d"
+      ],
+      "note": "Deep green, dark mode"
+    }
+  ],
+  "modeConfig": {
+    "defaultMode": "spotlight",
+    "labels": {
+      "spotlight": "Shuru karo",
+      "store": "Poori jankari",
+      "offers": "Services"
+    }
+  },
+  "announcement": {
+    "text": "Subsidy abhi ruki hui hai",
+    "link": "Poora status",
+    "target": "subsidy"
+  },
+  "hero": {
+    "title": [
+      "Chhat se power.",
+      "Bill se chhutti."
+    ],
+    "line": "Din ko sarkao. Dekho ek ghar poora din apni bijli par kaise chalta hai.",
+    "demoKw": 3,
+    "image": {
+      "day": "/assets/solar/house-day.webp",
+      "night": "/assets/solar/house-night.webp",
+      "alt": "3D model of a two-storey home with ten solar panels on the terrace, a wall battery and a scooter charging at the porch"
+    },
+    "loads": [
+      {
+        "name": "4 fans",
+        "w": 280
+      },
+      {
+        "name": "fridge",
+        "w": 150
+      },
+      {
+        "name": "TV",
+        "w": 100
+      },
+      {
+        "name": "washing machine",
+        "w": 450
+      },
+      {
+        "name": "water pump",
+        "w": 750
+      },
+      {
+        "name": "iron",
+        "w": 1000
+      }
+    ]
+  },
+  "calculator": {
+    "title": "Bill daalo. Plan dekho.",
+    "sub": "Phone number nahi maangenge. Har number ka hisaab saamne hai.",
+    "defaultBill": 3000,
+    "min": 500,
+    "max": 15000,
+    "tariff": {
+      "name": "MSEDCL LT I(B) residential, FY 2026-27",
+      "fixed": 130,
+      "wheeling": 1.6,
+      "dutyPercent": 16,
+      "slabs": [
+        {
+          "upTo": 100,
+          "rate": 3.96
+        },
+        {
+          "upTo": 300,
+          "rate": 10.8
+        },
+        {
+          "upTo": 500,
+          "rate": 15.03
+        },
+        {
+          "upTo": null,
+          "rate": 17.53
+        }
+      ],
+      "sourceLabel": "MERC order, Case 75 of 2025",
+      "sourceUrl": "https://electricitybillcalculator.in/light-bill-calculator-msedcl/"
+    },
+    "unitsPerKwDay": 4,
+    "panelWatt": 550,
+    "areaPerKwSqft": 100,
+    "maxHomeKw": 10,
+    "notes": [
+      "Bill maths uses Mahavitaran home slabs for 2026-27: energy, ₹1.60 wheeling, ₹130 fixed charge and 16% duty. Fuel adjustment is left out.",
+      "One kW is taken as about 4 units a day over the year. Your roof angle and shade change this.",
+      "Assumes net metering is approved, so extra daytime units are set off against night use. A fixed charge always remains.",
+      "This is an estimate, not a quote. The site survey decides."
+    ]
+  },
+  "subsidy": {
+    "status": "paused",
+    "asOf": "22 Dec 2026",
+    "title": "PM Surya Ghar: naye applications ruke hue hain",
+    "body": "On 18 December 2026 the ministry said the scheme has reached its target of one crore active applications, so the portal is not taking new ones. Slots may reopen in small batches as old, inactive applications are cleared.",
+    "amounts": [
+      {
+        "kw": "1 kW",
+        "value": "₹30,000"
+      },
+      {
+        "kw": "2 kW",
+        "value": "₹60,000"
+      },
+      {
+        "kw": "3 kW or more",
+        "value": "₹78,000"
+      }
+    ],
+    "amountsNote": "Central subsidy for homes when applications are open. It never goes above ₹78,000.",
+    "steps": [
+      "Already applied? Your file continues. Check your deadline on the portal.",
+      "New to solar? Do the survey now, so papers are ready if a slot opens.",
+      "Nobody can sell you a slot. We will not promise a date either."
+    ],
+    "openCopy": {
+      "title": "PM Surya Ghar: applications khule hain",
+      "body": "New applications are being accepted. We help with the form, the feasibility approval and the inspection."
+    },
+    "portalUrl": "https://pmsuryaghar.gov.in/",
+    "sourceLabel": "ANI, 18 Dec 2026",
+    "sourceUrl": "https://www.aninews.in/news/business/govt-pauses-new-applications-under-pm-surya-ghar-scheme20261218171228/"
+  },
+  "activeOffers": [
+    {
+      "id": "free-survey",
+      "stage": "both",
+      "kicker": "Start here",
+      "title": "Free rooftop survey",
+      "summary": "Forty minutes on your terrace: shade, strength, direction, wiring.",
+      "image": "/assets/solar/terrace-1536.webp",
+      "imageSmall": "/assets/solar/terrace-768.webp",
+      "imageAlt": "Ten solar panels on a raised steel frame over a family terrace, with a water tank and low hills behind",
+      "primary": {
+        "label": "Survey ka din chuno",
+        "template": "survey"
+      },
+      "detail": {
+        "lead": "We measure the roof, look at the sun path and read your last bill. You get a drawing with panel positions, even if you do not buy.",
+        "points": [
+          "Shade check for tank, trees and the next building",
+          "Structure height so the terrace stays usable",
+          "Panel layout drawing on WhatsApp",
+          "Honest no, if the roof is not right"
+        ],
+        "eligibility": [
+          "Homes, shops and societies in Sinnar and Nashik",
+          "Owner or society permission for terrace access"
+        ],
+        "terms": "Free within 25 km of Sinnar. Survey is weather permitting."
+      }
+    },
+    {
+      "id": "home-system",
+      "stage": "both",
+      "kicker": "2 to 5 kW",
+      "title": "Ghar ka system",
+      "summary": "Panels, inverter, raised frame, wiring and net-meter paperwork as one job.",
+      "image": "/assets/solar/install-1536.webp",
+      "imageSmall": "/assets/solar/install-768.webp",
+      "imageAlt": "Gloved hands tightening a clamp between two solar panels on a sunny roof",
+      "primary": {
+        "label": "Ghar ke liye poocho",
+        "template": "offer"
+      },
+      "detail": {
+        "lead": "A complete home system, with the terrace still free for papad, clothes and cricket. One team from drawing to switch-on.",
+        "points": [
+          "Raised galvanised frame, walk-under height",
+          "Net-meter application and inspection visit",
+          "App to see units made each day",
+          "Handover file: warranty cards, drawings, bills"
+        ],
+        "eligibility": [
+          "Independent homes and row houses",
+          "Your own electricity connection"
+        ],
+        "terms": "Brand and model options are shared in the written quote. Warranties are the manufacturer's."
+      }
+    },
+    {
+      "id": "society",
+      "stage": "store",
+      "kicker": "Common area",
+      "title": "Society aur apartment",
+      "summary": "Lift, pump and stair lights on the sun instead of maintenance.",
+      "image": "/assets/solar/society-1536.webp",
+      "imageSmall": "/assets/solar/society-768.webp",
+      "imageAlt": "Rows of solar panels on the flat roof of an apartment building, seen from above",
+      "primary": {
+        "label": "Committee ko dikhao",
+        "template": "society"
+      },
+      "detail": {
+        "lead": "We present to the committee with your own common-area bills on screen, and answer the hard questions there.",
+        "points": [
+          "Common-meter bill analysis",
+          "Roof-sharing plan with tank and lift room",
+          "Presentation at your meeting"
+        ],
+        "eligibility": [
+          "Registered housing societies"
+        ],
+        "terms": "Subsidy rules for societies differ from homes and follow the scheme's status."
+      }
+    },
+    {
+      "id": "panel-care",
+      "stage": "store",
+      "kicker": "Twice a year",
+      "title": "Panel dhulai aur check",
+      "summary": "Dust cuts output. We wash, tighten, test and send a photo report.",
+      "image": "/assets/solar/wash-1536.webp",
+      "imageSmall": "/assets/solar/wash-768.webp",
+      "imageAlt": "A soft brush and water clearing dust from a solar panel",
+      "primary": {
+        "label": "Dhulai book karo",
+        "template": "offer"
+      },
+      "detail": {
+        "lead": "For any system, ours or not. After Diwali dust and before the monsoon are the two visits that matter.",
+        "points": [
+          "Soft-water wash, no scratching",
+          "Clamp and earthing check",
+          "Output reading before and after"
+        ],
+        "eligibility": [
+          "Any rooftop system up to 10 kW"
+        ],
+        "terms": "Parts, if needed, are quoted separately."
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "make",
+      "name": "Bijli banana"
+    },
+    {
+      "id": "hold",
+      "name": "Frame"
+    },
+    {
+      "id": "measure",
+      "name": "Meter"
+    },
+    {
+      "id": "store",
+      "name": "Backup"
+    },
+    {
+      "id": "heat",
+      "name": "Garam pani"
+    }
+  ],
+  "catalogue": [
+    {
+      "sku": "SO-PNL",
+      "category": "make",
+      "name": "Solar panel",
+      "job": "Makes DC power from light, not heat. A cool sunny January day is excellent.",
+      "spec": "Monocrystalline, about 550 W each",
+      "image": "/assets/solar/panel.webp"
+    },
+    {
+      "sku": "SO-INV",
+      "category": "make",
+      "name": "Inverter",
+      "job": "Turns panel power into the AC your home uses, and tells the app what it made.",
+      "spec": "On-grid or hybrid, sized to the roof",
+      "image": "/assets/solar/inverter.webp"
+    },
+    {
+      "sku": "SO-STR",
+      "category": "hold",
+      "name": "Raised structure",
+      "job": "Holds panels against wind and keeps the terrace walkable.",
+      "spec": "Hot-dip galvanised steel",
+      "image": "/assets/solar/structure.webp"
+    },
+    {
+      "sku": "SO-MTR",
+      "category": "measure",
+      "name": "Net meter",
+      "job": "Counts units both ways: what you take and what you send back.",
+      "spec": "Fitted through Mahavitaran",
+      "image": "/assets/solar/meter.webp"
+    },
+    {
+      "sku": "SO-BAT",
+      "category": "store",
+      "name": "Home battery",
+      "job": "Keeps fridge, lights and Wi-Fi on when the line goes. Optional.",
+      "spec": "Lithium, needs a hybrid inverter",
+      "image": "/assets/solar/battery.webp"
+    },
+    {
+      "sku": "SO-HTR",
+      "category": "heat",
+      "name": "Solar water heater",
+      "job": "Bucket baths without the geyser. Works on its own, no inverter.",
+      "spec": "100 to 300 litres a day",
+      "image": "/assets/solar/heater.webp"
+    }
+  ],
+  "catalogueNote": "On-grid solar switches off during a power cut for line safety. If you need backup, ask for a hybrid inverter and battery.",
+  "process": [
+    {
+      "title": "Survey",
+      "body": "Roof, shade, bill."
+    },
+    {
+      "title": "Drawing and quote",
+      "body": "Panel layout and one written price."
+    },
+    {
+      "title": "Mahavitaran approval",
+      "body": "We file, you sign."
+    },
+    {
+      "title": "Fitting",
+      "body": "Frame, panels, wiring, earthing."
+    },
+    {
+      "title": "Meter and inspection",
+      "body": "The net meter goes in."
+    },
+    {
+      "title": "Switch on",
+      "body": "Units start the same day."
+    }
+  ],
+  "months": {
+    "title": "Saal bhar ka oon",
+    "note": "Pattern only, compared with the best month. Typical for north Maharashtra; exact units come with your survey.",
+    "values": [
+      88,
+      90,
+      100,
+      97,
+      96,
+      72,
+      54,
+      54,
+      70,
+      86,
+      84,
+      84
+    ],
+    "dip": "June to September makes much less. Net metering lets good months help the cloudy ones."
+  },
+  "openingRewards": {
+    "title": "Panel saaf karo, gift pao",
+    "sub": "Wipe the dust off. One gift per phone, no purchase needed.",
+    "codePrefix": "OS",
+    "validity": "Use by 31 January 2027.",
+    "terms": "One gift per phone. Not exchangeable for cash.",
+    "games": [
+      "scratch"
+    ],
+    "defaultGame": "scratch",
+    "prizes": [
+      {
+        "id": "bill-review",
+        "weight": 40,
+        "big": "Free",
+        "small": "bill check-up",
+        "icon": "meter",
+        "title": "Free light-bill check-up",
+        "detail": "Send 3 bills, get a plain-language reading."
+      },
+      {
+        "id": "panel-wash",
+        "weight": 35,
+        "big": "1 free",
+        "small": "panel wash",
+        "icon": "drop",
+        "title": "One free panel wash",
+        "detail": "For any home system up to 5 kW near Sinnar."
+      },
+      {
+        "id": "shade-map",
+        "weight": 25,
+        "big": "Free",
+        "small": "shade map",
+        "icon": "sun",
+        "title": "Free shade map of your terrace",
+        "detail": "With your rooftop survey."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Bijli gayi toh solar chalega?",
+      "a": "On-grid systems stop during a cut, so linemen stay safe. A hybrid inverter with a battery keeps chosen points running."
+    },
+    {
+      "q": "Bill zero ho jayega?",
+      "a": "Units can go very low. The fixed charge stays, and big evening loads still add up."
+    },
+    {
+      "q": "Chhat par vajan zyada toh nahi?",
+      "a": "We check the slab at the survey, and say no if it is not fit."
+    },
+    {
+      "q": "Subsidy band hai, toh abhi kya karein?",
+      "a": "Survey and drawing can happen now. Decide after seeing the numbers with and without it."
+    }
+  ],
+  "messageTemplates": {
+    "general": "Namaste {brandName}, solar ke baare mein jaankari chahiye. Area: ",
+    "survey": "Namaste {brandName}, free rooftop survey chahiye.\nArea: \nMonthly bill: \nSahi din: ",
+    "plan": "Namaste {brandName}, maine website par hisaab lagaya:\nMonthly bill: ₹{bill}\nSuggested size: {kw} kW ({panels} panels)\nChhat: about {area} sq ft\n\nSurvey kab ho sakta hai? Area: ",
+    "offer": "Namaste {brandName}, \"{offerTitle}\" ke baare mein jaankari chahiye. Area: ",
+    "society": "Namaste {brandName}, hamari society ke liye solar presentation chahiye. Society ka naam: ",
+    "reward": "Namaste {brandName}, mujhe gift mila hai: {rewardTitle}. Code: {code}.",
+    "saved": "Namaste {brandName}, mujhe in cheezon ke baare mein baat karni hai:\n{list}",
+    "subsidy": "Namaste {brandName}, subsidy slot khulne par mujhe batayein. Naam: \nArea: "
+  },
+  "placeholderFields": [
+    "tenantMeta: company name, address, phone and WhatsApp are samples",
+    "license.* (MNRE vendor ID, electrical licence, GSTIN)",
+    "subsidy.status: set to \"open\" when pmsuryaghar.gov.in accepts applications again",
+    "calculator.tariff: update when MERC revises slabs",
+    "months.values (indicative pattern, replace with a PVGIS or PVsyst run)",
+    "photos (AI-made pictures, replace with real installations)",
+    "activeOffers and openingRewards.prizes (confirm with the company)"
+  ]
+}

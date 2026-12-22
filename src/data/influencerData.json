@@ -1,0 +1,566 @@
+{
+  "vertical": "influencer",
+  "tenantMeta": {
+    "storeCode": "I001",
+    "brandName": "Ashish Ganpat Lagad",
+    "shortName": "Ashish Lagad",
+    "tagline": "@promote_with_asshhh",
+    "pageTitle": "Ashish Lagad, reel promoter, Sinnar and Nashik",
+    "handle": "promote_with_asshhh",
+    "profileUrl": "https://www.instagram.com/promote_with_asshhh/",
+    "dmUrl": "https://ig.me/m/promote_with_asshhh",
+    "youtubeUrl": "https://opener.one/yt/g10t8d",
+    "whatsappNumber": "",
+    "shareUrl": "https://retobiz.in/influencer",
+    "address": {
+      "line": "Sinnar, Nashik, Maharashtra",
+      "city": "Sinnar"
+    },
+    "poweredBy": "Media Partner & Powered by Retobiz"
+  },
+  "defaultTheme": "tunnel",
+  "themes": [
+    {
+      "id": "tunnel",
+      "name": "Neon tunnel",
+      "tone": "light",
+      "chrome": "#263eff",
+      "swatch": [
+        "#263eff",
+        "#ff7a1f",
+        "#eef1ff"
+      ],
+      "note": "Electric blue from his portrait light"
+    },
+    {
+      "id": "label",
+      "name": "Reel label",
+      "tone": "light",
+      "chrome": "#ffffff",
+      "swatch": [
+        "#ffffff",
+        "#101214",
+        "#e0102b"
+      ],
+      "note": "White labels, black type, red price"
+    },
+    {
+      "id": "bike",
+      "name": "Red bike",
+      "tone": "light",
+      "chrome": "#ff3b2f",
+      "swatch": [
+        "#ff3b2f",
+        "#1c0504",
+        "#ffd9a8"
+      ],
+      "note": "Tail-light red"
+    },
+    {
+      "id": "diwali",
+      "name": "Diwali shoot",
+      "tone": "dark",
+      "chrome": "#7a0f2e",
+      "swatch": [
+        "#7a0f2e",
+        "#ffb627",
+        "#ff5d73"
+      ],
+      "note": "Dark maroon and marigold"
+    },
+    {
+      "id": "kurta",
+      "name": "Jambhla kurta",
+      "tone": "light",
+      "chrome": "#6a2bd9",
+      "swatch": [
+        "#6a2bd9",
+        "#ffc23d",
+        "#f5f0ff"
+      ],
+      "note": "Purple silk and zari"
+    },
+    {
+      "id": "monsoon",
+      "name": "Trimbak monsoon",
+      "tone": "light",
+      "chrome": "#0b7f63",
+      "swatch": [
+        "#0b7f63",
+        "#ff9a57",
+        "#ecf6f1"
+      ],
+      "note": "Wet green hills"
+    }
+  ],
+  "modeConfig": {
+    "defaultMode": "spotlight",
+    "labels": {
+      "spotlight": "Highlights",
+      "store": "Full profile",
+      "offers": "Bookings"
+    }
+  },
+  "announcement": {
+    "text": "Collabs aur promotions ke liye DM open",
+    "link": "Hook banao",
+    "target": "hook"
+  },
+  "hero": {
+    "first": "Ashish",
+    "last": "Lagad",
+    "line": "Tumcha dukan, tumcha area, ek reel. Sinnar aur Nashik ke shops ka promoter.",
+    "image": {
+      "small": "/assets/influencer/ashish-640.webp",
+      "large": "/assets/influencer/ashish-1080.webp",
+      "alt": "Ashish Lagad smiling in a pale shirt, lit in blue",
+      "cut": "/assets/influencer/ashish-cut.webp",
+      "cutSmall": "/assets/influencer/ashish-cut-640.webp"
+    }
+  },
+  "facts": {
+    "asOf": "22 Dec 2026",
+    "source": "instagram.com/promote_with_asshhh",
+    "items": [
+      {
+        "value": "25.8K",
+        "label": "Instagram followers"
+      },
+      {
+        "value": "501",
+        "label": "posts"
+      },
+      {
+        "value": "1M",
+        "label": "views on the top brand reel"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "outing",
+      "name": "Outings",
+      "tone": "pool"
+    },
+    {
+      "id": "food",
+      "name": "Food",
+      "tone": "misal"
+    },
+    {
+      "id": "fashion",
+      "name": "Fashion",
+      "tone": "cloth"
+    },
+    {
+      "id": "home",
+      "name": "Home & mobile",
+      "tone": "sofa"
+    },
+    {
+      "id": "care",
+      "name": "Salon & gym",
+      "tone": "salon"
+    },
+    {
+      "id": "festive",
+      "name": "Festive",
+      "tone": "phatake"
+    }
+  ],
+  "catalogue": [
+    {
+      "sku": "DO3paHNDZNT",
+      "category": "outing",
+      "hook": "Luxurious resort experience in",
+      "price": "₹999",
+      "place": "The Glimmer Hill Resort",
+      "area": "Trimbak Road, Nashik",
+      "views": "1M",
+      "url": "https://www.instagram.com/reel/DO3paHNDZNT/"
+    },
+    {
+      "sku": "DfW5EahoWWp",
+      "category": "home",
+      "hook": "Ya Diwalit vastu local shop madhunach",
+      "price": "45% off tak",
+      "place": "Kshatriya Electronics & Furniture",
+      "area": "Lal Chowk, Sinnar",
+      "views": "122K",
+      "url": "https://www.instagram.com/reel/DfW5EahoWWp/",
+      "video": "/assets/influencer/kshatriya.mp4",
+      "poster": "/assets/influencer/k-hero.webp",
+      "baked": true
+    },
+    {
+      "sku": "Df1HN6XiWiK",
+      "category": "food",
+      "hook": "Premium massage experience @",
+      "price": "₹99",
+      "place": "Shree Tirupati Cafe",
+      "area": "Sinnar Gaurav, Sinnar",
+      "views": "38.3K",
+      "url": "https://www.instagram.com/reel/Df1HN6XiWiK/",
+      "video": "/assets/influencer/tirupati.mp4",
+      "poster": "/assets/influencer/t-table.webp",
+      "baked": true
+    },
+    {
+      "sku": "DhAXi9-Bvjz",
+      "category": "outing",
+      "hook": "Water park tickets",
+      "price": "Buy 2 get 1",
+      "place": "Wet'nJoy Water Park",
+      "area": "Shirdi",
+      "views": "86K",
+      "url": "https://www.instagram.com/reel/DhAXi9-Bvjz/",
+      "paid": true
+    },
+    {
+      "sku": "De_BwONiJ2y",
+      "category": "food",
+      "hook": "3 misal thali only",
+      "price": "₹199",
+      "place": "Omkar Misal",
+      "area": "Jail Road, Nashik",
+      "views": "75.3K",
+      "url": "https://www.instagram.com/reel/De_BwONiJ2y/"
+    },
+    {
+      "sku": "DfGwm1ItlxW",
+      "category": "fashion",
+      "hook": "Konatyahi style cha shirt",
+      "price": "₹249",
+      "place": "Baba Collection",
+      "area": "Suryoday Sankul, Sinnar",
+      "views": "70.4K",
+      "url": "https://www.instagram.com/reel/DfGwm1ItlxW/"
+    },
+    {
+      "sku": "DfWLWzRNdQi",
+      "category": "care",
+      "hook": "Ladies sathi haircuts",
+      "price": "₹99",
+      "place": "Radhe Saloon & SK Beauty",
+      "area": "Sinnar Gaurav, Sinnar",
+      "views": "65.4K",
+      "url": "https://www.instagram.com/reel/DfWLWzRNdQi/"
+    },
+    {
+      "sku": "DfJkDQzNCMd",
+      "category": "home",
+      "hook": "Premium furniture at",
+      "price": "Factory rates",
+      "place": "Stylo Furniture",
+      "area": "Mumbai Agra Highway, Nashik",
+      "views": "63.9K",
+      "url": "https://www.instagram.com/reel/DfJkDQzNCMd/"
+    },
+    {
+      "sku": "DfREDAqtSfG",
+      "category": "home",
+      "hook": "Junya mobile chi exchange value",
+      "price": "100% tak",
+      "place": "Fonebook",
+      "area": "Sinnar",
+      "views": "53.7K",
+      "url": "https://www.instagram.com/reel/DfREDAqtSfG/"
+    },
+    {
+      "sku": "DfY0eHeCEri",
+      "category": "festive",
+      "hook": "Trending phatake",
+      "price": "Wholesale",
+      "place": "Ram Sham Phatake",
+      "area": "Gangapur Road, Nashik",
+      "views": "52.2K",
+      "url": "https://www.instagram.com/reel/DfY0eHeCEri/"
+    },
+    {
+      "sku": "DfUqNAGNtMi",
+      "category": "fashion",
+      "hook": "Ladies fancy chappals @",
+      "price": "₹99",
+      "place": "Bharat Footwear",
+      "area": "Shivaji Maharaj Chowk, Sinnar",
+      "views": "45.2K",
+      "url": "https://www.instagram.com/reel/DfUqNAGNtMi/"
+    },
+    {
+      "sku": "DfcUC16twKG",
+      "category": "fashion",
+      "hook": "3 pants fakt",
+      "price": "₹990",
+      "place": "Perfect Men's Wear",
+      "area": "Aadwa Fata, Sinnar",
+      "views": "43.8K",
+      "url": "https://www.instagram.com/reel/DfcUC16twKG/"
+    },
+    {
+      "sku": "Dfbi0LcNWlN",
+      "category": "fashion",
+      "hook": "Imported, classy, trendy",
+      "price": "New stock",
+      "place": "Roopmangal, The Lifestyle Store",
+      "area": "Naigaon",
+      "views": "43.7K",
+      "url": "https://www.instagram.com/reel/Dfbi0LcNWlN/"
+    },
+    {
+      "sku": "Dg5HG6VovEs",
+      "category": "food",
+      "hook": "Unlimited pav + unlimited misal",
+      "price": "₹99",
+      "place": "Sauji Misal",
+      "area": "Saradwadi Road, Sinnar",
+      "views": "34.8K",
+      "url": "https://www.instagram.com/reel/Dg5HG6VovEs/"
+    },
+    {
+      "sku": "DhEytc_B5I3",
+      "category": "care",
+      "hook": "Hair studio",
+      "price": "Grand opening",
+      "place": "Jawed Habib Hair Studio",
+      "area": "Sinnar",
+      "views": "33.1K",
+      "url": "https://www.instagram.com/reel/DhEytc_B5I3/"
+    },
+    {
+      "sku": "DhMkFwmh9CA",
+      "category": "fashion",
+      "hook": "Ladies short / long kurtis",
+      "price": "₹199",
+      "place": "Ajmeera Trends",
+      "area": "Trimbak Road, Nashik",
+      "views": "19.5K",
+      "url": "https://www.instagram.com/reel/DhMkFwmh9CA/"
+    },
+    {
+      "sku": "DhNjV8_hko-",
+      "category": "care",
+      "hook": "Your fitness destination",
+      "price": "Gym tour",
+      "place": "Shree Fitness Point Gym",
+      "area": "Sinnar",
+      "views": "16.7K",
+      "url": "https://www.instagram.com/reel/DhNjV8_hko-/"
+    }
+  ],
+  "catalogueNote": "Views as shown on Instagram on 22 Dec 2026. Prices are what each shop offered when its reel went up.",
+  "hookMaker": {
+    "title": "Apna hook banao",
+    "sub": "Ashish ke brand reels ek hi tarah khulte hain: upar offer, neeche address. Apni shop ka bana ke dekho.",
+    "defaults": {
+      "offer": "Special misal thali",
+      "price": "149",
+      "shop": "Tumcha dukan",
+      "area": "Sinnar"
+    },
+    "starters": [
+      {
+        "label": "Price",
+        "offer": "Special misal thali",
+        "price": "149"
+      },
+      {
+        "label": "Buy 2 get 1",
+        "offer": "Kurtis: buy 2 get 1",
+        "price": "499"
+      },
+      {
+        "label": "Opening",
+        "offer": "Grand opening offer",
+        "price": "99"
+      },
+      {
+        "label": "Festival",
+        "offer": "Sankranti special",
+        "price": "199"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "sofa",
+        "label": "Showroom",
+        "image": "/assets/influencer/k-sofa.webp"
+      },
+      {
+        "id": "front",
+        "label": "Storefront",
+        "image": "/assets/influencer/k-front.webp"
+      },
+      {
+        "id": "room",
+        "label": "Stock",
+        "image": "/assets/influencer/k-room.webp"
+      }
+    ]
+  },
+  "activeOffers": [
+    {
+      "id": "shop-reel",
+      "stage": "both",
+      "kicker": "Most asked",
+      "title": "Shop or offer reel",
+      "summary": "One vertical reel for one clear offer: hook, walk-through, address.",
+      "image": "/assets/influencer/k-sofa.webp",
+      "imageAlt": "Ashish sitting on a teal sofa inside a furniture showroom during a shoot",
+      "primary": {
+        "label": "DM for a shop reel",
+        "template": "offer"
+      },
+      "detail": {
+        "lead": "The format behind most of the brand work on this page. The offer goes on screen in the first second, the camera walks through the shop, and the address and phone stay up at the end.",
+        "points": [
+          "Hook line written around your one strongest offer",
+          "Shoot at your shop",
+          "Edited vertical reel with offer, address and contact on screen",
+          "Posted from @promote_with_asshhh, as a collab post with your page if you have one"
+        ],
+        "eligibility": [
+          "Shops, cafes, salons, showrooms and services",
+          "Sinnar, Nashik and nearby"
+        ],
+        "terms": "Dates, charges and usage rights are agreed on DM before the shoot. Paid work is labelled as a paid partnership on Instagram."
+      },
+      "example": "DfW5EahoWWp"
+    },
+    {
+      "id": "grand-opening",
+      "stage": "both",
+      "kicker": "Launch day",
+      "title": "Grand opening coverage",
+      "summary": "Ribbon, crowd, first customers and the opening offer in one reel.",
+      "image": "/assets/influencer/k-front.webp",
+      "imageAlt": "The front of Kshatriya Electronics and Furniture Mall in Sinnar",
+      "primary": {
+        "label": "DM the date",
+        "template": "opening"
+      },
+      "detail": {
+        "lead": "For a new shop or a new branch. Share the date early so the reel can carry the opening offer while it is still running.",
+        "points": [
+          "Opening-day shoot at the venue",
+          "Guests, decor and first look inside",
+          "Opening offer and address on screen"
+        ],
+        "eligibility": [
+          "New shops, new branches and relaunches",
+          "Share the date at least a few days ahead"
+        ],
+        "terms": "Availability depends on the date. Charges and deliverables are agreed on DM."
+      },
+      "example": "DhEytc_B5I3"
+    },
+    {
+      "id": "food-outing",
+      "stage": "both",
+      "kicker": "Cafes · resorts · parks",
+      "title": "Food and outing reel",
+      "summary": "Table, taste, ambience, price. For cafes, misal houses, resorts and parks.",
+      "image": "/assets/influencer/t-pizza.webp",
+      "imageAlt": "A small pizza being served at Shree Tirupati Cafe",
+      "primary": {
+        "label": "DM your menu",
+        "template": "food"
+      },
+      "detail": {
+        "lead": "The Glimmer Hill Resort reel in this style has crossed 1M views. It shows what a visit feels like and what it costs.",
+        "points": [
+          "Signature dishes or rides, shot close",
+          "Ambience and seating",
+          "Price or package on screen from the first second"
+        ],
+        "eligibility": [
+          "Cafes, restaurants, resorts, farmhouses and parks"
+        ],
+        "terms": "Past views are not a promise of future views. Charges and deliverables are agreed on DM."
+      },
+      "example": "DO3paHNDZNT"
+    },
+    {
+      "id": "festival-offer",
+      "stage": "store",
+      "kicker": "Sankranti · Gudi Padwa · Diwali",
+      "title": "Festival offer reel",
+      "summary": "A reel timed to the week people actually shop.",
+      "image": "/assets/influencer/k-room.webp",
+      "imageAlt": "Rows of sofas under lights in a furniture showroom",
+      "primary": {
+        "label": "DM your festival offer",
+        "template": "offer"
+      },
+      "detail": {
+        "lead": "Festival weeks fill up first. Lock the offer, then the date.",
+        "points": [
+          "Festival hook in Marathi, Hindi or a mix",
+          "Offer end date on screen",
+          "Shoot planned ahead of the rush"
+        ],
+        "eligibility": [
+          "Any shop with a dated festival offer"
+        ],
+        "terms": "Slots in festival weeks are limited. Charges and deliverables are agreed on DM."
+      },
+      "example": "DfY0eHeCEri"
+    }
+  ],
+  "process": [
+    {
+      "title": "DM the offer",
+      "body": "Shop name, area, one offer, and the date it ends."
+    },
+    {
+      "title": "Fix the hook",
+      "body": "The first line on screen, in the words your customers use."
+    },
+    {
+      "title": "Shoot at the shop",
+      "body": "Keep the stock, the staff and the best corner ready."
+    },
+    {
+      "title": "Reel goes live",
+      "body": "Offer on top, address at the end, posted on Instagram."
+    }
+  ],
+  "beyond": [
+    {
+      "id": "flat19",
+      "kicker": "Web series",
+      "title": "Flat No. 19",
+      "body": "Ashish acts in this Marathi reel series with Akshay Bhalerao and team. The finale came out this month.",
+      "cta": "Watch the finale",
+      "url": "https://www.instagram.com/reel/DgSQha4tgha/"
+    },
+    {
+      "id": "vlogs",
+      "kicker": "YouTube",
+      "title": "Asshhh Vlogs",
+      "body": "Explore, create, inspire: the longer cut of life in Sinnar.",
+      "cta": "Open YouTube",
+      "url": "https://opener.one/yt/g10t8d"
+    },
+    {
+      "id": "friends",
+      "kicker": "967K views",
+      "title": "Sinnar ki toli",
+      "body": "A shayari for every content creator, shot with friends in an open field.",
+      "cta": "Watch the reel",
+      "url": "https://www.instagram.com/reel/DfUg8ysyRkY/"
+    }
+  ],
+  "messageTemplates": {
+    "general": "Hi Ashish, collab ke baare mein baat karni hai.\nShop / brand: \nArea: \nOffer: ",
+    "offer": "Hi Ashish, \"{offerTitle}\" ke baare mein details chahiye.\nShop / brand: \nArea: \nOffer aur last date: ",
+    "opening": "Hi Ashish, hamari grand opening hai.\nShop: \nArea: \nOpening date: ",
+    "food": "Hi Ashish, food / outing reel karwani hai.\nPlace: \nArea: \nMenu ya package: ",
+    "saved": "Hi Ashish, mujhe yeh pasand aaya:\n{list}\n\nMeri shop ke liye aisa kuch karna hai."
+  },
+  "placeholderFields": [
+    "tenantMeta.whatsappNumber (empty: every button opens the Instagram DM; add a number and they switch to WhatsApp)",
+    "facts and catalogue views (read from Instagram on 22 Dec 2026, refresh before launch)",
+    "activeOffers and process (written from his public reels, Ashish to confirm what he offers)",
+    "permission from the shops shown in the two clips and stills"
+  ]
+}

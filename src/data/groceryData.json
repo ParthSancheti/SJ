@@ -1,0 +1,902 @@
+{
+  "vertical": "grocery",
+  "tenantMeta": {
+    "storeCode": "G001",
+    "brandName": "Dhanyaghar Kirana & Fresh",
+    "shortName": "Dhanyaghar",
+    "tagline": "Kirana & fresh, Sinnar",
+    "pageTitle": "Dhanyaghar Kirana & Fresh, Sinnar: list banao, WhatsApp karo",
+    "whatsappNumber": "919999900000",
+    "phone": "+91 99999 00000",
+    "phoneHref": "tel:+919999900000",
+    "shareUrl": "https://retobiz.in/grocery",
+    "address": {
+      "line": "Main Market, near Ganesh Mandir, Sinnar, Nashik 422103",
+      "city": "Sinnar",
+      "landmark": "Ganesh Mandir ke paas",
+      "mapsUrl": "https://maps.google.com/?q=Sinnar+Main+Market"
+    },
+    "poweredBy": "Media Partner & Powered by Retobiz"
+  },
+  "license": {
+    "fssai": "115XXXXXXXXXXX",
+    "gstin": "27XXXXXXXXXXXZX",
+    "weights": "Scale stamped, certificate at the counter"
+  },
+  "hours": {
+    "timezone": "Asia/Kolkata",
+    "week": [
+      {
+        "day": "Mon",
+        "open": "07:00",
+        "close": "21:30"
+      },
+      {
+        "day": "Tue",
+        "open": "07:00",
+        "close": "21:30"
+      },
+      {
+        "day": "Wed",
+        "open": "07:00",
+        "close": "21:30"
+      },
+      {
+        "day": "Thu",
+        "open": "07:00",
+        "close": "21:30"
+      },
+      {
+        "day": "Fri",
+        "open": "07:00",
+        "close": "21:30"
+      },
+      {
+        "day": "Sat",
+        "open": "07:00",
+        "close": "21:30"
+      },
+      {
+        "day": "Sun",
+        "open": "07:00",
+        "close": "14:00"
+      }
+    ]
+  },
+  "defaultTheme": "methi",
+  "themes": [
+    {
+      "id": "haldi",
+      "name": "Haldi",
+      "tone": "light",
+      "chrome": "#ffd34d",
+      "swatch": [
+        "#ffd34d",
+        "#2a1c00",
+        "#e5391b"
+      ],
+      "note": "Turmeric yellow"
+    },
+    {
+      "id": "mirchi",
+      "name": "Mirchi",
+      "tone": "light",
+      "chrome": "#ff8d6b",
+      "swatch": [
+        "#ff8d6b",
+        "#3a0d04",
+        "#ffd34d"
+      ],
+      "note": "Chilli coral"
+    },
+    {
+      "id": "methi",
+      "name": "Methi",
+      "tone": "light",
+      "chrome": "#cfee62",
+      "swatch": [
+        "#cfee62",
+        "#14300f",
+        "#ff4f2e"
+      ],
+      "note": "Fresh lime and leaf"
+    },
+    {
+      "id": "vangi",
+      "name": "Vangi",
+      "tone": "light",
+      "chrome": "#d7c3ff",
+      "swatch": [
+        "#d7c3ff",
+        "#2c1147",
+        "#ff5c39"
+      ],
+      "note": "Lilac and aubergine"
+    },
+    {
+      "id": "raddi",
+      "name": "Raddi paper",
+      "tone": "light",
+      "chrome": "#e4e3de",
+      "swatch": [
+        "#e4e3de",
+        "#161616",
+        "#e5391b"
+      ],
+      "note": "Newsprint grey"
+    },
+    {
+      "id": "ratri",
+      "name": "Ratri",
+      "tone": "dark",
+      "chrome": "#17224f",
+      "swatch": [
+        "#17224f",
+        "#cfee62",
+        "#ff7a5c"
+      ],
+      "note": "Dark, after closing time"
+    }
+  ],
+  "modeConfig": {
+    "defaultMode": "spotlight",
+    "labels": {
+      "spotlight": "Aaj",
+      "store": "Poori dukan",
+      "offers": "Offers"
+    }
+  },
+  "announcement": {
+    "text": "Sankranti tilgul kit is packed and ready",
+    "link": "Dekho",
+    "target": "offers"
+  },
+  "hero": {
+    "title": [
+      "Jo chahiye,",
+      "utha lo."
+    ],
+    "line": "Tap karo, list ban jaati hai. WhatsApp par bhejo, hum tol kar ghar pahuncha denge.",
+    "shelf": [
+      "GR-RICE",
+      "GR-DAL",
+      "FR-ONION",
+      "GR-ATTA",
+      "OL-GHEE",
+      "MS-DABBA",
+      "FR-TOMATO",
+      "DR-MILK"
+    ]
+  },
+  "categories": [
+    {
+      "id": "grains",
+      "name": "Dhanya & dal",
+      "sub": "Rice, dal, atta",
+      "image": "/assets/grocery/toordal.webp"
+    },
+    {
+      "id": "fresh",
+      "name": "Bhaji & phal",
+      "sub": "Morning stock",
+      "image": "/assets/grocery/methi.webp"
+    },
+    {
+      "id": "masala",
+      "name": "Masala & chai",
+      "sub": "Whole and ground",
+      "image": "/assets/grocery/masala.webp"
+    },
+    {
+      "id": "dairy",
+      "name": "Dudh & anda",
+      "sub": "Milk, paneer, eggs",
+      "image": "/assets/grocery/milk.webp"
+    },
+    {
+      "id": "oil",
+      "name": "Tel & tup",
+      "sub": "Oil and ghee",
+      "image": "/assets/grocery/ghee.webp"
+    },
+    {
+      "id": "festive",
+      "name": "Sankranti",
+      "sub": "Til, gul, tilgul",
+      "image": "/assets/grocery/tilgul.webp"
+    }
+  ],
+  "catalogue": [
+    {
+      "sku": "GR-RICE",
+      "category": "grains",
+      "name": "Basmati rice",
+      "mr": "बासमती तांदूळ",
+      "spec": "Long grain, loose from the sack",
+      "image": "/assets/grocery/rice.webp",
+      "steps": [
+        "250 g",
+        "500 g",
+        "1 kg",
+        "2 kg",
+        "5 kg",
+        "10 kg"
+      ],
+      "default": 4,
+      "tag": "Loose",
+      "also": [
+        "chawal",
+        "tandul",
+        "basmati"
+      ]
+    },
+    {
+      "sku": "GR-DAL",
+      "category": "grains",
+      "name": "Toor dal",
+      "mr": "तूर डाळ",
+      "spec": "Unpolished, cleaned",
+      "image": "/assets/grocery/toordal.webp",
+      "steps": [
+        "250 g",
+        "500 g",
+        "1 kg",
+        "2 kg",
+        "5 kg",
+        "10 kg"
+      ],
+      "default": 2,
+      "also": [
+        "tur",
+        "arhar",
+        "daal"
+      ]
+    },
+    {
+      "sku": "GR-ATTA",
+      "category": "grains",
+      "name": "Wheat atta",
+      "mr": "गव्हाचे पीठ",
+      "spec": "Ground at the chakki next door",
+      "image": "/assets/grocery/atta.webp",
+      "steps": [
+        "1 kg",
+        "2 kg",
+        "5 kg",
+        "10 kg"
+      ],
+      "default": 2,
+      "also": [
+        "aata",
+        "flour",
+        "gehu",
+        "pith"
+      ]
+    },
+    {
+      "sku": "GR-NUT",
+      "category": "grains",
+      "name": "Groundnuts",
+      "mr": "शेंगदाणे",
+      "spec": "In shell, for chutney and chikki",
+      "image": "/assets/grocery/groundnut.webp",
+      "steps": [
+        "250 g",
+        "500 g",
+        "1 kg",
+        "2 kg",
+        "5 kg",
+        "10 kg"
+      ],
+      "default": 1,
+      "also": [
+        "mungfali",
+        "shengdana",
+        "peanut"
+      ]
+    },
+    {
+      "sku": "FR-ONION",
+      "category": "fresh",
+      "name": "Red onions",
+      "mr": "लाल कांदा",
+      "spec": "Local, dry and firm",
+      "image": "/assets/grocery/onion.webp",
+      "steps": [
+        "250 g",
+        "500 g",
+        "1 kg",
+        "2 kg",
+        "5 kg",
+        "10 kg"
+      ],
+      "default": 3,
+      "tag": "Local",
+      "also": [
+        "pyaaz",
+        "kanda"
+      ]
+    },
+    {
+      "sku": "FR-TOMATO",
+      "category": "fresh",
+      "name": "Tomatoes",
+      "mr": "टोमॅटो",
+      "spec": "Ripe today or ripe in 3 days, tell us",
+      "image": "/assets/grocery/tomato.webp",
+      "steps": [
+        "250 g",
+        "500 g",
+        "1 kg",
+        "2 kg",
+        "5 kg"
+      ],
+      "default": 2,
+      "also": [
+        "tamatar"
+      ]
+    },
+    {
+      "sku": "FR-GRAPES",
+      "category": "fresh",
+      "name": "Green grapes",
+      "mr": "द्राक्षे",
+      "spec": "Nashik vineyards, in season",
+      "image": "/assets/grocery/grapes.webp",
+      "steps": [
+        "250 g",
+        "500 g",
+        "1 kg",
+        "2 kg",
+        "5 kg"
+      ],
+      "default": 2,
+      "tag": "Season",
+      "also": [
+        "angoor",
+        "draksha"
+      ]
+    },
+    {
+      "sku": "FR-METHI",
+      "category": "fresh",
+      "name": "Methi",
+      "mr": "मेथी",
+      "spec": "Fresh bunch, cut this morning",
+      "image": "/assets/grocery/methi.webp",
+      "steps": [
+        "1 judi",
+        "2 judi",
+        "3 judi",
+        "5 judi"
+      ],
+      "default": 1,
+      "also": [
+        "bhaji",
+        "fenugreek",
+        "sabzi"
+      ]
+    },
+    {
+      "sku": "FR-COCO",
+      "category": "fresh",
+      "name": "Coconut",
+      "mr": "नारळ",
+      "spec": "For puja or kitchen, tell us which",
+      "image": "/assets/grocery/coconut.webp",
+      "steps": [
+        "1 pc",
+        "2 pc",
+        "5 pc",
+        "11 pc"
+      ],
+      "default": 0,
+      "also": [
+        "nariyal",
+        "naral"
+      ]
+    },
+    {
+      "sku": "MS-DABBA",
+      "category": "masala",
+      "name": "Masala refill",
+      "mr": "मसाला डबा",
+      "spec": "Haldi, mirchi, jeera, dhane, mohri",
+      "image": "/assets/grocery/masala.webp",
+      "steps": [
+        "1 refill",
+        "2 refills"
+      ],
+      "default": 0,
+      "tag": "Bring your dabba",
+      "also": [
+        "haldi",
+        "mirchi",
+        "jeera",
+        "spice",
+        "masale"
+      ]
+    },
+    {
+      "sku": "MS-TEA",
+      "category": "masala",
+      "name": "Loose tea",
+      "mr": "चहा पावडर",
+      "spec": "Strong Assam blend",
+      "image": "/assets/grocery/tea.webp",
+      "steps": [
+        "50 g",
+        "100 g",
+        "250 g",
+        "500 g",
+        "1 kg"
+      ],
+      "default": 2,
+      "also": [
+        "chai",
+        "chaha",
+        "patti"
+      ]
+    },
+    {
+      "sku": "DR-MILK",
+      "category": "dairy",
+      "name": "Milk",
+      "mr": "दूध",
+      "spec": "Cow or buffalo, morning delivery",
+      "image": "/assets/grocery/milk.webp",
+      "steps": [
+        "500 ml",
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "default": 1,
+      "tag": "Daily",
+      "also": [
+        "doodh",
+        "dudh"
+      ]
+    },
+    {
+      "sku": "DR-PANEER",
+      "category": "dairy",
+      "name": "Fresh paneer",
+      "mr": "पनीर",
+      "spec": "Set the same day",
+      "image": "/assets/grocery/paneer.webp",
+      "steps": [
+        "200 g",
+        "500 g",
+        "1 kg"
+      ],
+      "default": 0,
+      "also": [
+        "cheese"
+      ]
+    },
+    {
+      "sku": "DR-EGG",
+      "category": "dairy",
+      "name": "Eggs",
+      "mr": "अंडी",
+      "spec": "Checked one by one",
+      "image": "/assets/grocery/eggs.webp",
+      "steps": [
+        "6 pc",
+        "12 pc",
+        "30 pc"
+      ],
+      "default": 1,
+      "also": [
+        "anda",
+        "andi"
+      ]
+    },
+    {
+      "sku": "OL-GHEE",
+      "category": "oil",
+      "name": "Ghee",
+      "mr": "तूप",
+      "spec": "Glass jar or your own dabba",
+      "image": "/assets/grocery/ghee.webp",
+      "steps": [
+        "250 g",
+        "500 g",
+        "1 kg",
+        "5 kg"
+      ],
+      "default": 1,
+      "also": [
+        "tup",
+        "ghi"
+      ]
+    },
+    {
+      "sku": "OL-OIL",
+      "category": "oil",
+      "name": "Groundnut oil",
+      "mr": "शेंगदाणा तेल",
+      "spec": "Filtered, loose or tin",
+      "image": "/assets/grocery/oil.webp",
+      "steps": [
+        "1 L",
+        "2 L",
+        "5 L",
+        "15 L"
+      ],
+      "default": 1,
+      "also": [
+        "tel",
+        "shengdana tel"
+      ]
+    },
+    {
+      "sku": "FS-GUL",
+      "category": "festive",
+      "name": "Kolhapuri gul",
+      "mr": "कोल्हापुरी गूळ",
+      "spec": "Soft block for tilgul",
+      "image": "/assets/grocery/gul.webp",
+      "steps": [
+        "250 g",
+        "500 g",
+        "1 kg",
+        "2 kg",
+        "5 kg"
+      ],
+      "default": 1,
+      "also": [
+        "gud",
+        "jaggery"
+      ]
+    },
+    {
+      "sku": "FS-TILGUL",
+      "category": "festive",
+      "name": "Til-gul ladoo",
+      "mr": "तिळगूळ",
+      "spec": "Rolled in small batches",
+      "image": "/assets/grocery/tilgul.webp",
+      "steps": [
+        "50 g",
+        "100 g",
+        "250 g",
+        "500 g",
+        "1 kg"
+      ],
+      "default": 2,
+      "tag": "January",
+      "also": [
+        "ladoo",
+        "laddu",
+        "til",
+        "sankranti"
+      ]
+    }
+  ],
+  "readyLists": [
+    {
+      "id": "two",
+      "name": "2 log, 1 mahina",
+      "note": "A light monthly ration",
+      "items": {
+        "GR-RICE": "5 kg",
+        "GR-ATTA": "5 kg",
+        "GR-DAL": "1 kg",
+        "OL-OIL": "2 L",
+        "MS-TEA": "250 g",
+        "MS-DABBA": "1 refill"
+      }
+    },
+    {
+      "id": "four",
+      "name": "4 log, 1 mahina",
+      "note": "Family of four",
+      "items": {
+        "GR-RICE": "10 kg",
+        "GR-ATTA": "10 kg",
+        "GR-DAL": "2 kg",
+        "GR-NUT": "1 kg",
+        "OL-OIL": "5 L",
+        "OL-GHEE": "500 g",
+        "MS-TEA": "500 g",
+        "MS-DABBA": "2 refills"
+      }
+    },
+    {
+      "id": "week",
+      "name": "Hafte ki bhaji",
+      "note": "Fresh for the week",
+      "items": {
+        "FR-ONION": "2 kg",
+        "FR-TOMATO": "1 kg",
+        "FR-METHI": "2 judi",
+        "FR-COCO": "1 pc",
+        "DR-PANEER": "200 g",
+        "DR-EGG": "12 pc"
+      }
+    },
+    {
+      "id": "tilgul",
+      "name": "Ghar ka tilgul",
+      "note": "Makes about 40 ladoos",
+      "items": {
+        "FS-GUL": "500 g",
+        "GR-NUT": "250 g",
+        "OL-GHEE": "250 g"
+      },
+      "extra": [
+        "Pandhre til 500 g",
+        "Velchi 10 g"
+      ]
+    }
+  ],
+  "season": {
+    "title": "Nashik mein abhi kya season hai",
+    "note": "Indicative for Nashik district. Weather moves these by a few weeks.",
+    "rows": [
+      {
+        "name": "Grapes",
+        "mr": "द्राक्षे",
+        "months": [
+          12,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "name": "New red onion",
+        "mr": "नवा कांदा",
+        "months": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "name": "Methi",
+        "mr": "मेथी",
+        "months": [
+          11,
+          12,
+          1,
+          2
+        ]
+      },
+      {
+        "name": "Strawberries",
+        "mr": "स्ट्रॉबेरी",
+        "months": [
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "name": "Green peas",
+        "mr": "मटार",
+        "months": [
+          12,
+          1,
+          2
+        ]
+      },
+      {
+        "name": "Hapus mango",
+        "mr": "हापूस",
+        "months": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "name": "Sitaphal",
+        "mr": "सीताफळ",
+        "months": [
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    ]
+  },
+  "activeOffers": [
+    {
+      "id": "tilgul-kit",
+      "stage": "both",
+      "kicker": "Makar Sankranti",
+      "title": "Sankranti tilgul kit",
+      "summary": "Til, soft gul, groundnuts and velchi in one packet, measured for 40 ladoos.",
+      "image": "/assets/grocery/sankranti-1536.webp",
+      "imageSmall": "/assets/grocery/sankranti-768.webp",
+      "imageAlt": "Til-gul ladoos, jaggery, sesame and two paper kites on a yellow table",
+      "primary": {
+        "label": "Kit book karo",
+        "template": "offer"
+      },
+      "detail": {
+        "lead": "Everything for tilgul at home, already weighed. Ask for the recipe card in Marathi or Hindi.",
+        "points": [
+          "White til, Kolhapuri gul, groundnuts and velchi",
+          "Measured for about 40 small ladoos",
+          "Halwa and kites at the counter while they last"
+        ],
+        "eligibility": [
+          "Everyone, until Makar Sankranti",
+          "Order a day ahead for more than 5 kits"
+        ],
+        "terms": "Until stock lasts. Packed fresh, best used within a month."
+      }
+    },
+    {
+      "id": "first-parchi",
+      "stage": "both",
+      "kicker": "First order",
+      "title": "First parchi, free delivery",
+      "summary": "Send your first list on WhatsApp and we bring it home free, within 3 km.",
+      "image": "/assets/grocery/firstorder-1536.webp",
+      "imageSmall": "/assets/grocery/firstorder-768.webp",
+      "imageAlt": "A jute bag full of groceries with tomatoes and an onion tumbling in",
+      "primary": {
+        "label": "Parchi bhejo",
+        "template": "list"
+      },
+      "detail": {
+        "lead": "Photograph your handwritten list or build one here. We read it back to you, confirm the bill, then pack.",
+        "points": [
+          "Free delivery within 3 km of the shop",
+          "Same day if sent before 5 PM",
+          "Anything out of stock is asked first, never swapped silently"
+        ],
+        "eligibility": [
+          "First order from a phone number"
+        ],
+        "terms": "Within 3 km of the main market. Bill is confirmed on WhatsApp before packing."
+      }
+    },
+    {
+      "id": "own-dabba",
+      "stage": "store",
+      "kicker": "Every day",
+      "title": "Bring your own dabba",
+      "summary": "Loose dal, rice, masala and ghee filled straight into your container.",
+      "image": "/assets/grocery/dabba-1536.webp",
+      "imageSmall": "/assets/grocery/dabba-768.webp",
+      "imageAlt": "Steel dabbas being filled with toor dal, rice and chilli powder beside a jar of ghee and a scale",
+      "primary": {
+        "label": "Poocho kya loose milta hai",
+        "template": "general"
+      },
+      "detail": {
+        "lead": "We weigh your empty dabba first, then fill it, so you pay only for what goes in.",
+        "points": [
+          "Empty container is weighed in front of you",
+          "Works for grains, dal, masala, tea, oil and ghee",
+          "No plastic packet"
+        ],
+        "eligibility": [
+          "Any clean, dry container with a lid"
+        ],
+        "terms": "Milk and eggs are not included."
+      }
+    },
+    {
+      "id": "monthly-day",
+      "stage": "store",
+      "kicker": "Monthly ration",
+      "title": "Same list, same date",
+      "summary": "Save your monthly list once. We message before the date, you say yes.",
+      "image": "/assets/grocery/monthly-1536.webp",
+      "imageSmall": "/assets/grocery/monthly-768.webp",
+      "imageAlt": "Two packed grocery bags beside a desk calendar with one date circled",
+      "primary": {
+        "label": "Date fix karo",
+        "template": "monthly"
+      },
+      "detail": {
+        "lead": "Most homes buy the same twenty things every month. We keep the list, you keep the evening.",
+        "points": [
+          "Reminder two days before your date",
+          "Change or skip on WhatsApp",
+          "Old list always saved"
+        ],
+        "eligibility": [
+          "Homes within 3 km of the shop"
+        ],
+        "terms": "Nothing is packed until you confirm that month's list."
+      }
+    }
+  ],
+  "openingRewards": {
+    "title": "Counter ke neeche kuch hai",
+    "sub": "One scratch per phone. No purchase needed.",
+    "codePrefix": "DG",
+    "validity": "Show the code at the counter by 15 January 2027.",
+    "terms": "One gift per phone. Not exchangeable for cash.",
+    "games": [
+      "scratch"
+    ],
+    "defaultGame": "scratch",
+    "prizes": [
+      {
+        "id": "tilgul-100",
+        "weight": 40,
+        "big": "100 g",
+        "small": "tilgul free",
+        "icon": "gift",
+        "title": "100 g tilgul",
+        "detail": "With any visit, until Sankranti."
+      },
+      {
+        "id": "free-delivery",
+        "weight": 35,
+        "big": "Free",
+        "small": "delivery, 1 month",
+        "icon": "truck",
+        "title": "Free delivery for a month",
+        "detail": "Within 3 km of the shop."
+      },
+      {
+        "id": "masala-refill",
+        "weight": 25,
+        "big": "1 vati",
+        "small": "masala refill",
+        "icon": "spark",
+        "title": "One free masala refill",
+        "detail": "Haldi, mirchi or dhane, in your own dabba."
+      }
+    ]
+  },
+  "trustPillars": [
+    {
+      "icon": "scale",
+      "title": "Weighed in front of you",
+      "body": "Stamped scale, and the container is subtracted first."
+    },
+    {
+      "icon": "list",
+      "title": "Read back before packing",
+      "body": "We confirm items and the bill on WhatsApp."
+    },
+    {
+      "icon": "leaf",
+      "title": "Bad piece? Returned",
+      "body": "Send a photo the same day and we replace it."
+    },
+    {
+      "icon": "shield",
+      "title": "Licensed food business",
+      "body": "FSSAI number displayed at the counter and on the bill."
+    }
+  ],
+  "story": {
+    "title": "Three generations, one brass scale",
+    "body": "The counter came from the old wada, the scale from a Nashik bazaar. The list on WhatsApp is new. The habit of adding a little extra to the pan is not.",
+    "image": "/assets/grocery/counter-1536.webp",
+    "imageSmall": "/assets/grocery/counter-768.webp",
+    "imageAlt": "The Dhanyaghar counter in morning light: brass scale, iron weights, jars of dal and spices"
+  },
+  "messageTemplates": {
+    "general": "Namaste {brandName}, mujhe kuch saman chahiye. ",
+    "list": "Namaste {brandName}, yeh meri parchi hai:\n{list}\n\nGhar bhej sakte hain? Address: ",
+    "offer": "Namaste {brandName}, mujhe \"{offerTitle}\" chahiye.",
+    "monthly": "Namaste {brandName}, mujhe monthly ration ka din fix karna hai. Tareekh: ",
+    "reward": "Namaste {brandName}, mujhe gift mila hai: {rewardTitle}. Code: {code}.",
+    "saved": "Namaste {brandName}, mujhe yeh chahiye:\n{list}"
+  },
+  "placeholderFields": [
+    "tenantMeta: store name, address, phone and WhatsApp are samples",
+    "license.fssai and gstin",
+    "story and photos (AI-made pictures, replace with the real shop)",
+    "openingRewards.prizes and activeOffers (confirm with the store)",
+    "season (indicative months)"
+  ]
+}

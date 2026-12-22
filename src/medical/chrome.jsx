@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import QRCode from 'qrcode';
 import MIcon, { Mark } from './icons.jsx';
 import { useMed } from './MedContext.jsx';
 import { medWa, openStatus, productWa, shareUrlFor } from './lib.js';
 import { track } from '../lib/api.js';
 import { waLink } from '../lib/whatsapp.js';
+import { VERTICALS } from '../shared/verticals.js';
+import { prefetchVertical, useSwitchVertical } from '../shared/useSwitchVertical.js';
 
 /* ------------------------------------------------------------ dialog shell */
 
@@ -79,7 +81,7 @@ export function StatusPill({ compact = false }) {
 /* ------------------------------------------------------------ header */
 
 export function Header() {
-  const { store, saved, open, mode, setMode } = useMed();
+  const { store, saved, open, mode, setMode, goToSection } = useMed();
   const t = store.tenantMeta;
   return (
     <header className="m-header">
@@ -88,9 +90,12 @@ export function Header() {
           <Mark size={38} />
           <span className="m-brand__text">
             <span className="m-brand__name">{t.shortName}</span>
-            <span className="m-brand__sub">Medical &amp; Wellness · Sinnar</span>
+            <span className="m-brand__sub">Medical &amp; Wellness, Sinnar</span>
           </span>
         </button>
+        <nav className="m-header__nav" aria-label="Sections">
+          {[['offers', 'Offers'], ['categories', 'Kya chahiye'], ['trust', 'Bharosa'], ['visit', 'Milo']].map(([id, label]) => <button key={id} type="button" onClick={() => goToSection(id)}>{label}</button>)}
+        </nav>
         <div className="m-header__status"><StatusPill compact /></div>
         <div className="m-header__actions">
           <button type="button" className="m-iconbtn m-iconbtn--count" onClick={() => open('saved')} aria-label={`Saved items: ${saved.size}`}>
@@ -112,22 +117,24 @@ export function Header() {
 /* ------------------------------------------------------------ three-dots menu */
 
 export function MenuSheet() {
-  const { store, overlay, close, theme, setTheme, mode, setMode, sound, setSound, open } = useMed();
-  const navigate = useNavigate();
+  const { store, overlay, close, theme, setTheme, mode, setMode, sound, setSound, open, offersVisible, setOffersVisible } = useMed();
+  const switchTo = useSwitchVertical();
   const isOpen = overlay.name === 'menu';
   return (
     <Dialog open={isOpen} onClose={close} title="Settings" variant="side">
       <div className="m-menu">
         <section className="m-menu__group" aria-labelledby="mm-biz">
           <h3 id="mm-biz" className="m-menu__h">Business</h3>
-          <div className="m-seg" role="group" aria-label="Choose business">
-            <button type="button" className="m-seg__btn" onClick={() => { close(); navigate('/'); }}>
-              <MIcon name="ring" size={18} /> Jewellery
-              <small>Shubham Jewellers</small>
-            </button>
-            <button type="button" className="m-seg__btn is-on" aria-pressed="true">
-              <MIcon name="store" size={18} /> Medical
-              <small>{store.tenantMeta.shortName}</small>
+          <div className="m-seg m-seg--biz" role="group" aria-label="Choose business">
+            {VERTICALS.map((v) => (
+              <button key={v.id} type="button" className={`m-seg__btn ${v.id === 'medical' ? 'is-on' : ''}`} aria-pressed={v.id === 'medical'} onPointerEnter={() => prefetchVertical(v.id)} onClick={() => { close(); if (v.id !== 'medical') switchTo(v.id); }}>
+                <img src={v.thumb} alt="" width="72" height="62" loading="lazy" />
+                {v.name}
+              </button>
+            ))}
+            <button type="button" className="m-seg__btn" onClick={() => { close(); switchTo(null); }}>
+              <span className="m-seg__home"><MIcon name="store" size={28} /></span>
+              Home
             </button>
           </div>
         </section>
@@ -161,6 +168,9 @@ export function MenuSheet() {
         <section className="m-menu__group" aria-labelledby="mm-more">
           <h3 id="mm-more" className="m-menu__h">More</h3>
           <div className="m-menu__list">
+            <button type="button" className="m-menu__item" onClick={() => setOffersVisible(!offersVisible)} aria-pressed={offersVisible}>
+              <MIcon name="gift" /> Offers: {offersVisible ? 'On' : 'Off'}
+            </button>
             <button type="button" className="m-menu__item" onClick={() => setSound(!sound)} aria-pressed={sound}>
               <MIcon name={sound ? 'sound' : 'mute'} /> Benefit sounds: {sound ? 'On' : 'Off'}
             </button>
@@ -369,7 +379,7 @@ export function QuickView() {
     <Dialog open={isOpen} onClose={close} title={cat?.name ?? 'Item'} variant="center">
       <div className="m-qv">
         <div className={`m-qv__media ${p.image ? '' : 'is-icon'}`}>
-          {p.image ? <img src={p.image} alt={p.name} /> : <MIcon name={p.icon} size={64} stroke={1.4} />}
+          {p.image ? <img src={p.image.replace('/medical/p-', '/medical/cut/p-')} alt={p.name} /> : <MIcon name={p.icon} size={64} stroke={1.4} />}
         </div>
         <h3 className="m-qv__name">{p.name}</h3>
         <p className="m-qv__spec">{p.spec}</p>
@@ -389,5 +399,30 @@ export function QuickView() {
         </div>
       </div>
     </Dialog>
+  );
+}
+
+/* ------------------------------------------------------------ phone tab bar */
+
+export function Tabs() {
+  const { store, overlay, goToSection } = useMed();
+  const location = useLocation();
+  const [active, setActive] = useState('top');
+  useEffect(() => {
+    const on = () => {
+      const mid = window.innerHeight * 0.45;
+      setActive(['top', 'offers', 'categories', 'catalogue', 'visit'].find((id) => { const r = document.getElementById(id)?.getBoundingClientRect(); return r && r.top <= mid && r.bottom >= mid; }) ?? '');
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  if (location.pathname.includes('/offer/')) return null;
+  const items = [['top', 'Home', 'store'], ['categories', 'Items', 'pulse'], ['parchi', 'Parchi', 'rx'], ['offers', 'Offers', 'gift']];
+  return (
+    <nav className="m-dockbar" aria-label="Main" data-hidden={Boolean(overlay.name)}>
+      {items.map(([id, label, icon]) => <button key={id} type="button" className={`${id === 'parchi' ? 'm-dockbar__main' : ''} ${active === id || (id === 'categories' && active === 'catalogue') ? 'is-on' : ''}`} onClick={() => goToSection(id)}><MIcon name={icon} size={id === 'parchi' ? 26 : 23} /><span>{label}</span></button>)}
+      <a href={store.tenantMeta.phoneHref} onClick={() => track('med_call', { from: 'tabs' })}><MIcon name="phone" size={23} /><span>Call</span></a>
+    </nav>
   );
 }

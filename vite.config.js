@@ -1,58 +1,37 @@
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-
-const storePath = fileURLToPath(new URL('./src/data/storeData.json', import.meta.url));
-
-const escapeHtml = (value) =>
-  String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+import { fill, jewelleryTheme, pageFor, writePages } from './scripts/pages.mjs';
 
 /**
- * Injects title, description, Open Graph and theme-colour tags from
- * storeData.json into index.html at dev and build time. WhatsApp and other
- * link previews don't run JavaScript, so these must be in the static HTML.
+ * Title, description, Open Graph and theme colour per page. In dev they are filled for the URL being
+ * opened; the build writes one static index.html per address (businesses and their offers).
  */
-function storeMetaPlugin() {
+function pageMeta() {
+  let outDir = 'dist';
+  let building = false;
   return {
-    name: 'retobiz-store-meta',
+    name: 'retobiz-page-meta',
+    configResolved(c) { outDir = resolve(c.root, c.build.outDir); building = c.command === 'build'; },
     transformIndexHtml: {
       order: 'pre',
-      handler(html) {
-      const store = JSON.parse(readFileSync(storePath, 'utf-8'));
-      const { tenantMeta } = store;
-      const { seo } = tenantMeta;
-      const ogImage = new URL(seo.ogImage.src.desktop, tenantMeta.shareUrl).href;
-      const tokens = {
-        '__STORE_LOCALE__': tenantMeta.locale.split('-')[0],
-        '__STORE_TITLE__': seo.title,
-        '__STORE_DESCRIPTION__': seo.description,
-        '__STORE_URL__': tenantMeta.shareUrl,
-        '__STORE_OG_IMAGE__': ogImage,
-        '__STORE_OG_ALT__': seo.ogImage.alt,
-        '__STORE_NAME__': tenantMeta.brandName,
-        '__STORE_OG_LOCALE__': tenantMeta.locale.replace('-', '_'),
-        '__STORE_THEME__': store.specialEdition?.previewTheme ?? store.defaultTheme,
-      };
-      return Object.entries(tokens).reduce(
-        (out, [token, value]) => out.split(token).join(escapeHtml(value)),
-        html,
-      );
-      },
+      handler: (html, ctx) => (building ? html : fill(html, pageFor(ctx.originalUrl ?? '/'), jewelleryTheme())),
+    },
+    closeBundle() {
+      if (building) this.info(`${writePages(outDir, readFileSync(join(outDir, 'index.html'), 'utf-8'))} pages with their own link preview`);
     },
   };
 }
 
 export default defineConfig({
-  plugins: [react(), storeMetaPlugin()],
+  plugins: [react(), pageMeta()],
   server: { host: true, port: 5173 },
   preview: { host: true, port: 4173 },
   build: {
     target: 'es2020',
+    cssTarget: ['chrome111', 'safari16.2', 'firefox113'],
     cssCodeSplit: true,
+    chunkSizeWarningLimit: 600,
   },
 });

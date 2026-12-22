@@ -1,6 +1,5 @@
 import ScratchSurface from '../components/ui/ScratchSurface.jsx';
 import { sfx, buzz } from '../lib/sfx.js';
-import '../styles/scratch.css';
 
 /**
  * Jewellery 24K-foil scratch card on the shared ScratchSurface engine.

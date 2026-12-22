@@ -39,11 +39,11 @@ export function visibleOffers(store, stage, offersVisible = true, allStages = fa
 }
 
 export function profileBasePath(pathname = '/') {
-  return pathname.startsWith('/S002') ? '/S002' : '';
+  return pathname.startsWith('/S002') ? '/S002' : '/jewellery';
 }
 
 export function profileHomePath(pathname = '/') {
-  return pathname.startsWith('/S002') ? '/S002' : '/';
+  return profileBasePath(pathname);
 }
 
 export function offerDetailPath(pathname = '/', offerId = '') {

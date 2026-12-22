@@ -1,9 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import Button from '../components/ui/Button.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
-import { ProductCard } from './Collection.jsx';
+import Vitrine from './Vitrine.jsx';
 import { EditorialOffer, HeroOffer } from './Offers.jsx';
 import { Visit } from './StoryVisit.jsx';
 import { useApp } from '../context/AppContext.jsx';
@@ -105,50 +104,16 @@ function ProofSpread() {
 }
 
 export default function Spotlight({ hero }) {
-  const { store, offers, goToFullCollection, stage, offersVisible } = useApp();
+  const { store, offers, stage, offersVisible } = useApp();
   const location = useLocation();
   const se = store.specialEdition ?? {};
   const openingOffers = offers.filter((offer) => offer.detail?.stage === 'opening' && offer.type !== 'luckyDraw');
-
-  const signatureProducts = useMemo(() => {
-    const picked = [];
-    const seen = new Set();
-    const bySku = new Map(store.catalogue.map((p) => [p.sku, p]));
-
-    for (const sku of se.signatureSkus ?? []) {
-      const item = bySku.get(sku);
-      if (item && !seen.has(item.sku)) {
-        seen.add(item.sku);
-        picked.push(item);
-      }
-    }
-    const diamondFill = store.catalogue.filter((p) => p.category === 'diamond');
-    const restFill = store.catalogue.filter((p) => p.category !== 'diamond');
-    for (const item of [...diamondFill, ...restFill]) {
-      if (picked.length >= 4) break;
-      if (!seen.has(item.sku)) {
-        seen.add(item.sku);
-        picked.push(item);
-      }
-    }
-    return picked.slice(0, 4);
-  }, [store.catalogue, se.signatureSkus]);
 
   if (stage === 'invite') {
     return (
       <>
         {hero}
-        <section className="se-band se-signature" id="collection" aria-labelledby="se-invite-collection">
-          <div className="se-wrap">
-            <Reveal className="se-section-head">
-              <h2 className="se-h2" id="se-invite-collection">Diamonds to see in person</h2>
-              <p>Try on the pieces and ask our team to walk you through the setting and grading report.</p>
-            </Reveal>
-            <ul className="grid se-signature__grid">
-              {signatureProducts.map((product, index) => <ProductCard key={product.sku} product={product} index={index} />)}
-            </ul>
-          </div>
-        </section>
+        <Vitrine title="Diamonds to see in person" />
         <Visit />
       </>
     );
@@ -171,32 +136,7 @@ export default function Spotlight({ hero }) {
           </div>
         </section>
       )}
-      <section id="collection" className="se-band se-signature" aria-labelledby="se-signature-title">
-        <div className="se-wrap">
-          <Reveal className="se-section-head">
-            <h2 id="se-signature-title" className="se-h2">
-              {se.signatureTitle || 'Signature Diamond Preview'}
-            </h2>
-          </Reveal>
-          <ul className="grid se-signature__grid">
-            {signatureProducts.map((product, i) => (
-              <ProductCard key={product.sku} product={product} index={i} enquireLabel="Put an Enquiry" />
-            ))}
-          </ul>
-          <div className="se-signature__cta">
-            <Button
-              variant="accent"
-              size="lg"
-              onClick={() => {
-                haptic('medium');
-                goToFullCollection();
-              }}
-            >
-              {se.collectionCta || 'Poora Collection Dekhein →'}
-            </Button>
-          </div>
-        </div>
-      </section>
+      <Vitrine title={se.signatureTitle || 'Signature Diamond Preview'} />
       <GiftFeature />
       <ProofSpread />
       <Visit />

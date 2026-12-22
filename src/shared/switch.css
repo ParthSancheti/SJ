@@ -1,0 +1,9 @@
+/* Only used while one business hands over to another: the tapped tile (or current hero) grows into the next hero. */
+html[data-switching] :is(#top, [data-switch-from]) { view-transition-name: shop-stage; }
+::view-transition-group(shop-stage) { animation-duration: 0.52s; animation-timing-function: cubic-bezier(0.3, 0.9, 0.2, 1); }
+::view-transition-image-pair(shop-stage) { isolation: isolate; border-radius: 40px; overflow: clip; }
+::view-transition-old(shop-stage), ::view-transition-new(shop-stage) { height: 100%; width: 100%; object-fit: cover; object-position: top; mix-blend-mode: normal; animation-duration: 0.34s; }
+::view-transition-old(root) { animation: 0.18s ease-in both switch-out; }
+::view-transition-new(root) { animation: 0.4s ease-out both switch-in; }
+@keyframes switch-out { to { opacity: 0; } }
+@keyframes switch-in { from { opacity: 0; } }

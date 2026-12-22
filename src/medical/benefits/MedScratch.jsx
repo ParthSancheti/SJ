@@ -1,5 +1,4 @@
 import ScratchSurface from '../../components/ui/ScratchSurface.jsx';
-import '../../styles/scratch.css';
 
 /** Medical privilege card: matte silver foil with a soft plus pattern, on the shared scratch engine. */
 function paintSilverFoil(g, w, h) {
